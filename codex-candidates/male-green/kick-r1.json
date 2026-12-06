@@ -1,0 +1,14 @@
+{
+  "id": "kick",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3220,
+  "sizeBytes": 68330,
+  "sha256": "430a97dc083a35db7c5bac16ced32bd5c544e7c824f43567fb5b52603fa898d0",
+  "notes": "Kickback V7 sur machine à pile. Bassin face au support, pied porteur fixe, extension de hanche de l’autre jambe, rouleau et levier solidaires autour du pivot. Pile guidée et retour contrôlé.",
+  "fps": 8.7,
+  "source": "demo2/exercise-mannequins-v7.js#kick"
+}

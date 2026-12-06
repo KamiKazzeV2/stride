@@ -1,0 +1,14 @@
+{
+  "id": "seatedcalf",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3220,
+  "sizeBytes": 99286,
+  "sha256": "0285763b9447605bb47645577803dd8c03aefa9a3b2604b013328dd8525f0300",
+  "notes": "Mollets assis V7 sur machine à levier chargé. Pointes en appui sur la plateforme fixe, talons libres. Genoux sous le coussin qui suit le levier et son disque, retour contrôlé.",
+  "fps": 8.7,
+  "source": "demo2/exercise-mannequins-v7.js#seatedcalf"
+}
