@@ -1,0 +1,14 @@
+{
+  "id": "pec",
+  "revision": 3,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 92920,
+  "sha256": "d547d0024b07029a9002f308a496568be0cf3f7e52362c4d8dc1f6fff6ec8220",
+  "notes": "Pec Deck V7 en léger trois-quarts. Deux pivots fixes, deux prises solidaires des leviers, projection des chaînes épaule-coude-poignet à longueur constante, dos et appuis fixes.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#pec"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "curl",
+  "revision": 3,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 30,
+  "durationMs": 3000,
+  "sizeBytes": 85432,
+  "sha256": "4499c84c986438ab124fb4a5e76c69f8d3afe889bec7d68d6e6cf6df976f3da5",
+  "notes": "Curl guidé V7, bras au pupitre et charnière coaxiale avec les coudes. Deux avant-bras dans des plans distincts, prise maintenue sur le levier, retour du paquet sélectionné jusqu’au contact.",
+  "fps": 10.0,
+  "source": "demo2/exercise-mannequins-v7.js#curl"
+}
