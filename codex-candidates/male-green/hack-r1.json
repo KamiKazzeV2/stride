@@ -1,0 +1,14 @@
+{
+  "id": "hack",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 128448,
+  "sha256": "7b915ff2d8fe41b6a71f73725ffc0d17443e4481001bf1a9bb4b1d241b57e166",
+  "notes": "Hack squat V7 à chariot incliné : dos et épaules maintenus par le chariot, disques solidaires, pieds à plat sur la plateforme fixe. Flexion contrôlée et remontée sans verrouillage.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#hack"
+}

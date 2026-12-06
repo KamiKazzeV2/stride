@@ -1,0 +1,14 @@
+{
+  "id": "lyingham",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 63878,
+  "sha256": "04b6702c9c75555376ba4a7935064eff5592ea65d17564b722825f479663fc16",
+  "notes": "Leg curl allongé V7, bassin et buste au banc. Flexion des genoux autour du pivot, rouleau solidaire du bras au niveau distal, sélection rigide guidée et retour contrôlé.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#lyingham"
+}
