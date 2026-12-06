@@ -2,10 +2,7 @@ name: Publier STRIDE
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/pages.yml']
   workflow_dispatch:
-  schedule:
-    - cron: '13,43 * * * *'
 permissions:
   contents: read
   pages: write
@@ -21,19 +18,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Lire la source STRIDE
+        uses: actions/checkout@v6
+        with:
+          path: source
+          persist-credentials: false
       - name: Préparer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Copier uniquement les fichiers du site en production
         run: |
           set -euo pipefail
-          git clone --quiet --single-branch --branch main --depth 1 https://github.com/KamiKazzeV2/Coach-pessac.git source
           ref="$(git -C source rev-parse HEAD)"
           mkdir site
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
           rm -rf site/demo2/tests
-          for p in site/demo2/index.html site/demo2/CHANGELOG.md site/demo2/release-history.json site/demo2/exercise-mannequins-v7.js site/animation-lab/index.html; do
-            sed -i 's|github.com/KamiKazzeV2/Coach-pessac|github.com/KamiKazzeV2/stride|g' "$p"
-          done
           sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
           sed -i 's|stride-lab-offline-|stride-lab-current-offline-|g' site/animation-lab/sw.js
           printf '%s\n' "$ref" > site/BUILD.txt
