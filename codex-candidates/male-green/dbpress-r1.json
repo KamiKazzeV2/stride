@@ -4,9 +4,9 @@
   "avatar": "male-green",
   "width": 416,
   "height": 416,
-  "frameCount": 24,
-  "durationMs": 3000,
-  "sizeBytes": 142276,
-  "sha256": "1e1f80d4e5bd656b7365ba0f7be6f5e1424a0aa410e040a477bdfa53785e0056",
-  "notes": "Développé haltères au banc plat V7. Deux haltères rigides solidaires des prises, amplitude contrôlée et coudes souples au sommet. Banc, ceinture scapulaire et appuis fixes."
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 113402,
+  "sha256": "0999c23c00711d36d8309ebb4cf5093bb146844e712c8b5bb0d0b7f3bb5d8dd5",
+  "notes": "Développé haltères V7. Fond, banc, tête, haut du dos, bassin et jambes isolés sur calque fixe. Bras articulés à longueurs constantes, poignets liés aux haltères rigides."
 }

@@ -4,9 +4,9 @@
   "avatar": "male-green",
   "width": 416,
   "height": 416,
-  "frameCount": 28,
-  "durationMs": 1867,
-  "sizeBytes": 76668,
-  "sha256": "41347616f2e1dd62c14b6f1ea8618cf19d9d1aed17cb29e61170e49cb1617f23",
-  "notes": "Escalier rotatif V7, console et rampes fixes. Marches successives rigides. Chaque semelle suit la marche pendant l’appui, puis revient au palier supérieur; alternance sans saut."
+  "frameCount": 32,
+  "durationMs": 1920,
+  "sizeBytes": 129852,
+  "sha256": "c41ae85705b8f07ebb71131ef668cf4b40c68c29d895e888608fa9d89cc00093",
+  "notes": "Escalier rotatif V7, léger trois-quarts. Deux couloirs visibles, semelles liées à leur marche rigide pendant l’appui, levée puis pose une marche plus haut. Console, rampes et châssis fixes."
 }
