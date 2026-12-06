@@ -1,0 +1,14 @@
+{
+  "id": "abduct",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 106076,
+  "sha256": "a64429f26a3f26f76b7f3c4d01692db0ca816f0ceb9d2d020e937637757a80cf",
+  "notes": "Abduction V7, départ genoux rapprochés. Coussins latéraux à l’extérieur des cuisses et plateformes séparées entraînées par les bras de pivot. Dos et bassin stables, sélection rigide sur guides.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#abduct"
+}

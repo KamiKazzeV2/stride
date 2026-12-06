@@ -1,0 +1,14 @@
+{
+  "id": "adduct",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3220,
+  "sizeBytes": 106300,
+  "sha256": "7bac3fa81b558ddcc25fdc93fa5cc69a899f758f5a0f9f13b915e86197c0f26d",
+  "notes": "Adduction assise V7, départ jambes écartées. Effort vers l’intérieur sur deux coussins médiaux distincts, pieds en contact léger avec le sol, bassin immobile, bloc choisi guidé sur la pile.",
+  "fps": 8.7,
+  "source": "demo2/exercise-mannequins-v7.js#adduct"
+}
