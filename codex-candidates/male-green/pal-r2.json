@@ -1,0 +1,14 @@
+{
+  "id": "pal",
+  "revision": 2,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 83090,
+  "sha256": "350efc4cba5ea0ad670e56ab0bb749a1dbb4eb36d44ed3d8ac857e3af6cf51fb",
+  "notes": "Pallof V7, caméra fixe trois-quarts. Deux avant-bras dans des plans distincts, prise commune à hauteur du sternum, traction latérale et pieds fixes. Paquet sélectionné rigide sur guides.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#pal"
+}

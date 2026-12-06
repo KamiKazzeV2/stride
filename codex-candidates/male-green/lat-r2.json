@@ -6,7 +6,9 @@
   "height": 416,
   "frameCount": 28,
   "durationMs": 3080,
-  "sizeBytes": 88862,
-  "sha256": "7adb3f86231c4854aa9b59895ff5804f2df1688ec92320db6bdd2186881ac868",
-  "notes": "Tirage vertical V7 : prise large, barre devant la poitrine, buste et pieds stables sous le coussin. Poulie haute fixe, barre rigide et câble tendu, paquet sélectionné guidé en translation."
+  "sizeBytes": 89388,
+  "sha256": "f1e68bf38753e64f479c791c5d0619f4c31fe2c0700a890420c6d2b36aed6105",
+  "notes": "Tirage vertical V7 : prise large, barre devant la poitrine, buste et pieds stables sous le coussin. Poulie haute fixe, barre rigide continue au premier plan, câble tendu et centré, paquet sélectionné guidé en translation.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#lat"
 }
