@@ -1,0 +1,14 @@
+{
+  "id": "hip",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 93480,
+  "sha256": "3707818e9fbea1a5cc14ad1e45bbb73fba173d97f28b31f5e6f28b18ac1e8b62",
+  "notes": "Hip thrust sur machine V7 à levier chargé, coussin sur le pli des hanches, pieds fixes sur la plaque inclinée et haut du dos soutenu. Extension et retour contrôlés.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#hip"
+}
