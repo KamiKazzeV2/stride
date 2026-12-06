@@ -254,6 +254,13 @@
       "hash": "0250c88830bebceeebad45775d4795b0a33d95f7f2d575aed0c6962d81b071fd",
       "href": "./assets/ergellip-r1.json",
       "note": "Elliptique : plateformes et leviers alternent sur un cycle complet."
+    },
+    {
+      "id": "abduct",
+      "revision": 1,
+      "hash": "c5d5017131df5336821b64eae3720a005020717d332bea7f20af43ec7070ee28",
+      "href": "./assets/abduct-r1.json",
+      "note": "Abduction guidée : genoux rapprochés au départ, pression vers l’extérieur et retour contrôlé."
     }
   ]
 }
