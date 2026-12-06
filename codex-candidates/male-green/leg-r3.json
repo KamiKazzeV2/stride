@@ -1,0 +1,14 @@
+{
+  "id": "leg",
+  "revision": 3,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 110218,
+  "sha256": "4cc9e1a5238c48c331463a9f39d5861013543fcfe4c7a162eafdff1cd886db93",
+  "notes": "Presse oblique V7 à chariot chargé. Les semelles et les disques partagent la translation du plateau le long des rails fixes. Dos et bassin en appui, course haute légèrement augmentée, genoux souples en fin de poussée. Avant-bras et prise traités en calque fixe au premier plan.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#leg"
+}

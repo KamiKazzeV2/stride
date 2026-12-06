@@ -1,0 +1,14 @@
+{
+  "id": "highrow",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 105800,
+  "sha256": "768ff64da7ddace45e35554f2fe6a49db7437c811df12fa9ee147f337d23627c",
+  "notes": "Tirage haut V7 sur machine à deux leviers chargés. Poignées hautes au départ puis traction vers le bas et l’arrière, pivots fixes, disques solidaires et appui poitrine stable.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#highrow"
+}
