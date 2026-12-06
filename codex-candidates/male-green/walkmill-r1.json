@@ -1,0 +1,12 @@
+{
+  "id": "walkmill",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 30,
+  "durationMs": 1800,
+  "sizeBytes": 88114,
+  "sha256": "f155f74c74aedb5a1f65b7480f5a8e21270c31f52a329e4eda043fc15ca8c04c",
+  "notes": "Marche sur tapis V7. Vitesse douce, bande de roulement et pieds synchronisés, alternance talon–plante–pointe, mains libres. Console, pont et caméra fixes."
+}
