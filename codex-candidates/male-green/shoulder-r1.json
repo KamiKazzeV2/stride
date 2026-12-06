@@ -6,9 +6,9 @@
   "height": 416,
   "frameCount": 28,
   "durationMs": 3080,
-  "sizeBytes": 116122,
-  "sha256": "37751035c478a6f273c836f7d30d0d6323c85372ecc29522a642a8dd94312a48",
-  "notes": "Développé épaules assis V7 sur machine à deux leviers chargés. Dossier et pieds fixes, pivots constants, poignées et disques solidaires des leviers sur tout l’arc.",
+  "sizeBytes": 124628,
+  "sha256": "ab6b5e43f7ec053bdd563f4785f221a153c50f9ea6b603bab39b5d92a9140298",
+  "notes": "Développé épaules assis V7 sur machine à deux leviers chargés. Dossier et pieds fixes, pivots constants, poignées et disques solidaires des leviers sur tout l’arc. Course haute au-dessus de la tête, coudes souples.",
   "fps": 9.09,
   "source": "demo2/exercise-mannequins-v7.js#shoulder"
 }

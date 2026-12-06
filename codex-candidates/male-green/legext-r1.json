@@ -6,9 +6,9 @@
   "height": 416,
   "frameCount": 28,
   "durationMs": 3080,
-  "sizeBytes": 73878,
-  "sha256": "d9c191bf10b6bb07c037d4f0184618675c98595b617f300120aeea5e7564bd67",
-  "notes": "Extension des jambes sur machine V7. Dossier et assise fixes, rouleau devant le bas des tibias et solidaire du bras au pivot du genou. Bloc sélectionné sur guides, retour freiné.",
+  "sizeBytes": 73578,
+  "sha256": "73bceca998dd249744989a1e3e5f8dc8b18553ec496d7052f7e261edf8672b75",
+  "notes": "Extension des jambes sur machine V7. Dossier et assise fixes, rouleau tangent à la face avant du tibia distal sur la course aller-retour, solidaire du bras au pivot du genou. Bloc sélectionné sur guides, retour freiné.",
   "fps": 9.09,
   "source": "demo2/exercise-mannequins-v7.js#legext"
 }
