@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.18",
+  "currentVersion": "0.44.19",
   "entries": [
+    {
+      "version": "0.44.19",
+      "displayVersion": "0.44.19",
+      "summary": [
+        "La Démo ne glisse plus latéralement entre les écrans, y compris dans la modification du profil. Le défilement vertical, le zoom à deux doigts et le balayage des photos restent disponibles."
+      ]
+    },
     {
       "version": "0.44.18",
       "displayVersion": "0.44.18",

@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.19
+- La Démo ne glisse plus latéralement entre les écrans, y compris dans la modification du profil. Le défilement vertical, le zoom à deux doigts et le balayage des photos restent disponibles.
+
 ## V0.44.18
 - Le stockage de la Démo et les nouvelles sauvegardes utilisent le nom STRIDE. La migration locale conserve les profils et les anciens fichiers sont toujours importables.
 - Les liens de référence pointent vers le dépôt STRIDE.
