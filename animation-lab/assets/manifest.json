@@ -240,6 +240,20 @@
       "hash": "ecbcd606ede3ba8afeaf2588a78b50bfebd409b193974903d2e750e15074b0cd",
       "href": "./assets/hip-r1.json",
       "note": "Hip thrust sur machine : pieds en appui et extension des hanches sous le coussin du levier."
+    },
+    {
+      "id": "ergstairs",
+      "revision": 1,
+      "hash": "944cc0ab80313a32e92e1e380adf65a093f50fdcedadeee71de958d1ce9fbfb9",
+      "href": "./assets/ergstairs-r1.json",
+      "note": "Escalier rotatif : les marches descendent pendant l’alternance des appuis."
+    },
+    {
+      "id": "ergellip",
+      "revision": 1,
+      "hash": "0250c88830bebceeebad45775d4795b0a33d95f7f2d575aed0c6962d81b071fd",
+      "href": "./assets/ergellip-r1.json",
+      "note": "Elliptique : plateformes et leviers alternent sur un cycle complet."
     }
   ]
 }
