@@ -1,6 +1,21 @@
 {
-  "currentVersion": "0.44.16",
+  "currentVersion": "0.44.18",
   "entries": [
+    {
+      "version": "0.44.18",
+      "displayVersion": "0.44.18",
+      "summary": [
+        "Le stockage de la Démo et les nouvelles sauvegardes utilisent le nom STRIDE. La migration locale conserve les profils et les anciens fichiers sont toujours importables.",
+        "Les liens de référence pointent vers le dépôt STRIDE."
+      ]
+    },
+    {
+      "version": "0.44.17",
+      "displayVersion": "0.44.17",
+      "summary": [
+        "Création du profil : blocage du glissement horizontal du formulaire sur les petits écrans. Défilement vertical et zoom à deux doigts conservés."
+      ]
+    },
     {
       "version": "0.44.16",
       "displayVersion": "0.44.16",

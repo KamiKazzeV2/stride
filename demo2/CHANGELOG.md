@@ -2,7 +2,14 @@
 
 Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.1 à V0.9. V0.9 et V0.9.0 désignent la même étape. Il s’agit d’un classement rétrospectif, pas d’une modification des anciens fichiers ni d’une publication officielle.
 
-Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-pessac/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/Coach-pessac/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
+Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
+
+## V0.44.18
+- Le stockage de la Démo et les nouvelles sauvegardes utilisent le nom STRIDE. La migration locale conserve les profils et les anciens fichiers sont toujours importables.
+- Les liens de référence pointent vers le dépôt STRIDE.
+
+## V0.44.17
+- Création du profil : blocage du glissement horizontal du formulaire sur les petits écrans. Défilement vertical et zoom à deux doigts conservés.
 
 ## V0.44.16
 - Le nom STRIDE apparaît dans les titres de l’historique et les noms des fichiers de sauvegarde.
@@ -58,7 +65,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.44.4
 - Nouvelle icône sportive pour l’ajout de la Démo sur iPhone et son installation comme application web.
-- Entrée reconstituée d’après GitHub : [26b0471](https://github.com/KamiKazzeV2/Coach-pessac/commit/26b0471).
+- Entrée reconstituée d’après GitHub : [26b0471](https://github.com/KamiKazzeV2/stride/commit/26b0471).
 
 ## V0.44.3 — Découverte YouTube et jeunes sportifs
 - Séances classiques adaptées aux jeunes sportifs dès 10 ans, sans validation parentale systématique, catalogue initial enrichi et rotation renforcée.
@@ -69,55 +76,55 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.44.2
 - Enrichissement du catalogue de séances guidées : corde à sauter, boxe, Pilates et activités sportives plus variées pour les jeunes.
-- Entrée reconstituée d’après GitHub : [f25ed3a](https://github.com/KamiKazzeV2/Coach-pessac/commit/f25ed3a).
+- Entrée reconstituée d’après GitHub : [f25ed3a](https://github.com/KamiKazzeV2/stride/commit/f25ed3a).
 
 ## V0.44.1
 - Lecteur YouTube intégré avec aperçu ; propositions vidéo pour adultes classées selon les objectifs du profil.
-- Entrée reconstituée d’après GitHub : [3334a21](https://github.com/KamiKazzeV2/Coach-pessac/commit/3334a21).
+- Entrée reconstituée d’après GitHub : [3334a21](https://github.com/KamiKazzeV2/stride/commit/3334a21).
 
 ## V0.44.0
 - Écran d’entraînement ajusté à la hauteur disponible pour enlever le défilement vertical superflu.
-- Entrée reconstituée d’après GitHub : [e290e1c](https://github.com/KamiKazzeV2/Coach-pessac/commit/e290e1c).
+- Entrée reconstituée d’après GitHub : [e290e1c](https://github.com/KamiKazzeV2/stride/commit/e290e1c).
 
 ## V0.43.9
 - Nombre de séries et de répétitions agrandi dans l’écran d’exercice.
-- Entrée reconstituée d’après GitHub : [2cbddd1](https://github.com/KamiKazzeV2/Coach-pessac/commit/2cbddd1).
+- Entrée reconstituée d’après GitHub : [2cbddd1](https://github.com/KamiKazzeV2/stride/commit/2cbddd1).
 
 ## V0.43.8
 - Les adultes peuvent dépasser certaines recommandations de séries après confirmation explicite ; les garde-fous restent applicables.
-- Entrée reconstituée d’après GitHub : [14cfcfe](https://github.com/KamiKazzeV2/Coach-pessac/commit/14cfcfe).
+- Entrée reconstituée d’après GitHub : [14cfcfe](https://github.com/KamiKazzeV2/stride/commit/14cfcfe).
 
 ## V0.43.7
 - Reprise d’une séance inachevée dans une autre salle, avec suivi du lieu dans l’historique.
-- Entrée reconstituée d’après GitHub : [bc22c21](https://github.com/KamiKazzeV2/Coach-pessac/commit/bc22c21).
+- Entrée reconstituée d’après GitHub : [bc22c21](https://github.com/KamiKazzeV2/stride/commit/bc22c21).
 
 ## V0.43.6
 - Un appareil occupé peut être retenté après un exercice intermédiaire, sans boucle de report.
-- Entrée reconstituée d’après GitHub : [1530f0d](https://github.com/KamiKazzeV2/Coach-pessac/commit/1530f0d).
+- Entrée reconstituée d’après GitHub : [1530f0d](https://github.com/KamiKazzeV2/stride/commit/1530f0d).
 
 ## V0.43.5
 - Accès rapide aux actions d’exercice et au signalement d’un appareil depuis la séance.
-- Entrée reconstituée d’après GitHub : [773848f](https://github.com/KamiKazzeV2/Coach-pessac/commit/773848f).
+- Entrée reconstituée d’après GitHub : [773848f](https://github.com/KamiKazzeV2/stride/commit/773848f).
 
 ## V0.43.4
 - La récupération conseillée laisse le choix à l’utilisateur ; une option de renforcement limitée reste accessible lorsque les garde-fous le permettent.
-- Entrée reconstituée d’après GitHub : [96e4eb5](https://github.com/KamiKazzeV2/Coach-pessac/commit/96e4eb5).
+- Entrée reconstituée d’après GitHub : [96e4eb5](https://github.com/KamiKazzeV2/stride/commit/96e4eb5).
 
 ## V0.43.3
 - Bouton « Passer ou adapter l’exercice » sous la validation : accès direct aux options de report, remplacement ou signalement.
-- Entrée reconstituée d’après GitHub : [3f0ebd1](https://github.com/KamiKazzeV2/Coach-pessac/commit/3f0ebd1).
+- Entrée reconstituée d’après GitHub : [3f0ebd1](https://github.com/KamiKazzeV2/stride/commit/3f0ebd1).
 
 ## V0.43.2
 - Carrousel des illustrations mieux ajusté sur mobile ; balayage en plein écran, indicateurs et conservation de l’image sélectionnée en fermant.
-- Entrée reconstituée d’après GitHub : [d5e272f](https://github.com/KamiKazzeV2/Coach-pessac/commit/d5e272f), [ab9b262](https://github.com/KamiKazzeV2/Coach-pessac/commit/ab9b262).
+- Entrée reconstituée d’après GitHub : [d5e272f](https://github.com/KamiKazzeV2/stride/commit/d5e272f), [ab9b262](https://github.com/KamiKazzeV2/stride/commit/ab9b262).
 
 ## V0.43.1
 - Nombre de séries adapté aux objectifs, à l’historique, à la charge hebdomadaire et au temps disponible ; ajustements manuels encadrés.
-- Entrée reconstituée d’après GitHub : [465c379](https://github.com/KamiKazzeV2/Coach-pessac/commit/465c379).
+- Entrée reconstituée d’après GitHub : [465c379](https://github.com/KamiKazzeV2/stride/commit/465c379).
 
 ## V0.43.0
 - Intégration du catalogue mannequin accepté dans les fiches des exercices et du carrousel de balayage.
-- Entrée reconstituée d’après GitHub : [5b82816](https://github.com/KamiKazzeV2/Coach-pessac/commit/5b82816), [04cc09e](https://github.com/KamiKazzeV2/Coach-pessac/commit/04cc09e).
+- Entrée reconstituée d’après GitHub : [5b82816](https://github.com/KamiKazzeV2/stride/commit/5b82816), [04cc09e](https://github.com/KamiKazzeV2/stride/commit/04cc09e).
 
 ## V0.42.5
 - Bibliothèque : 94/94 exercices statiques associés à des références visuelles (93 directes, cardio composite), contre 35/94 auparavant. Vignettes et panneaux complémentaires pour les circuits, crédit et licence lorsque renseignés.
@@ -126,51 +133,51 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.42.4
 - Noms d’affichage de salles partagés, sélection tenant compte des salles archivées et masquage local réversible.
-- Entrée reconstituée d’après GitHub : [3d88bfd](https://github.com/KamiKazzeV2/Coach-pessac/commit/3d88bfd).
+- Entrée reconstituée d’après GitHub : [3d88bfd](https://github.com/KamiKazzeV2/stride/commit/3d88bfd).
 
 ## V0.42.3
 - Confirmation explicite de la salle pour les anciens profils avant la prochaine séance.
-- Entrée reconstituée d’après GitHub : [686642c](https://github.com/KamiKazzeV2/Coach-pessac/commit/686642c).
+- Entrée reconstituée d’après GitHub : [686642c](https://github.com/KamiKazzeV2/stride/commit/686642c).
 
 ## V0.42.2
 - Salle choisie conservée ; retour des visuels de tirage vertical et de Pallof ; sécurisation de la navigation technique.
-- Entrée reconstituée d’après GitHub : [e9e0033](https://github.com/KamiKazzeV2/Coach-pessac/commit/e9e0033).
+- Entrée reconstituée d’après GitHub : [e9e0033](https://github.com/KamiKazzeV2/stride/commit/e9e0033).
 
 ## V0.42.1
 - Choix explicite de la salle, nommage uniforme des nouvelles salles, aperçu d’exercice et priorisation des visuels de référence.
-- Entrée reconstituée d’après GitHub : [66d4efc](https://github.com/KamiKazzeV2/Coach-pessac/commit/66d4efc).
+- Entrée reconstituée d’après GitHub : [66d4efc](https://github.com/KamiKazzeV2/stride/commit/66d4efc).
 
 ## V0.42.0
 - Sélecteur d’avatars validé, objectifs demandés à la création du profil et renouvellement du cycle.
-- Entrée reconstituée d’après GitHub : [6fede04](https://github.com/KamiKazzeV2/Coach-pessac/commit/6fede04).
+- Entrée reconstituée d’après GitHub : [6fede04](https://github.com/KamiKazzeV2/stride/commit/6fede04).
 
 ## V0.41.6
 - Noms définitifs des énergies et lien vers la galerie d’avatars indépendante.
-- Entrée reconstituée d’après GitHub : [49066a0](https://github.com/KamiKazzeV2/Coach-pessac/commit/49066a0).
+- Entrée reconstituée d’après GitHub : [49066a0](https://github.com/KamiKazzeV2/stride/commit/49066a0).
 
 ## V0.41.5
 - Sept palettes distinctes, avatars sélectionnables et correction du focus automatique dans le choix du profil.
-- Entrée reconstituée d’après GitHub : [1522804](https://github.com/KamiKazzeV2/Coach-pessac/commit/1522804).
+- Entrée reconstituée d’après GitHub : [1522804](https://github.com/KamiKazzeV2/stride/commit/1522804).
 
 ## V0.41.4
 - Ajout de références vidéo pour la corde et le cardio-boxing ; actions de reprise de séance harmonisées.
-- Entrée reconstituée d’après GitHub : [c76705a](https://github.com/KamiKazzeV2/Coach-pessac/commit/c76705a).
+- Entrée reconstituée d’après GitHub : [c76705a](https://github.com/KamiKazzeV2/stride/commit/c76705a).
 
 ## V0.41.3
 - Reprise des séances inachevées et circuits actifs plus adaptés au niveau des jeunes sportifs.
-- Entrée reconstituée d’après GitHub : [68cac95](https://github.com/KamiKazzeV2/Coach-pessac/commit/68cac95).
+- Entrée reconstituée d’après GitHub : [68cac95](https://github.com/KamiKazzeV2/stride/commit/68cac95).
 
 ## V0.41.2
 - Ajustements des garde-fous pour les entraînements à domicile et des références vidéo.
-- Entrée reconstituée d’après GitHub : [a18899d](https://github.com/KamiKazzeV2/Coach-pessac/commit/a18899d).
+- Entrée reconstituée d’après GitHub : [a18899d](https://github.com/KamiKazzeV2/stride/commit/a18899d).
 
 ## V0.41.1
 - Parcours d’accueil pour les jeunes, réglages d’autorisation, adaptation liée au sommeil et durées mieux calculées.
-- Entrée reconstituée d’après GitHub : [ea8bcae](https://github.com/KamiKazzeV2/Coach-pessac/commit/ea8bcae).
+- Entrée reconstituée d’après GitHub : [ea8bcae](https://github.com/KamiKazzeV2/stride/commit/ea8bcae).
 
 ## V0.41.0
 - Matériel de la salle Maison réservé au profil, coaching junior, premières séances guidées en vidéo et menu recentré.
-- Entrée reconstituée d’après GitHub : [a85d3f4](https://github.com/KamiKazzeV2/Coach-pessac/commit/a85d3f4).
+- Entrée reconstituée d’après GitHub : [a85d3f4](https://github.com/KamiKazzeV2/stride/commit/a85d3f4).
 
 ## V0.40.1
 - Accueil : photo de profil affichée dans un bouton circulaire de taille fixe, centrée et recadrée sans déformation ; débordement masqué. Aucun changement de la photo enregistrée ni de l’écran de profils. Syntaxe et règles CSS vérifiées dans le code ; rendu Safari/iPhone à vérifier.
@@ -226,7 +233,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.35.14
 - Thèmes et apparence personnalisables par profil.
-- Entrée reconstituée d’après GitHub : [9d7dcd2](https://github.com/KamiKazzeV2/Coach-pessac/commit/9d7dcd2).
+- Entrée reconstituée d’après GitHub : [9d7dcd2](https://github.com/KamiKazzeV2/stride/commit/9d7dcd2).
 
 ## V0.35.13
 - Accueil : carte programme plus graphique et compacte.
@@ -363,7 +370,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.20.2
 - Choix d’objectifs élargis et gestion des priorités complémentaires.
-- Entrée reconstituée d’après GitHub : [d284d8a](https://github.com/KamiKazzeV2/Coach-pessac/commit/d284d8a).
+- Entrée reconstituée d’après GitHub : [d284d8a](https://github.com/KamiKazzeV2/stride/commit/d284d8a).
 
 ## V0.20.1
 - Analyse expérimentale des objectifs avec WebLLM local et choix manuel de secours.
@@ -372,7 +379,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/Coach-p
 
 ## V0.20.0
 - Prototype de profils indépendants, objectifs et plans adaptatifs ; état individuel du matériel par salle et exclusions réversibles.
-- Prototype documenté d’après GitHub : [05afe45](https://github.com/KamiKazzeV2/Coach-pessac/commit/05afe45), [404e059](https://github.com/KamiKazzeV2/Coach-pessac/commit/404e059).
+- Prototype documenté d’après GitHub : [05afe45](https://github.com/KamiKazzeV2/stride/commit/05afe45), [404e059](https://github.com/KamiKazzeV2/stride/commit/404e059).
 
 ## V0.19.1 — 2026-12-05
 - Jour de la semaine et horaires de début et fin dans l’historique.

@@ -177,6 +177,48 @@
       "hash": "97c07361bf0338d36d2f24129fad6cd644e5bbda7fa2acfdf6441d32477aca9c",
       "href": "./assets/ergski-r1.json",
       "note": "SkiErg : tirage simultané des deux poignées jusqu’aux cuisses, flexion des hanches et remontée contrôlée."
+    },
+    {
+      "id": "strideCircuit-3",
+      "revision": 1,
+      "hash": "4f7459f287abc93041da47046a1fb42e50a425195371a20d516e264dd22b35b2",
+      "href": "./assets/strideCircuit-3-r1.json",
+      "note": "Patineur sans saut : déplacement latéral et croisement alterné derrière l’appui."
+    },
+    {
+      "id": "lat",
+      "revision": 1,
+      "hash": "ef89d98cf4b18cb231a82d98431ce42bed8fa5cc95f27d5f131f2b0846648b48",
+      "href": "./assets/lat-r1.json",
+      "note": "Tirage vertical : barre vers le haut de poitrine, câble tendu et poids guidés."
+    },
+    {
+      "id": "leg",
+      "revision": 1,
+      "hash": "e40b30086fe60afbb20ce95d7641e52bf61a2559479bb7dd96b35b48b9f5b70a",
+      "href": "./assets/leg-r1.json",
+      "note": "Presse oblique : le plateau, les charges et les pieds suivent le chariot sur ses rails."
+    },
+    {
+      "id": "tri",
+      "revision": 1,
+      "hash": "359d8ad1c19cae4f1a11415ea9df16f49e86c5b39ae9a182fed9e734312e1980",
+      "href": "./assets/tri-r1.json",
+      "note": "Poussée triceps à la corde : coudes près des côtes, extension contrôlée puis retour."
+    },
+    {
+      "id": "strideCool-3",
+      "revision": 1,
+      "hash": "4262b4f6ac23e31b78aefb0ee441571eec1a89efaa4697b45ac03e275391a6af",
+      "href": "./assets/strideCool-3-r1.json",
+      "note": "Cercles de cheville debout, à cadence lente, avec le genou et l’appui stables."
+    },
+    {
+      "id": "pal",
+      "revision": 1,
+      "hash": "86543f9a0a56158055387dc1b00ccb1df1d5a5996498454ce7ae15c66189e4a6",
+      "href": "./assets/pal-r1.json",
+      "note": "Pallof press : résister au tirage latéral et ramener les mains vers le sternum."
     }
   ]
 }
