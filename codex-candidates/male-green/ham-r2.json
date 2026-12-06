@@ -1,0 +1,14 @@
+{
+  "id": "ham",
+  "revision": 2,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 79720,
+  "sha256": "ed6e267aad3a63b839bcac80d623ab87864d982b25e41d8b3b7b21b1eb08305a",
+  "notes": "Leg curl assis V7. Bassin et cuisses fixes, flexion autour de l’axe du genou. Rouleau solidaire du bras articulé, premier groupe de huit plaques guidé en translation sur le retour complet.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#ham"
+}
