@@ -219,6 +219,20 @@
       "hash": "86543f9a0a56158055387dc1b00ccb1df1d5a5996498454ce7ae15c66189e4a6",
       "href": "./assets/pal-r1.json",
       "note": "Pallof press : résister au tirage latéral et ramener les mains vers le sternum."
+    },
+    {
+      "id": "dbpress",
+      "revision": 1,
+      "hash": "222b686b8dbe7ae12cef9bc3748422da77026f4e96f56f25b5e83cec2c2dc06e",
+      "href": "./assets/dbpress-r1.json",
+      "note": "Développé haltères sur banc : appuis stables et deux haltères mobiles, un cycle complet."
+    },
+    {
+      "id": "walkmill",
+      "revision": 1,
+      "hash": "571f5adb9382961d14d98e2a9f61ec42235848561ee1924df13a5091f14f1393",
+      "href": "./assets/walkmill-r1.json",
+      "note": "Marche sur tapis : deux appuis alternés et déroulé du pied, vue fixe."
     }
   ]
 }
