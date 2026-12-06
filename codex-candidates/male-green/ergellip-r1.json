@@ -1,0 +1,14 @@
+{
+  "id": "ergellip",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 2520,
+  "sizeBytes": 145438,
+  "sha256": "3f0b106773d01a044149c2c98e93a8cb4e99306d97d9a0240cbaee8205d1d5bc",
+  "notes": "Elliptique V7 à volant avant et guides arrière séparés. Un axe commun, deux phases opposées, rails fixes, porte-pédales et poignées solidaires de bielles de longueur constante.",
+  "fps": 11.11,
+  "source": "demo2/exercise-mannequins-v7.js#ergellip"
+}

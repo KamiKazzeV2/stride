@@ -1,0 +1,14 @@
+{
+  "id": "shoulder",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 116122,
+  "sha256": "37751035c478a6f273c836f7d30d0d6323c85372ecc29522a642a8dd94312a48",
+  "notes": "Développé épaules assis V7 sur machine à deux leviers chargés. Dossier et pieds fixes, pivots constants, poignées et disques solidaires des leviers sur tout l’arc.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#shoulder"
+}
