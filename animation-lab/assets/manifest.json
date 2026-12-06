@@ -261,6 +261,13 @@
       "hash": "c5d5017131df5336821b64eae3720a005020717d332bea7f20af43ec7070ee28",
       "href": "./assets/abduct-r1.json",
       "note": "Abduction guidée : genoux rapprochés au départ, pression vers l’extérieur et retour contrôlé."
+    },
+    {
+      "id": "kick",
+      "revision": 1,
+      "hash": "095eb9bc59177ff15dded6ce20ac427e9ddf2cfde25247038f35777573eb7c59",
+      "href": "./assets/kick-r1.json",
+      "note": "Extension de hanche guidée : pied porteur fixe, rouleau solidaire du bras articulé, et bloc de plaques guidé."
     }
   ]
 }
