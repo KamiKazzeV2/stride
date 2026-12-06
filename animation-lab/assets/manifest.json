@@ -233,6 +233,13 @@
       "hash": "571f5adb9382961d14d98e2a9f61ec42235848561ee1924df13a5091f14f1393",
       "href": "./assets/walkmill-r1.json",
       "note": "Marche sur tapis : deux appuis alternés et déroulé du pied, vue fixe."
+    },
+    {
+      "id": "hip",
+      "revision": 1,
+      "hash": "ecbcd606ede3ba8afeaf2588a78b50bfebd409b193974903d2e750e15074b0cd",
+      "href": "./assets/hip-r1.json",
+      "note": "Hip thrust sur machine : pieds en appui et extension des hanches sous le coussin du levier."
     }
   ]
 }
