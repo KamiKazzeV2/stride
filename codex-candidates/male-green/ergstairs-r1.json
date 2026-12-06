@@ -5,8 +5,10 @@
   "width": 416,
   "height": 416,
   "frameCount": 32,
-  "durationMs": 1920,
-  "sizeBytes": 129852,
-  "sha256": "c41ae85705b8f07ebb71131ef668cf4b40c68c29d895e888608fa9d89cc00093",
-  "notes": "Escalier rotatif V7, léger trois-quarts. Deux couloirs visibles, semelles liées à leur marche rigide pendant l’appui, levée puis pose une marche plus haut. Console, rampes et châssis fixes."
+  "durationMs": 2240,
+  "sizeBytes": 128628,
+  "sha256": "75764bf3a6ffb7211912ee1faeab7340a752afc598f42983fcf021155adcb92e",
+  "notes": "Escalier rotatif V7, léger trois-quarts. Marches rigides d’un seul convoyeur à pas constant, masquées à la sortie par le carter. Alternance à appui unique, semelle transportée par la même marche jusqu’au transfert.",
+  "fps": 14.29,
+  "source": "demo2/exercise-mannequins-v7.js#ergstairs"
 }

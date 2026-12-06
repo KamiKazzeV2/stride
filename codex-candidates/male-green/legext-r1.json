@@ -1,0 +1,14 @@
+{
+  "id": "legext",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 73878,
+  "sha256": "d9c191bf10b6bb07c037d4f0184618675c98595b617f300120aeea5e7564bd67",
+  "notes": "Extension des jambes sur machine V7. Dossier et assise fixes, rouleau devant le bas des tibias et solidaire du bras au pivot du genou. Bloc sélectionné sur guides, retour freiné.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#legext"
+}
