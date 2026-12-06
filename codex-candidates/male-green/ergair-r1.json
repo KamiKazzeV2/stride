@@ -1,0 +1,14 @@
+{
+  "id": "ergair",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 24,
+  "durationMs": 1920,
+  "sizeBytes": 128310,
+  "sha256": "0828f468ebd484cd30e496baaca0578bc98b350ea1005fa1eaf161d897468496",
+  "notes": "AirBike V7 à ventilateur avant. Pédales et manivelles en opposition; bielles articulées et leviers commandés par le même axe. Mains sur les poignées, bassin au siège, cadence modérée.",
+  "fps": 12.5,
+  "source": "demo2/exercise-mannequins-v7.js#ergair"
+}
