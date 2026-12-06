@@ -268,6 +268,27 @@
       "hash": "095eb9bc59177ff15dded6ce20ac427e9ddf2cfde25247038f35777573eb7c59",
       "href": "./assets/kick-r1.json",
       "note": "Extension de hanche guidée : pied porteur fixe, rouleau solidaire du bras articulé, et bloc de plaques guidé."
+    },
+    {
+      "id": "hack",
+      "revision": 1,
+      "hash": "d1069474bc2c5e6e6c5a202f2bab360bffd58a2cce87f772b794ff998e701233",
+      "href": "./assets/hack-r1.json",
+      "note": "Hack squat : chariot guidé et coussins solidaires, pieds stables sur le plateau."
+    },
+    {
+      "id": "lyingham",
+      "revision": 1,
+      "hash": "b82794113183476927e6d7ee587b07107429e5dd4199e119bc621f340e510e80",
+      "href": "./assets/lyingham-r1.json",
+      "note": "Curl allongé : bassin sur le banc, rouleau guidé par le levier pendant la flexion."
+    },
+    {
+      "id": "lowrow",
+      "revision": 1,
+      "hash": "e269529c6bd84a654bc81e2432a560dfee3d5274985481cf0e35a02d0f3326ab",
+      "href": "./assets/lowrow-r1.json",
+      "note": "Tirage bas : pieds calés, poignée et câble continus, plaques guidées en un seul bloc."
     }
   ]
 }
