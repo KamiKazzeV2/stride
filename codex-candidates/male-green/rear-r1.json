@@ -1,0 +1,14 @@
+{
+  "id": "rear",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 95512,
+  "sha256": "ad6fe709aa7ca50bb29b884cb8f9b2fafd07cb282bac896f941d59913187008b",
+  "notes": "Reverse Pec Deck V7 en trois-quarts arrière. Poitrine maintenue contre le coussin, ouverture horizontale, poignées verticales solidaires des leviers, pivots fixes et bloc sélectionné guidé.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#rear"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lowrow",
+  "revision": 1,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 80222,
+  "sha256": "3dfcecd99476def0cdbe7394858d2722c16752e89d0f37760906b0cf71950678",
+  "notes": "Tirage horizontal bas V7. Trajet de la poignée commune jusqu’à la taille, câble tendu sur le renvoi avant, pieds contre les butées et dos stable. Bloc sélectionné guidé en translation.",
+  "fps": 9.09,
+  "source": "demo2/exercise-mannequins-v7.js#lowrow"
+}
