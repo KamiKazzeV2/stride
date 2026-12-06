@@ -1,0 +1,12 @@
+{
+  "id": "pec",
+  "revision": 2,
+  "avatar": "male-green",
+  "width": 416,
+  "height": 416,
+  "frameCount": 28,
+  "durationMs": 3080,
+  "sizeBytes": 99684,
+  "sha256": "8109bb3a2909f2acd6835c782fcb45369e27c19637b47621ff0e09ac67ffce13",
+  "notes": "Pec Deck V7. Deux pivots fixes, leviers rigides en rotation, prises solidaires, dos et pieds fixes. Paquet de plaques rigide et retour en butée sans chevauchement."
+}
