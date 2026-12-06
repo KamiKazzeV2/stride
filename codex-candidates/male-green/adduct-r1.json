@@ -6,9 +6,9 @@
   "height": 416,
   "frameCount": 28,
   "durationMs": 3220,
-  "sizeBytes": 106300,
-  "sha256": "7bac3fa81b558ddcc25fdc93fa5cc69a899f758f5a0f9f13b915e86197c0f26d",
-  "notes": "Adduction assise V7, départ jambes écartées. Effort vers l’intérieur sur deux coussins médiaux distincts, pieds en contact léger avec le sol, bassin immobile, bloc choisi guidé sur la pile.",
+  "sizeBytes": 106398,
+  "sha256": "65ff4010ad892b1b2a3b6cc317dfa614b5398c4ab05c9a2593b8e5fae186e9c4",
+  "notes": "Adduction assise V7, départ jambes écartées. Effort vers l’intérieur sur deux coussins médiaux distincts, pieds légèrement délestés pendant le rapprochement et reposés aux extrêmes, sol fixe, bassin immobile, bloc choisi guidé sur la pile.",
   "fps": 8.7,
   "source": "demo2/exercise-mannequins-v7.js#adduct"
 }

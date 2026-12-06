@@ -6,9 +6,9 @@
   "height": 416,
   "frameCount": 28,
   "durationMs": 3220,
-  "sizeBytes": 95630,
-  "sha256": "a9e48fe171237b1d2d2f240f92357a9284fa8e50c1e52975ebb30d9d24a429df",
-  "notes": "Mollets debout sur la machine guidée V7. Pointes en appui sur la plateforme fixe, talons qui montent et reviennent, coussins et poignées sur le chariot, bloc sélectionné guidé en translation.",
+  "sizeBytes": 95872,
+  "sha256": "aa03b4b1c2df84115f3e67bc1be9d7eaa8cf679c79ba461a9053205668c30b8b",
+  "notes": "Mollets debout sur la machine guidée V7. Pointes en appui sur la plateforme fixe, talons qui montent et reviennent, coiffure entièrement cadrée au sommet, coussins et poignées sur le chariot, bloc sélectionné guidé en translation.",
   "fps": 8.7,
   "source": "demo2/exercise-mannequins-v7.js#calf"
 }
