@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   window.mountStrideAmethystePilot = (doc, gallery, slider, options) => {
-    const asset = new URL('./amethyste-aura.webp', location.href).href;
+    const asset = new URL('./amethyste-aura-v2.webp', location.href).href;
     const label = doc.createElement('label');
     label.className = 'avatar-show-stages';
     const enable = doc.createElement('input');
