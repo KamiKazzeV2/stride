@@ -1,6 +1,16 @@
 {
-  "currentVersion": "0.44.23",
+  "currentVersion": "0.44.24",
   "entries": [
+    {
+      "version": "0.44.24",
+      "displayVersion": "0.44.24",
+      "summary": [
+        "Création et modification du profil : aperçu interactif et choix des 14 avatars conservés ; la galerie défile sans masquer les cartes sous les commandes.",
+        "Santé : une mesure atypique déclenche une vérification d’unité ou de virgule, sans empêcher de l’enregistrer si elle est correcte.",
+        "Séance : cardio guidé par l’état du chrono et boutons de charge/répétitions élargis. L’arrêt pour douleur reste disponible.",
+        "Configuration : retrait de la commande d’effacement générale qui n’effaçait pas les profils ; la gestion de chaque profil reste disponible. Menu vidéo renommé et validateur d’avatars retiré du téléchargement initial de la Démo, sans couper les liens du Lab."
+      ]
+    },
     {
       "version": "0.44.23",
       "displayVersion": "0.44.23",

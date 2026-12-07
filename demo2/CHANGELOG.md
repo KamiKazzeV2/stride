@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.24
+- Création et modification du profil : aperçu interactif et choix des 14 avatars conservés ; la galerie défile sans masquer les cartes sous les commandes.
+- Santé : une mesure atypique déclenche une vérification d’unité ou de virgule, sans empêcher de l’enregistrer si elle est correcte.
+- Séance : cardio guidé par l’état du chrono et boutons de charge/répétitions élargis. L’arrêt pour douleur reste disponible.
+- Configuration : retrait de la commande d’effacement générale qui n’effaçait pas les profils ; la gestion de chaque profil reste disponible. Menu vidéo renommé et validateur d’avatars retiré du téléchargement initial de la Démo, sans couper les liens du Lab.
+
 ## V0.44.23
 - En séance : « Je ne la trouve pas » propose un remplacement sans modifier la salle.
 - Une absence adapte immédiatement la séance. Lorsque les signalements partagés sont activés, un premier compte vérifié marque l’appareil « À vérifier » ; deux comptes distincts le marquent absent dans cette salle. Un compte ne compte qu’une fois.
