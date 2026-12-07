@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.25",
+  "currentVersion": "0.44.26",
   "entries": [
+    {
+      "version": "0.44.26",
+      "displayVersion": "0.44.26",
+      "summary": [
+        "Améthyste Femme : apparition progressive du nouveau dragon après 80 % dans l’explorateur et sur le parcours. La tête reste lisible à 100 %, sans changer les 12 poses de l’avatar ni les autres personnages."
+      ]
+    },
     {
       "version": "0.44.25",
       "displayVersion": "0.44.25",
