@@ -1,0 +1,140 @@
+{
+  "id": "bike",
+  "avatar": "male-green",
+  "source": "Corps commun du Chest Press R4 importé en mémoire dans une copie de la scène R3",
+  "correctifs": "Pondération et enveloppe R4 au repos. Les correctifs dynamiques propres au Chest Press sont désactivés pour mesurer le transfert du corps.",
+  "method": "Croisements entre paires sans sommet commun dans les fenêtres anatomiques. Maillage évalué avant subdivision. Jeux sur les boîtes englobantes de la machine ou par rapport au plan du tapis.",
+  "reference_hashes": [
+    "d966c0313f70685a9dcc1c2ba79ff1e5d621f0f38c1865b06e96270b5395a41f",
+    "afc04d44e1f2dc8b56a89ae5e76e0952ea383148e5aa6286f9d022370f178ee3"
+  ],
+  "poses": {
+    "1": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 30,
+          "genou": 0
+        }
+      },
+      "leg_skin_to_cover_aabb_mm": 45.111,
+      "shoe_to_cover_aabb_mm": {
+        "L": 24.7,
+        "R": 24.7
+      },
+      "seat_signed_air_gap_mm": 10.578,
+      "back_signed_air_gap_mm": -2.847
+    },
+    "7": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "leg_skin_to_cover_aabb_mm": 45.081,
+      "shoe_to_cover_aabb_mm": {
+        "L": 24.7,
+        "R": 24.7
+      },
+      "seat_signed_air_gap_mm": 13.341,
+      "back_signed_air_gap_mm": -2.847
+    },
+    "13": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 25,
+          "genou": 53
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "leg_skin_to_cover_aabb_mm": 41.114,
+      "shoe_to_cover_aabb_mm": {
+        "L": 24.7,
+        "R": 24.7
+      },
+      "seat_signed_air_gap_mm": 10.431,
+      "back_signed_air_gap_mm": -2.847
+    },
+    "19": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "leg_skin_to_cover_aabb_mm": 45.068,
+      "shoe_to_cover_aabb_mm": {
+        "L": 24.7,
+        "R": 24.7
+      },
+      "seat_signed_air_gap_mm": 13.757,
+      "back_signed_air_gap_mm": -2.847
+    },
+    "25": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 26,
+          "genou": 74
+        }
+      },
+      "leg_skin_to_cover_aabb_mm": 39.037,
+      "shoe_to_cover_aabb_mm": {
+        "L": 24.7,
+        "R": 24.7
+      },
+      "seat_signed_air_gap_mm": 10.43,
+      "back_signed_air_gap_mm": -2.847
+    }
+  },
+  "proof": {
+    "file": "emerald-male-r4-bike-transfert.jpg",
+    "sha256": "be35bd5a69f356caf8f77090455691d9846bfd022e8daccff1f1d5df9d09058d"
+  },
+  "scene_r3": {
+    "file": "emerald-male-bike-r3-source-final.blend",
+    "sha256": "4da23ad71cb1c20fa3ab8f1276632f1ca418853150b189983241984171f5121a"
+  },
+  "checkpoint_corps_r4": "51574fb49da9b451fefce173aa284de008616e24",
+  "resultat": "Transfert direct écarté pour le vélo assis.",
+  "observation": "Le mécanisme R3 conserve ses appuis et les deux chaussures conservent 24,7 mm de jeu au carter dans les poses témoins. Le point bas du bassin reste à 10,43–13,76 mm au-dessus de l’assise. La hanche droite et le genou droit présentent des croisements au retour, puis la hanche et le genou gauches au demi-tour. Le pli est visible sur la jambe fortement fléchie dans le trois-quarts.",
+  "scope": "Cinq poses dans deux vues. Diagnostic du corps commun en mémoire. Les fichiers sources et les vidéos R3 sont préservés."
+}
