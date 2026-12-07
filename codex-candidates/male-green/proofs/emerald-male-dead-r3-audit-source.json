@@ -1,0 +1,1002 @@
+{
+  "status": "Checkpoint numérique avant rendu · premier tracé Dead Bug",
+  "original_source_commit": "3f40568021abef9daef934bfec1da409eef8be62",
+  "model_source": "proofs/emerald-male-maquette-v7-non-definitive.blend",
+  "pose_source": "emerald-male-dead-r3-source.blend",
+  "references": {
+    "catalogue_path": "demo2/exercise-mannequins-v7.js",
+    "id": "dead",
+    "guide": [
+      "Allonge-toi sur le dos, bras vers le plafond, hanches et genoux fléchis à environ 90°. Garde le bas du dos stable et contracte doucement le ventre.",
+      "Expire en éloignant lentement un bras et la jambe opposée. Arrête avant que le dos ne se creuse. Reviens en inspirant, puis change de côté.",
+      "Ne cherche pas à toucher le sol à tout prix. Réduis l’amplitude si le dos se creuse. Ne bloque pas ta respiration."
+    ],
+    "caveat": "",
+    "images": [
+      {
+        "label": "Départ",
+        "credit": "Mannequin · CC0 · illustration IA",
+        "source": "https://github.com/MarvinNazari/exercise-images/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug",
+        "sha256": "8be687746fad2b82ee8b499f07a8915a03eca00010a06cf94ecb2dc7ed044f20",
+        "dimensions": [
+          1536,
+          512
+        ],
+        "source_url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug/start.webp",
+        "file": "dead-v7-0.webp"
+      },
+      {
+        "label": "Arrivée",
+        "credit": "Mannequin · CC0 · illustration IA",
+        "source": "https://github.com/MarvinNazari/exercise-images/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug",
+        "sha256": "1bc53665da7765f29798cf53cdb1073cce2a99c446f1386afbfd2c713d84e3ed",
+        "dimensions": [
+          1536,
+          512
+        ],
+        "source_url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug/end.webp",
+        "file": "dead-v7-1.webp"
+      }
+    ]
+  },
+  "brief_availability": "codex-qa/quality-reset-controls/pilot-pose-briefs.md absent de la branche et du checkout audités.",
+  "anatomical_labels": {
+    "droite": {
+      "suffix": "R",
+      "sign": -1,
+      "bras": [
+        -0.22100000083446503,
+        0.004999999888241291,
+        1.4830000400543213
+      ],
+      "hanche": [
+        -0.10499999672174454,
+        0.014000000432133675,
+        0.9599999785423279
+      ]
+    },
+    "gauche": {
+      "suffix": "L",
+      "sign": 1,
+      "bras": [
+        0.22100000083446503,
+        0.004999999888241291,
+        1.4830000400543213
+      ],
+      "hanche": [
+        0.10499999672174454,
+        0.014000000432133675,
+        0.9599999785423279
+      ]
+    }
+  },
+  "native_timeline": {
+    "start": 1,
+    "end": 112,
+    "seam_reference": 113,
+    "fps": 24,
+    "right_arm_left_leg_peak": 29,
+    "neutral_between_reps": 57,
+    "left_arm_right_leg_peak": 85
+  },
+  "mat_top_world_z_m": 0.026000000536441803,
+  "dense_kinematics": {
+    "dense_samples": 897,
+    "sampling_interval_frames": 0.125,
+    "sampling_hz": 192,
+    "stationary_bone_max_translation_m": 0.0,
+    "stationary_bone_max_matrix_difference": 0.0,
+    "inactive_limb_max_translation_m": 0.0,
+    "inactive_limb_max_matrix_difference": 0.0,
+    "max_adjacent_sample_angle_deg": 0.6932302632538557,
+    "minimum_active_displacement_inside_half_cycle_m": 0.0002561085007961811,
+    "duplicate_seam_max_matrix_difference": 0.0,
+    "neutral_middle_max_matrix_difference": 0.0,
+    "max_angle_step_to_frame": 14.25
+  },
+  "gate": {
+    "inactive_under_20_um": true,
+    "supports_under_20_um": true,
+    "neutral_and_reprise_equal_within_rounding": true,
+    "two_limbs_move_inside_each_repetition": true,
+    "rotation_continuity_at_one_eighth_frame": true
+  },
+  "surface_summary": {
+    "minimum_skin_clearance_raw_m": -0.012861488970402374,
+    "minimum_shoe_clearance_raw_m": 0.010613418057729862,
+    "max_inactive_arm_surface_shift_raw_m": 1.228781230931778e-07,
+    "max_inactive_leg_surface_shift_raw_m": 0.0,
+    "support_ranges_raw_m": {
+      "bassin": [
+        -0.0011859283352151084,
+        0.0002599910391964111
+      ],
+      "haut_du_dos": [
+        0.0006570732610089169,
+        0.0006570732610089169
+      ],
+      "lombaires": [
+        0.015755301567749166,
+        0.015755301567749166
+      ],
+      "occiput_peau": [
+        0.028021266807206333,
+        0.028021266807206333
+      ],
+      "occiput_cheveux": [
+        2.7567148208618164e-07,
+        2.7567148208618164e-07
+      ]
+    }
+  },
+  "surface_samples": {
+    "1": {
+      "whole_body_lowest_m": -4.4213711580809445e-09,
+      "supports_clearances_m": {
+        "bassin": -4.4213711580809445e-09,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.6382013898142788,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche_active": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.00029571770517122624,
+        "fraction_below_body_by_more_than_1mm": 0.042587064676616916,
+        "samples": 5025
+      }
+    },
+    "8": {
+      "whole_body_lowest_m": -0.0004997446824966945,
+      "supports_clearances_m": {
+        "bassin": -0.0004997446824966945,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.48192069209719546,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.6303512733210521,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.9686476483540124,
+          1.0004050291035274,
+          1.130088081384022
+        ],
+        "hanche_active": [
+          0.9472111460003476,
+          0.9995163151655179,
+          1.068255462055469
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 11.780639417225354,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 78.35058895045533
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 14.805611526087173,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 4.717003772891676,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      }
+    },
+    "15": {
+      "whole_body_lowest_m": -0.0011859283352151084,
+      "supports_clearances_m": {
+        "bassin": -0.0011859283352151084,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.3446211591249735,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.4755478051953823,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8988577919368849,
+          1.0018660420510614,
+          1.479234621346978
+        ],
+        "hanche_active": [
+          0.8343357827410802,
+          0.9988903654546418,
+          1.2395776500317524
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 42.73015522122001,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 50.83720727543162
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 49.56856452389887,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 6.471053981472072,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.0008374312641535649,
+        "fraction_below_body_by_more_than_1mm": 0.047960199004975126,
+        "samples": 5025
+      }
+    },
+    "22": {
+      "whole_body_lowest_m": -0.0006099096331877996,
+      "supports_clearances_m": {
+        "bassin": -0.0006099096331877996,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.1179123580036078,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.19316273745827037,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8413555189268419,
+          1.0036357232197461,
+          1.8908587685489764
+        ],
+        "hanche_active": [
+          0.7315254418473646,
+          0.9989522403552191,
+          1.4087369958426745
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 73.80804869953329,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 23.318480977382386
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 84.50952078921756,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.230129501734305,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      }
+    },
+    "29": {
+      "whole_body_lowest_m": -0.012861488970402374,
+      "supports_clearances_m": {
+        "bassin": 0.0002599910391964111,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.010613418057729862,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.06078041847486679,
+      "inactive_arm_surface_max_displacement_m": 1.228781230931778e-07,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.6321658800569899,
+          1.0008200162393777,
+          2.5596854877357167
+        ],
+        "hanche_active": [
+          0.6960597644296043,
+          0.9991092786390164,
+          1.4853632731056723
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 86.68499751156916,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 11.919239323410546
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 98.98727469740767,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.959536502257368,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.0023325619706611174,
+        "fraction_below_body_by_more_than_1mm": 0.08,
+        "samples": 5025
+      }
+    },
+    "36": {
+      "whole_body_lowest_m": -0.0006099096331877996,
+      "supports_clearances_m": {
+        "bassin": -0.0006099096331877996,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.1179123580036078,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.19316273745827037,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8413555189268419,
+          1.0036357232197461,
+          1.8908587685489764
+        ],
+        "hanche_active": [
+          0.7315254418473646,
+          0.9989522403552191,
+          1.4087369958426745
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 73.80804869953329,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 23.318480977382386
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 84.50952078921756,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.230129501734305,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      }
+    },
+    "43": {
+      "whole_body_lowest_m": -0.0011859283352151084,
+      "supports_clearances_m": {
+        "bassin": -0.0011859283352151084,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.3446211591249735,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.4755478051953823,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8988577919368849,
+          1.0018660420510614,
+          1.479234621346978
+        ],
+        "hanche_active": [
+          0.8343357827410802,
+          0.9988903654546418,
+          1.2395776500317524
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 42.73015522122001,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 50.83720727543162
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 49.56856452389887,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 6.471053981472072,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      }
+    },
+    "50": {
+      "whole_body_lowest_m": -0.0004997446824966945,
+      "supports_clearances_m": {
+        "bassin": -0.0004997446824966945,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.48192069209719546,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.6303512733210521,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.9686476483540124,
+          1.0004050291035274,
+          1.130088081384022
+        ],
+        "hanche_active": [
+          0.9472111460003476,
+          0.9995163151655179,
+          1.068255462055469
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 11.780639417225354,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 78.35058895045533
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 14.805611526087173,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 4.717003772891676,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      }
+    },
+    "57": {
+      "whole_body_lowest_m": -4.4213711580809445e-09,
+      "supports_clearances_m": {
+        "bassin": -4.4213711580809445e-09,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.6382013898142788,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche_active": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.00029571770517122624,
+        "fraction_below_body_by_more_than_1mm": 0.042587064676616916,
+        "samples": 5025
+      }
+    },
+    "64": {
+      "whole_body_lowest_m": -0.0004997595836578883,
+      "supports_clearances_m": {
+        "bassin": -0.0004997595836578883,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.48192069209719546
+      },
+      "active_hand_lowest_m": 0.6303512733210521,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.9686705645518487,
+          1.0003744729572897,
+          1.1302148925610442
+        ],
+        "hanche_active": [
+          0.9466579757002601,
+          0.9995197261546193,
+          1.0682658661703246
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 14.805611526087173,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 4.717003772891676,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 11.780639417225354,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 78.35058895045533
+        }
+      }
+    },
+    "71": {
+      "whole_body_lowest_m": -0.0011859134340539146,
+      "supports_clearances_m": {
+        "bassin": -0.0011859134340539146,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.3446211591249735
+      },
+      "active_hand_lowest_m": 0.47554747736983605,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8987432954090936,
+          1.0016842171315232,
+          1.4794105621287328
+        ],
+        "hanche_active": [
+          0.833797834888496,
+          0.9988884871427125,
+          1.2395682135026176
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 49.56856452389887,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 6.471053981472072,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 42.73015522122001,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 50.83720727543162
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.0007544613616119018,
+        "fraction_below_body_by_more_than_1mm": 0.04736318407960199,
+        "samples": 5025
+      }
+    },
+    "78": {
+      "whole_body_lowest_m": -0.0006098947320266057,
+      "supports_clearances_m": {
+        "bassin": -0.0006098947320266057,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.1179123580036078
+      },
+      "active_hand_lowest_m": 0.19316273745827037,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8413186803863679,
+          1.003500299526297,
+          1.8911918772477192
+        ],
+        "hanche_active": [
+          0.7297629831215107,
+          0.9989689661501214,
+          1.408870696000032
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 84.50952078921756,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.230129501734305,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 73.80804869953329,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 23.318480977382386
+        }
+      }
+    },
+    "85": {
+      "whole_body_lowest_m": -0.012861429365773253,
+      "supports_clearances_m": {
+        "bassin": 0.0002599910391964111,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.010613418057729862
+      },
+      "active_hand_lowest_m": 0.06078036632080261,
+      "inactive_arm_surface_max_displacement_m": 1.1920928955078136e-07,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.6280457995904033,
+          1.0008187999201286,
+          2.559849126505368
+        ],
+        "hanche_active": [
+          0.6945482575482183,
+          0.9991733907480675,
+          1.4857164397765255
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 98.98727469740767,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.959536502257368,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 86.68499751156916,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 11.919239323410546
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.002236689702840522,
+        "fraction_below_body_by_more_than_1mm": 0.07980099502487562,
+        "samples": 5025
+      }
+    },
+    "92": {
+      "whole_body_lowest_m": -0.0006098947320266057,
+      "supports_clearances_m": {
+        "bassin": -0.0006098947320266057,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.1179123580036078
+      },
+      "active_hand_lowest_m": 0.19316273745827037,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8413186803863679,
+          1.003500299526297,
+          1.8911918772477192
+        ],
+        "hanche_active": [
+          0.7297629831215107,
+          0.9989689661501214,
+          1.408870696000032
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 84.50952078921756,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 8.230129501734305,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 73.80804869953329,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 23.318480977382386
+        }
+      }
+    },
+    "99": {
+      "whole_body_lowest_m": -0.0011859134340539146,
+      "supports_clearances_m": {
+        "bassin": -0.0011859134340539146,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.3446211591249735
+      },
+      "active_hand_lowest_m": 0.47554747736983605,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.8987432954090936,
+          1.0016842171315232,
+          1.4794105621287328
+        ],
+        "hanche_active": [
+          0.833797834888496,
+          0.9988884871427125,
+          1.2395682135026176
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 49.56856452389887,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 6.471053981472072,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 42.73015522122001,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 50.83720727543162
+        }
+      }
+    },
+    "106": {
+      "whole_body_lowest_m": -0.0004997595836578883,
+      "supports_clearances_m": {
+        "bassin": -0.0004997595836578883,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.48192069209719546
+      },
+      "active_hand_lowest_m": 0.6303512733210521,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.9686705645518487,
+          1.0003744729572897,
+          1.1302148925610442
+        ],
+        "hanche_active": [
+          0.9466579757002601,
+          0.9995197261546193,
+          1.0682658661703246
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 14.805611526087173,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 4.717003772891676,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 11.780639417225354,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 78.35058895045533
+        }
+      }
+    },
+    "112": {
+      "whole_body_lowest_m": -8.125560065713744e-06,
+      "supports_clearances_m": {
+        "bassin": -8.125560065713744e-06,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.5038612618251821
+      },
+      "active_hand_lowest_m": 0.6384106616057644,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          0.9992886027298603,
+          1.0000148681508414,
+          1.0027217302011624
+        ],
+        "hanche_active": [
+          0.9987977399613036,
+          0.9999876827265388,
+          1.0013733530792892
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.049729410168999,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 4.008975691357576,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.4638658786863354,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.4991515628303
+        }
+      }
+    },
+    "113": {
+      "whole_body_lowest_m": -4.4213711580809445e-09,
+      "supports_clearances_m": {
+        "bassin": -4.4213711580809445e-09,
+        "haut_du_dos": 0.0006570732610089169,
+        "lombaires": 0.015755301567749166,
+        "occiput_peau": 0.028021266807206333,
+        "occiput_cheveux": 2.7567148208618164e-07
+      },
+      "sole_min_m": {
+        "L": 0.5041149468733612,
+        "R": 0.5041149468733612
+      },
+      "active_hand_lowest_m": 0.638201330209634,
+      "inactive_arm_surface_max_displacement_m": 0.0,
+      "inactive_leg_surface_max_displacement_m": 0.0,
+      "local_edge_ratio_p05_median_p95": {
+        "aisselle_active": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche_active": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "angles_deg": {
+        "L": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        },
+        "R": {
+          "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+          "thigh_deviation_from_vertical_deg": 2.592840127340275,
+          "elbow_flexion_deg": 3.993460916657892,
+          "knee_flexion_deg": 89.7437064860626
+        }
+      },
+      "armpit_shell_before_subdivision": {
+        "signed_gap_p05_m": -0.00029571770517122624,
+        "fraction_below_body_by_more_than_1mm": 0.042587064676616916,
+        "samples": 5025
+      }
+    }
+  },
+  "rig_plan": {
+    "reference_commit": "3f40568021abef9daef934bfec1da409eef8be62",
+    "root_z": 0.16172291338443756,
+    "mat_top_z": 0.026,
+    "thorax_deg": 1.0390625,
+    "neck_deg": -10.72265625,
+    "head_deg": 6.0046875,
+    "neutral": {
+      "bassin": 0.025999996115070645,
+      "haut_du_dos": 0.02665707379745072,
+      "lombaires": 0.04175530210419097,
+      "occiput_peau": 0.054021267343648136,
+      "occiput_cheveux": 0.02600027620792389
+    },
+    "extension_before_soft_contact_correction": [
+      {
+        "hand_lowest_z": 0.08678041901130859,
+        "shoe_lowest_z": 0.03661341965198517,
+        "body_min_z": 0.01313851156603943,
+        "support": {
+          "bassin": 0.02191055137681447,
+          "haut_du_dos": 0.02665707379745072,
+          "lombaires": 0.04175530210419097,
+          "occiput_peau": 0.054021267343648136,
+          "occiput_cheveux": 0.02600027620792389
+        }
+      },
+      {
+        "hand_lowest_z": 0.08678036685724441,
+        "shoe_lowest_z": 0.03661341965198517,
+        "body_min_z": 0.01313857117066855,
+        "support": {
+          "bassin": 0.02191055137680928,
+          "haut_du_dos": 0.02665707379745072,
+          "lombaires": 0.04175530210419097,
+          "occiput_peau": 0.054021267343648136,
+          "occiput_cheveux": 0.02600027620792389
+        }
+      }
+    ],
+    "pose_contact_correction_max_m": {
+      "L": 0.004883393485504083,
+      "R": 0.004883393485509792
+    },
+    "arm_excursion_deg": 99.0,
+    "hip_excursion_deg": 88.0
+  },
+  "notes": "Les deux matrices de caméra ont été vérifiées sur les images entières. R et L proviennent des os et du signe de X au repos. Les distances de peau sont mesurées avant subdivision sur les régions de contact physiques.",
+  "current_surface_limit": "En extension à 99°, une bande de peau à la jonction bras-thorax descend localement de 12,86 mm sous le plan du tapis. Le bassin, le thorax et la tête restent en place. Ce point doit être corrigé avant tout MP4.",
+  "files": {
+    "emerald-male-dead-r3-source.blend": {
+      "bytes": 29415073,
+      "sha256": "5f3e8f2ce4807a76f77bad790ce0ac1389d01192b3f6e1c194e103ff5a0b012e"
+    },
+    "emerald-male-dead-r3-trace.json": {
+      "bytes": 508346,
+      "sha256": "68b4cb0f46b4bfba7d52ca208a2f7999373648861720025ec012b7c8c12f5007"
+    }
+  }
+}
