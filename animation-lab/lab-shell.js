@@ -71,7 +71,7 @@
   }
 
   function mountAvatars(panel) {
-    const tester = '../demo2/avatars-validation.html';
+    const tester = '../demo2/avatars-validation.html?v=1.2';
 
     const header = document.createElement('div');
     header.className = 'lab-avatar-intro';

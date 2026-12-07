@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.19",
+  "currentVersion": "0.44.20",
   "entries": [
+    {
+      "version": "0.44.20",
+      "displayVersion": "0.44.20",
+      "summary": [
+        "Améthyste femme : nouveau portrait, cadrage rapproché et douze étapes de transformation. Les autres avatars et le fonctionnement du curseur ne changent pas."
+      ]
+    },
     {
       "version": "0.44.19",
       "displayVersion": "0.44.19",
