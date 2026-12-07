@@ -1,0 +1,45 @@
+/* Only the copy embedded in animation-lab; the standalone validator stays unchanged. */
+html.lab-avatar-compact {
+  height: 100%;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.lab-avatar-compact body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 700px;
+  padding: 6px 6px 0;
+  overflow: hidden;
+}
+.lab-avatar-compact body > :is(.tag,h1,h2,p) { display: none; }
+.lab-avatar-compact .control {
+  position: static;
+  flex: none;
+  padding: 0 0 4px;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.avatar-bar {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr) 84px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px;
+}
+.avatar-bar label { font-size: .79rem; white-space: nowrap; }
+.avatar-bar :is(button,input) { min-width: 0; min-height: 44px; margin: 0; }
+.avatar-bar button { padding: 5px 3px; font-size: .84rem; white-space: nowrap; }
+#labAvatarOptions { padding: 5px 4px; max-height: 42dvh; overflow: auto; }
+#labAvatarOptions :is(button,select) { min-height: 44px; padding: 4px 6px; font-size: .875rem; }
+#labAvatarOptions .avatar-show-stages {
+  display: flex; align-items: center; gap: .35rem; min-height: 44px;
+  font-size: .85rem; font-weight: normal;
+}
+.avatar-show-stages input { width: 18px; height: 18px; }
+.avatar-gallery-scroll { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.lab-avatar-compact .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin: 0 0 6px; }
+.lab-avatar-compact .group { grid-column: 1/-1; margin: 6px 0 0; padding: 0 2px; font-size: .87rem; }
+.lab-avatar-compact .caption { padding: 5px; text-align: center; }
+.lab-avatar-compact .grid:not(.show-stages) .caption > :not(b) { display: none; }

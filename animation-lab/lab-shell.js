@@ -102,7 +102,7 @@
         message.hidden = !embedded || hasTester;
         // A gesture policy stops at the frame boundary. Apply it only to this borrowed
         // instance of the same-origin tester; the full-size standalone gallery is unchanged.
-        if (hasTester) embedded.documentElement.style.touchAction = 'manipulation';
+        if (hasTester) compactAvatarFrame(embedded);
       } catch {
         // The direct link remains usable when the browser restricts frame introspection.
         message.hidden = true;
@@ -110,5 +110,68 @@
     });
     frame.src = tester;
     panel.append(header, message, frame);
+  }
+
+  function compactAvatarFrame(doc) {
+    const controls = doc.querySelector('.control');
+    const gallery = doc.getElementById('gallery');
+    const slider = doc.getElementById('progress');
+    const sliderLabel = doc.querySelector('label[for="progress"]');
+    if (!controls || !gallery || !slider || !sliderLabel || controls.dataset.compact) return;
+    const rows = [...controls.querySelectorAll('.buttons')];
+    const style = doc.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = new URL('./lab-avatar-compact.css?v=1.3', location.href).href;
+    style.addEventListener('load', () => {
+      doc.documentElement.classList.add('lab-avatar-compact');
+      controls.dataset.compact = 'true';
+
+      const bar = doc.createElement('div');
+      bar.className = 'avatar-bar';
+      const out = doc.getElementById('pct');
+      sliderLabel.replaceChildren('Évolution ', out);
+      const toggle = doc.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = 'Options';
+      toggle.setAttribute('aria-controls', 'labAvatarOptions');
+      toggle.setAttribute('aria-expanded', 'false');
+      bar.append(sliderLabel, slider, toggle);
+
+      const options = doc.createElement('div');
+      options.id = 'labAvatarOptions';
+      options.hidden = true;
+      options.append(...rows);
+      const label = doc.createElement('label');
+      label.className = 'avatar-show-stages';
+      const stages = doc.createElement('input');
+      stages.type = 'checkbox';
+      stages.addEventListener('change', () => gallery.classList.toggle('show-stages', stages.checked));
+      label.append(stages, ' Afficher les étapes sous les portraits');
+      options.append(label);
+      toggle.addEventListener('click', () => {
+        options.hidden = !options.hidden;
+        toggle.setAttribute('aria-expanded', String(!options.hidden));
+      });
+      controls.prepend(bar, options);
+
+      const scroll = doc.createElement('div');
+      scroll.className = 'avatar-gallery-scroll';
+      scroll.setAttribute('role', 'region');
+      scroll.setAttribute('aria-label', 'Portraits des sept énergies');
+      scroll.tabIndex = 0;
+      gallery.before(scroll);
+      scroll.append(gallery);
+      for (const id of ['all', 'male', 'female', 'theme']) {
+        const input = doc.getElementById(id);
+        const update = () => {
+          scroll.scrollTop = 0;
+          const narrowed = doc.getElementById('theme').value !== 'all'
+            || !doc.getElementById('all').classList.contains('active');
+          toggle.textContent = narrowed ? 'Options •' : 'Options';
+        };
+        input?.addEventListener(id === 'theme' ? 'change' : 'click', update);
+      }
+    }, { once: true });
+    doc.head.append(style);
   }
 })();
