@@ -1,0 +1,129 @@
+{
+  "id": "press",
+  "title": "Chest Press",
+  "revision": 3,
+  "avatar": "male-green",
+  "status": "Candidat V7 pour relecture",
+  "file": "press-r3.mp4",
+  "sha256": "4de47e9efd1f119d868c6a752c5e1fdce3a358a1c2e75c6a850bee96155d0612",
+  "bytes": 128178,
+  "duration_ms": 2333,
+  "width": 416,
+  "height": 416,
+  "frames": 56,
+  "fps": 24,
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "audio": false,
+  "loop_seam_source": [
+    156,
+    101
+  ],
+  "control_camera": {
+    "file": "proofs/press-r3-controle.mp4",
+    "camera": "trois-quarts de contrôle, cadre élargi de 6,5 %",
+    "bytes": 148040,
+    "sha256": "abf7461273399fb55ee6b2d42b334fc18ed0abb1a8f65905995d581d59c674e0",
+    "original_frames": 56,
+    "native_frames_source": [
+      101,
+      156
+    ],
+    "width": 416,
+    "height": 416,
+    "h264_pixel_format": "yuv420p",
+    "display_fps": 24,
+    "duration_seconds": 2.333333,
+    "silent": true,
+    "two_cycles_decoded_frames": 112,
+    "matching_frames_after_second_decoder_cycle": true,
+    "framing_machine_headroom_pixels_min": 10,
+    "seam_rgb_mean_absolute_pixel_difference": 0.5213033160749507,
+    "median_rgb_mean_absolute_pixel_difference_of_other_adjacent_poses": 0.5482637604783037
+  },
+  "rig_source": "proofs/emerald-male-maquette-v7-non-definitive.blend",
+  "rig_checkpoint": "3f40568021abef9daef934bfec1da409eef8be62",
+  "independent_audit": "proofs/emerald-male-v7-audit-non-definitive.json",
+  "reference": [
+    {
+      "source": "demo2/exercise-mannequins-v7.js",
+      "id": "press",
+      "label": "Départ",
+      "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/start.webp",
+      "sha256": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db"
+    },
+    {
+      "source": "demo2/exercise-mannequins-v7.js",
+      "id": "press",
+      "label": "Arrivée",
+      "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/end.webp",
+      "sha256": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+    }
+  ],
+  "measurements": {
+    "whole_and_half_frame_count": 113,
+    "fixed_mount": true,
+    "grip_diameter_mm": 38,
+    "final_elbow_flexion_deg": 14.625,
+    "max_wrist_axis_angle_deg": 13.835341319578195,
+    "max_wrist_angle_v6_comparison_deg": 24.015103923663034,
+    "min_triangle_cylinder_gap_mm": 0.4047382584231145,
+    "plate_min_gap_mm": 3.999948501586914,
+    "seat_and_foot_transform_drift": 0,
+    "rig_seam_matrix_max_difference": 0.0
+  },
+  "decoded": {
+    "lat": {
+      "file": "press-r3.mp4",
+      "camera": "latérale proche du catalogue",
+      "bytes": 128178,
+      "sha256": "4de47e9efd1f119d868c6a752c5e1fdce3a358a1c2e75c6a850bee96155d0612",
+      "original_frames": 56,
+      "native_frames_source": [
+        101,
+        156
+      ],
+      "width": 416,
+      "height": 416,
+      "h264_pixel_format": "yuv420p",
+      "display_fps": 24,
+      "duration_seconds": 2.333333,
+      "silent": true,
+      "two_cycles_decoded_frames": 112,
+      "matching_frames_after_second_decoder_cycle": true,
+      "framing_machine_headroom_pixels_min": 8,
+      "seam_rgb_mean_absolute_pixel_difference": 0.4100522374260355,
+      "median_rgb_mean_absolute_pixel_difference_of_other_adjacent_poses": 0.7316340760601578
+    },
+    "3q": {
+      "file": "proofs/press-r3-controle.mp4",
+      "camera": "trois-quarts de contrôle, cadre élargi de 6,5 %",
+      "bytes": 148040,
+      "sha256": "abf7461273399fb55ee6b2d42b334fc18ed0abb1a8f65905995d581d59c674e0",
+      "original_frames": 56,
+      "native_frames_source": [
+        101,
+        156
+      ],
+      "width": 416,
+      "height": 416,
+      "h264_pixel_format": "yuv420p",
+      "display_fps": 24,
+      "duration_seconds": 2.333333,
+      "silent": true,
+      "two_cycles_decoded_frames": 112,
+      "matching_frames_after_second_decoder_cycle": true,
+      "framing_machine_headroom_pixels_min": 10,
+      "seam_rgb_mean_absolute_pixel_difference": 0.5213033160749507,
+      "median_rgb_mean_absolute_pixel_difference_of_other_adjacent_poses": 0.5482637604783037
+    }
+  },
+  "notes": [
+    "Toutes les images proviennent de Blender aux 24 instants originaux par seconde, avec deux caméras fixes.",
+    "Les deux poignées sont chacune solidaires de leur levier et les 5 plaques sélectionnées partagent un seul groupe de translation.",
+    "Les paumes roulent autour du cylindre fixe sans translation axiale. Le manchon de 38 mm reste libre d’interpénétration aux sept poses testées sur la surface subdivisée.",
+    "Les caméras restent fixes. La caméra de contrôle conserve la direction du checkpoint et élargit le cadre de 6,5 % pour montrer le haut de la colonne.",
+    "Le correctif d’emmanchure est géométrique. Des points de la coque brute restent signalés par le test de distance signée à la peau à l’arrivée sur le mesh avant subdivision."
+  ],
+  "visual_review": "Les 56 images décodées par caméra ont été parcourues. L’emmanchure couvre la peau en fin de poussée dans les deux vues. Le haut de la colonne garde au moins 8 px de marge au latéral et 10 px au trois-quarts."
+}
