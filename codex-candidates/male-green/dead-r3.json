@@ -1,0 +1,3543 @@
+{
+  "id": "dead",
+  "title": "Dead Bug",
+  "revision": 3,
+  "avatar": "male-green",
+  "status": "Candidat privé récupéré pour contrôle José",
+  "file": "dead-r3.mp4",
+  "sha256": "d5a66679abc070ef3d0a563a6fa4d8c7413d2cd3e7c7be4c788d574e1cab4e0a",
+  "bytes": 180282,
+  "mp4_control": {
+    "file": "proofs/dead-r3-controle.mp4",
+    "bytes": 184682,
+    "sha256": "f822b076a7cd8ec18ebee8f117807b559ae4fca32c809969173d715fd117baef",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_tracks": 0,
+    "dimensions_px": [
+      416,
+      416
+    ],
+    "frames_per_second": 24,
+    "native_frames_per_cycle": 112,
+    "distinct_original_rasters": 57,
+    "exact_native_repeat_groups_nonconsecutive": [
+      [
+        1,
+        57
+      ],
+      [
+        2,
+        56
+      ],
+      [
+        3,
+        55
+      ],
+      [
+        4,
+        54
+      ],
+      [
+        5,
+        53
+      ],
+      [
+        6,
+        52
+      ],
+      [
+        7,
+        51
+      ],
+      [
+        8,
+        50
+      ],
+      [
+        9,
+        49
+      ],
+      [
+        10,
+        48
+      ],
+      [
+        11,
+        47
+      ],
+      [
+        12,
+        46
+      ],
+      [
+        13,
+        45
+      ],
+      [
+        14,
+        44
+      ],
+      [
+        15,
+        43
+      ],
+      [
+        16,
+        42
+      ],
+      [
+        17,
+        41
+      ],
+      [
+        18,
+        40
+      ],
+      [
+        19,
+        39
+      ],
+      [
+        20,
+        38
+      ],
+      [
+        21,
+        37
+      ],
+      [
+        22,
+        36
+      ],
+      [
+        23,
+        35
+      ],
+      [
+        24,
+        34
+      ],
+      [
+        25,
+        33
+      ],
+      [
+        26,
+        32
+      ],
+      [
+        27,
+        31
+      ],
+      [
+        28,
+        30
+      ],
+      [
+        58,
+        112
+      ],
+      [
+        59,
+        111
+      ],
+      [
+        60,
+        110
+      ],
+      [
+        61,
+        109
+      ],
+      [
+        62,
+        108
+      ],
+      [
+        63,
+        107
+      ],
+      [
+        64,
+        106
+      ],
+      [
+        65,
+        105
+      ],
+      [
+        66,
+        104
+      ],
+      [
+        67,
+        103
+      ],
+      [
+        68,
+        102
+      ],
+      [
+        69,
+        101
+      ],
+      [
+        70,
+        100
+      ],
+      [
+        71,
+        99
+      ],
+      [
+        72,
+        98
+      ],
+      [
+        73,
+        97
+      ],
+      [
+        74,
+        96
+      ],
+      [
+        75,
+        95
+      ],
+      [
+        76,
+        94
+      ],
+      [
+        77,
+        93
+      ],
+      [
+        78,
+        92
+      ],
+      [
+        79,
+        91
+      ],
+      [
+        80,
+        90
+      ],
+      [
+        81,
+        89
+      ],
+      [
+        82,
+        88
+      ],
+      [
+        83,
+        87
+      ],
+      [
+        84,
+        86
+      ]
+    ],
+    "distinct_decoded_rasters": 112,
+    "exact_consecutive_duplicate_indices": [],
+    "duration_seconds": 4.666667,
+    "decoded_frames_over_two_loops": 224,
+    "two_decoded_cycles_bit_identical": true,
+    "max_rgb_mae_native_to_decode_0_255": 1.6394346338757397,
+    "seam_rgb_mae_0_255": 0.5810007550542406,
+    "median_rgb_mae_other_frame_steps_0_255": 1.005909455128205,
+    "neutral_images_1_vs_57_rgb_mae_after_encoding": 0.23717756102071005
+  },
+  "fps": 24,
+  "frames": 112,
+  "dimensions": [
+    416,
+    416
+  ],
+  "duration_ms": 4667,
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "audio_tracks": 0,
+  "source_checkpoint": "ce4d7eb8521ffe802a784b4714c9b2d061318fc7",
+  "source_blender": "proofs/emerald-male-dead-r3-source-candidat.blend",
+  "source_audit": "proofs/emerald-male-dead-r3-audit-candidat.json",
+  "dense_trace": "proofs/emerald-male-dead-r3-trace-candidat.json",
+  "proof_board": {
+    "file": "proofs/emerald-male-dead-r3-preuves.jpg",
+    "bytes": 160596,
+    "sha256": "a6ee95dfd9476d78c27624c6128dbed8a4ce0ecd6456b6a16b71787ba73f2924"
+  },
+  "anatomical_labels": {
+    "droite": {
+      "suffix": "R",
+      "sign": -1,
+      "bras": [
+        -0.22100000083446503,
+        0.004999999888241291,
+        1.4830000400543213
+      ],
+      "hanche": [
+        -0.10499999672174454,
+        0.014000000432133675,
+        0.9599999785423279
+      ]
+    },
+    "gauche": {
+      "suffix": "L",
+      "sign": 1,
+      "bras": [
+        0.22100000083446503,
+        0.004999999888241291,
+        1.4830000400543213
+      ],
+      "hanche": [
+        0.10499999672174454,
+        0.014000000432133675,
+        0.9599999785423279
+      ]
+    }
+  },
+  "original_references": {
+    "catalogue_path": "demo2/exercise-mannequins-v7.js",
+    "id": "dead",
+    "guide": [
+      "Allonge-toi sur le dos, bras vers le plafond, hanches et genoux fléchis à environ 90°. Garde le bas du dos stable et contracte doucement le ventre.",
+      "Expire en éloignant lentement un bras et la jambe opposée. Arrête avant que le dos ne se creuse. Reviens en inspirant, puis change de côté.",
+      "Ne cherche pas à toucher le sol à tout prix. Réduis l’amplitude si le dos se creuse. Ne bloque pas ta respiration."
+    ],
+    "caveat": "",
+    "images": [
+      {
+        "label": "Départ",
+        "credit": "Mannequin · CC0 · illustration IA",
+        "source": "https://github.com/MarvinNazari/exercise-images/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug",
+        "sha256": "8be687746fad2b82ee8b499f07a8915a03eca00010a06cf94ecb2dc7ed044f20",
+        "dimensions": [
+          1536,
+          512
+        ],
+        "source_url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug/start.webp",
+        "file": "dead-v7-0.webp"
+      },
+      {
+        "label": "Arrivée",
+        "credit": "Mannequin · CC0 · illustration IA",
+        "source": "https://github.com/MarvinNazari/exercise-images/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug",
+        "sha256": "1bc53665da7765f29798cf53cdb1073cce2a99c446f1386afbfd2c713d84e3ed",
+        "dimensions": [
+          1536,
+          512
+        ],
+        "source_url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/dead-bug/end.webp",
+        "file": "dead-v7-1.webp"
+      }
+    ]
+  },
+  "recovered_assets": {
+    "native_lat_png_count": 112,
+    "native_opposite_png_count": 112,
+    "native_opposite_frames_missing_at_resume": 0,
+    "new_blender_renders_in_resume": 0,
+    "encoding": "Deux MP4 récupérés de la même session, contrôlés après décodage ; H.264 produit à partir des 112 images natives de chaque vue."
+  },
+  "decoded": {
+    "lat": {
+      "file": "dead-r3.mp4",
+      "bytes": 180282,
+      "sha256": "d5a66679abc070ef3d0a563a6fa4d8c7413d2cd3e7c7be4c788d574e1cab4e0a",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "dimensions_px": [
+        416,
+        416
+      ],
+      "frames_per_second": 24,
+      "native_frames_per_cycle": 112,
+      "distinct_original_rasters": 57,
+      "exact_native_repeat_groups_nonconsecutive": [
+        [
+          1,
+          57
+        ],
+        [
+          2,
+          56
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          54
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          6,
+          52
+        ],
+        [
+          7,
+          51
+        ],
+        [
+          8,
+          50
+        ],
+        [
+          9,
+          49
+        ],
+        [
+          10,
+          48
+        ],
+        [
+          11,
+          47
+        ],
+        [
+          12,
+          46
+        ],
+        [
+          13,
+          45
+        ],
+        [
+          14,
+          44
+        ],
+        [
+          15,
+          43
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          17,
+          41
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          19,
+          39
+        ],
+        [
+          20,
+          38
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          23,
+          35
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          58,
+          112
+        ],
+        [
+          59,
+          111
+        ],
+        [
+          60,
+          110
+        ],
+        [
+          61,
+          109
+        ],
+        [
+          62,
+          108
+        ],
+        [
+          63,
+          107
+        ],
+        [
+          64,
+          106
+        ],
+        [
+          65,
+          105
+        ],
+        [
+          66,
+          104
+        ],
+        [
+          67,
+          103
+        ],
+        [
+          68,
+          102
+        ],
+        [
+          69,
+          101
+        ],
+        [
+          70,
+          100
+        ],
+        [
+          71,
+          99
+        ],
+        [
+          72,
+          98
+        ],
+        [
+          73,
+          97
+        ],
+        [
+          74,
+          96
+        ],
+        [
+          75,
+          95
+        ],
+        [
+          76,
+          94
+        ],
+        [
+          77,
+          93
+        ],
+        [
+          78,
+          92
+        ],
+        [
+          79,
+          91
+        ],
+        [
+          80,
+          90
+        ],
+        [
+          81,
+          89
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          83,
+          87
+        ],
+        [
+          84,
+          86
+        ]
+      ],
+      "distinct_decoded_rasters": 112,
+      "exact_consecutive_duplicate_indices": [],
+      "duration_seconds": 4.666667,
+      "decoded_frames_over_two_loops": 224,
+      "two_decoded_cycles_bit_identical": true,
+      "max_rgb_mae_native_to_decode_0_255": 1.4772135416666667,
+      "seam_rgb_mae_0_255": 0.46694711538461536,
+      "median_rgb_mae_other_frame_steps_0_255": 1.0000520062869822,
+      "neutral_images_1_vs_57_rgb_mae_after_encoding": 0.2913372935157791
+    },
+    "controle": {
+      "file": "proofs/dead-r3-controle.mp4",
+      "bytes": 184682,
+      "sha256": "f822b076a7cd8ec18ebee8f117807b559ae4fca32c809969173d715fd117baef",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "dimensions_px": [
+        416,
+        416
+      ],
+      "frames_per_second": 24,
+      "native_frames_per_cycle": 112,
+      "distinct_original_rasters": 57,
+      "exact_native_repeat_groups_nonconsecutive": [
+        [
+          1,
+          57
+        ],
+        [
+          2,
+          56
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          54
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          6,
+          52
+        ],
+        [
+          7,
+          51
+        ],
+        [
+          8,
+          50
+        ],
+        [
+          9,
+          49
+        ],
+        [
+          10,
+          48
+        ],
+        [
+          11,
+          47
+        ],
+        [
+          12,
+          46
+        ],
+        [
+          13,
+          45
+        ],
+        [
+          14,
+          44
+        ],
+        [
+          15,
+          43
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          17,
+          41
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          19,
+          39
+        ],
+        [
+          20,
+          38
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          23,
+          35
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          58,
+          112
+        ],
+        [
+          59,
+          111
+        ],
+        [
+          60,
+          110
+        ],
+        [
+          61,
+          109
+        ],
+        [
+          62,
+          108
+        ],
+        [
+          63,
+          107
+        ],
+        [
+          64,
+          106
+        ],
+        [
+          65,
+          105
+        ],
+        [
+          66,
+          104
+        ],
+        [
+          67,
+          103
+        ],
+        [
+          68,
+          102
+        ],
+        [
+          69,
+          101
+        ],
+        [
+          70,
+          100
+        ],
+        [
+          71,
+          99
+        ],
+        [
+          72,
+          98
+        ],
+        [
+          73,
+          97
+        ],
+        [
+          74,
+          96
+        ],
+        [
+          75,
+          95
+        ],
+        [
+          76,
+          94
+        ],
+        [
+          77,
+          93
+        ],
+        [
+          78,
+          92
+        ],
+        [
+          79,
+          91
+        ],
+        [
+          80,
+          90
+        ],
+        [
+          81,
+          89
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          83,
+          87
+        ],
+        [
+          84,
+          86
+        ]
+      ],
+      "distinct_decoded_rasters": 112,
+      "exact_consecutive_duplicate_indices": [],
+      "duration_seconds": 4.666667,
+      "decoded_frames_over_two_loops": 224,
+      "two_decoded_cycles_bit_identical": true,
+      "max_rgb_mae_native_to_decode_0_255": 1.6394346338757397,
+      "seam_rgb_mae_0_255": 0.5810007550542406,
+      "median_rgb_mae_other_frame_steps_0_255": 1.005909455128205,
+      "neutral_images_1_vs_57_rgb_mae_after_encoding": 0.23717756102071005
+    }
+  },
+  "trace_contralateral_review": {
+    "premiere": {
+      "bras": "R",
+      "jambe": "L",
+      "instant_count": 447,
+      "min_active_distal_displacement_m": 0.0002569435735720181,
+      "max_inactive_joint_motion_m": 0.0
+    },
+    "seconde": {
+      "bras": "L",
+      "jambe": "R",
+      "instant_count": 447,
+      "min_active_distal_displacement_m": 0.0002569435735720181,
+      "max_inactive_joint_motion_m": 0.0
+    }
+  },
+  "dense_kinematics": {
+    "dense_samples": 897,
+    "sampling_interval_frames": 0.125,
+    "sampling_hz": 192,
+    "stationary_bone_max_translation_m": 0.0,
+    "stationary_bone_max_matrix_difference": 0.0,
+    "inactive_limb_max_translation_m": 0.0,
+    "inactive_limb_max_matrix_difference": 0.0,
+    "max_adjacent_sample_angle_deg": 0.6367341400906837,
+    "minimum_active_displacement_inside_half_cycle_m": 0.0002561085007961811,
+    "duplicate_seam_max_matrix_difference": 0.0,
+    "neutral_middle_max_matrix_difference": 0.0,
+    "max_angle_step_to_frame": 14.25
+  },
+  "key_poses": {
+    "1": "Neutre, bras vers le plafond et genoux en tablette.",
+    "29": "Bras droit avec jambe gauche. Coude droit à environ 9° de flexion et genou gauche à 12°.",
+    "57": "Retour complet au neutre.",
+    "85": "Bras gauche avec jambe droite. Coude gauche à environ 9° de flexion et genou droit à 12°.",
+    "113": "Même pose que 1. Seule la plage 1–112 est encodée."
+  },
+  "key_joint_angles_deg": {
+    "1": {
+      "L": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 89.7437064860626
+      },
+      "R": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 89.7437064860626
+      }
+    },
+    "29": {
+      "L": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 86.68499751156916,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 11.919239323410546
+      },
+      "R": {
+        "upper_arm_deviation_from_vertical_deg": 90.99858982151237,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 8.959536502257368,
+        "knee_flexion_deg": 89.7437064860626
+      }
+    },
+    "57": {
+      "L": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 89.7437064860626
+      },
+      "R": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 89.7437064860626
+      }
+    },
+    "85": {
+      "L": {
+        "upper_arm_deviation_from_vertical_deg": 90.99858982151237,
+        "thigh_deviation_from_vertical_deg": 2.592840127340275,
+        "elbow_flexion_deg": 8.959536502257368,
+        "knee_flexion_deg": 89.7437064860626
+      },
+      "R": {
+        "upper_arm_deviation_from_vertical_deg": 3.033832998649441,
+        "thigh_deviation_from_vertical_deg": 86.68499751156916,
+        "elbow_flexion_deg": 3.993460916657892,
+        "knee_flexion_deg": 11.919239323410546
+      }
+    }
+  },
+  "surface_checks": {
+    "mat_top_world_z_m": 0.026000000536441803,
+    "render_topology_113_integer_frames": {
+      "1": {
+        "peau": {
+          "all_min_m": -4.4213711580809445e-09,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008259136647989107,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "2": {
+        "peau": {
+          "all_min_m": -8.125560068322768e-06,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008274767972553276,
+          "right_shoulder_min_m": -0.000435807201574101,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "3": {
+        "peau": {
+          "all_min_m": -3.18631273636405e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008320648667258512,
+          "right_shoulder_min_m": -0.00043187329501892524,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "4": {
+        "peau": {
+          "all_min_m": -7.825020310925357e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008393366366029942,
+          "right_shoulder_min_m": -0.00042522737712125114,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "5": {
+        "peau": {
+          "all_min_m": -0.00017096526992357863,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008487407638999134,
+          "right_shoulder_min_m": -0.00041612276761618383,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "6": {
+        "peau": {
+          "all_min_m": -0.0002776725385001677,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008595068585458915,
+          "right_shoulder_min_m": -0.0004045892688364916,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "7": {
+        "peau": {
+          "all_min_m": -0.00038975913722083533,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008707289298931858,
+          "right_shoulder_min_m": -0.0003907907935553623,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "8": {
+        "peau": {
+          "all_min_m": -0.0004972561886372462,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008813400547343975,
+          "right_shoulder_min_m": -0.0003748912545511185,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "9": {
+        "peau": {
+          "all_min_m": -0.0005894348559603024,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008902211557875322,
+          "right_shoulder_min_m": -0.0003570992680596019,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "10": {
+        "peau": {
+          "all_min_m": -0.0006685300493116386,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00905801791096067,
+          "right_shoulder_min_m": -0.0003376681538367621,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "11": {
+        "peau": {
+          "all_min_m": -0.0008069470396723788,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00920619516869045,
+          "right_shoulder_min_m": -0.00031679162697292873,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "12": {
+        "peau": {
+          "all_min_m": -0.000902731814613339,
+          "right_shoulder_min_m": 0.003465926978173023,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009309147409411273,
+          "right_shoulder_min_m": -0.00029473790838518976,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "13": {
+        "peau": {
+          "all_min_m": -0.000989590692466652,
+          "right_shoulder_min_m": 0.003465926978173023,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08048403263092041,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009412874401749066,
+          "right_shoulder_min_m": -0.0002718348235937751,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "14": {
+        "peau": {
+          "all_min_m": -0.0010260539645324251,
+          "right_shoulder_min_m": 0.0034659716816566044,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08048403263092041,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009557922198460078,
+          "right_shoulder_min_m": -0.000248320791203821,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "15": {
+        "peau": {
+          "all_min_m": -0.0010465577759889988,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00970015382861908,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "16": {
+        "peau": {
+          "all_min_m": -0.0010822163939794016,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009774212748255212,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "17": {
+        "peau": {
+          "all_min_m": -0.001035844118328827,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009929333634541682,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "18": {
+        "peau": {
+          "all_min_m": -0.0009118218884950902,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010034625390301588,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "19": {
+        "peau": {
+          "all_min_m": -0.0007188519807446725,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010172982506282902,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "20": {
+        "peau": {
+          "all_min_m": -0.00046915334547970033,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010287378654418922,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "21": {
+        "peau": {
+          "all_min_m": -0.00026052199834564194,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010429476262783816,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "22": {
+        "peau": {
+          "all_min_m": -2.356384217874763e-05,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.01049799192585038,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "23": {
+        "peau": {
+          "all_min_m": 0.00023407713756412596,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010504921076667978,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "24": {
+        "peau": {
+          "all_min_m": 0.0003557757033739173,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010471170042909067,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "25": {
+        "peau": {
+          "all_min_m": 0.00036620651620961064,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010414560612087453,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "26": {
+        "peau": {
+          "all_min_m": 0.00037449156183599897,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010405724057386906,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "27": {
+        "peau": {
+          "all_min_m": 0.0003804818286359257,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010389094412057598,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "28": {
+        "peau": {
+          "all_min_m": 0.0003840879096474459,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010407959030897945,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "29": {
+        "peau": {
+          "all_min_m": 0.00038532470602653524,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010413755593406931,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "30": {
+        "peau": {
+          "all_min_m": 0.0003840879096474459,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010407959030897945,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "31": {
+        "peau": {
+          "all_min_m": 0.0003804818286359257,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010389094412057598,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "32": {
+        "peau": {
+          "all_min_m": 0.00037449156183599897,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010405724057386906,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "33": {
+        "peau": {
+          "all_min_m": 0.00036620651620961064,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010414560612087453,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "34": {
+        "peau": {
+          "all_min_m": 0.0003557757033739173,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010471170042909067,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "35": {
+        "peau": {
+          "all_min_m": 0.00023407713756412596,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010504921076667978,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "36": {
+        "peau": {
+          "all_min_m": -2.356384217874763e-05,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.01049799192585038,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "37": {
+        "peau": {
+          "all_min_m": -0.00026052199834564194,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010429476262783816,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "38": {
+        "peau": {
+          "all_min_m": -0.00046915334547970033,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010287378654418922,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "39": {
+        "peau": {
+          "all_min_m": -0.0007188519807446725,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010172982506282902,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "40": {
+        "peau": {
+          "all_min_m": -0.0009118218884950902,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010034625390301588,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "41": {
+        "peau": {
+          "all_min_m": -0.001035844118328827,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009929333634541682,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "42": {
+        "peau": {
+          "all_min_m": -0.0010822163939794016,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009774212748255212,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "43": {
+        "peau": {
+          "all_min_m": -0.0010465577759889988,
+          "right_shoulder_min_m": 0.0034659865828177983,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00970015382861908,
+          "right_shoulder_min_m": -0.00022447893325719392,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "44": {
+        "peau": {
+          "all_min_m": -0.0010260539645324251,
+          "right_shoulder_min_m": 0.0034659716816566044,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08048403263092041,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009557922198460078,
+          "right_shoulder_min_m": -0.000248320791203821,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "45": {
+        "peau": {
+          "all_min_m": -0.000989590692466652,
+          "right_shoulder_min_m": 0.003465926978173023,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08048403263092041,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009412874401749066,
+          "right_shoulder_min_m": -0.0002718348235937751,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "46": {
+        "peau": {
+          "all_min_m": -0.000902731814613339,
+          "right_shoulder_min_m": 0.003465926978173023,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009309147409411273,
+          "right_shoulder_min_m": -0.00029473790838518976,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "47": {
+        "peau": {
+          "all_min_m": -0.0008069470396723788,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00920619516869045,
+          "right_shoulder_min_m": -0.00031679162697292873,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "48": {
+        "peau": {
+          "all_min_m": -0.0006685300493116386,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0738292932510376,
+            0.13279587030410767,
+            0.9889313578605652
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00905801791096067,
+          "right_shoulder_min_m": -0.0003376681538367621,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "49": {
+        "peau": {
+          "all_min_m": -0.0005894348559603024,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008902211557875322,
+          "right_shoulder_min_m": -0.0003570992680596019,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "50": {
+        "peau": {
+          "all_min_m": -0.0004972561886372462,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008813400547343975,
+          "right_shoulder_min_m": -0.0003748912545511185,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "51": {
+        "peau": {
+          "all_min_m": -0.00038975913722083533,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008707289298931858,
+          "right_shoulder_min_m": -0.0003907907935553623,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "52": {
+        "peau": {
+          "all_min_m": -0.0002776725385001677,
+          "right_shoulder_min_m": 0.003465912077011829,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008595068585458915,
+          "right_shoulder_min_m": -0.0004045892688364916,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "53": {
+        "peau": {
+          "all_min_m": -0.00017096526992357863,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008487407638999134,
+          "right_shoulder_min_m": -0.00041612276761618383,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "54": {
+        "peau": {
+          "all_min_m": -7.825020310925357e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008393366366029942,
+          "right_shoulder_min_m": -0.00042522737712125114,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "55": {
+        "peau": {
+          "all_min_m": -3.18631273636405e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008320648667258512,
+          "right_shoulder_min_m": -0.00043187329501892524,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "56": {
+        "peau": {
+          "all_min_m": -8.125560068322768e-06,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008274767972553276,
+          "right_shoulder_min_m": -0.000435807201574101,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "57": {
+        "peau": {
+          "all_min_m": -4.4213711580809445e-09,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008259136647989107,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "58": {
+        "peau": {
+          "all_min_m": -8.125560068322768e-06,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00827478287371966,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00043585190505768256,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "59": {
+        "peau": {
+          "all_min_m": -3.18631273636405e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008320663568419706,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004318583938577314,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "60": {
+        "peau": {
+          "all_min_m": -7.825020310925357e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00839336636603255,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000425242278282445,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "61": {
+        "peau": {
+          "all_min_m": -0.00017099507224596633,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008487407638999134,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004161376687773777,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "62": {
+        "peau": {
+          "all_min_m": -0.00027767253850277673,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008595083486622718,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004045892688364916,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "63": {
+        "peau": {
+          "all_min_m": -0.0003897591372182263,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008707229694287083,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000390790793550172,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "64": {
+        "peau": {
+          "all_min_m": -0.000497271089795831,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008813355843860393,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00037490615571231234,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "65": {
+        "peau": {
+          "all_min_m": -0.0005894348559603024,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008902151953227938,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0003571290703819896,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "66": {
+        "peau": {
+          "all_min_m": -0.0006686045551202169,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00905801791096067,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0003376681538367621,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "67": {
+        "peau": {
+          "all_min_m": -0.0008069768419947665,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00920619516869306,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00031679162697292873,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "68": {
+        "peau": {
+          "all_min_m": -0.0009027914192607234,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465926978167805,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009309192112897463,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00029476771070757746,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "69": {
+        "peau": {
+          "all_min_m": -0.000989590692466652,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465926978167805,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08048404008150101,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009412874401749066,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00027184972475496894,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "70": {
+        "peau": {
+          "all_min_m": -0.0010260241622100374,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.0034659716816513864,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08048404008150101,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009557892396132472,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000248320791203821,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "71": {
+        "peau": {
+          "all_min_m": -0.001046542874825196,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00970015382861908,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "72": {
+        "peau": {
+          "all_min_m": -0.0010822163939794016,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009774212748249994,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "73": {
+        "peau": {
+          "all_min_m": -0.001035844118328827,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009929318733380488,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "74": {
+        "peau": {
+          "all_min_m": -0.0009118218884950902,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010034610489140394,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "75": {
+        "peau": {
+          "all_min_m": -0.0007188519807446725,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010172967605124317,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "76": {
+        "peau": {
+          "all_min_m": -0.00046915334547970033,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010287378654413704,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "77": {
+        "peau": {
+          "all_min_m": -0.00026052199834564194,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.0104294911639424,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "78": {
+        "peau": {
+          "all_min_m": -2.356384217874763e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010498006827014184,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "79": {
+        "peau": {
+          "all_min_m": 0.00023407713756412596,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010504935977826563,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "80": {
+        "peau": {
+          "all_min_m": 0.0003557459010515296,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010471199845228846,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "81": {
+        "peau": {
+          "all_min_m": 0.0003662214173734135,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010414590414402014,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "82": {
+        "peau": {
+          "all_min_m": 0.0003744766606748051,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010405724057386906,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "83": {
+        "peau": {
+          "all_min_m": 0.0003804669274773409,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010389094412057598,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "84": {
+        "peau": {
+          "all_min_m": 0.00038407300848886106,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.01040797393206172,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "85": {
+        "peau": {
+          "all_min_m": 0.0003852800025455627,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010413770494568125,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "86": {
+        "peau": {
+          "all_min_m": 0.00038407300848886106,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.01040797393206172,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "87": {
+        "peau": {
+          "all_min_m": 0.0003804669274773409,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010389094412057598,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "88": {
+        "peau": {
+          "all_min_m": 0.0003744766606748051,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010405724057386906,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "89": {
+        "peau": {
+          "all_min_m": 0.0003662214173734135,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010414590414402014,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "90": {
+        "peau": {
+          "all_min_m": 0.0003557459010515296,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010471199845228846,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "91": {
+        "peau": {
+          "all_min_m": 0.00023407713756412596,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010504935977826563,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "92": {
+        "peau": {
+          "all_min_m": -2.356384217874763e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010498006827014184,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "93": {
+        "peau": {
+          "all_min_m": -0.00026052199834564194,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.0104294911639424,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "94": {
+        "peau": {
+          "all_min_m": -0.00046915334547970033,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010287378654413704,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "95": {
+        "peau": {
+          "all_min_m": -0.0007188519807446725,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010172967605124317,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "96": {
+        "peau": {
+          "all_min_m": -0.0009118218884950902,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010034610489140394,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "97": {
+        "peau": {
+          "all_min_m": -0.001035844118328827,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009929318733380488,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "98": {
+        "peau": {
+          "all_min_m": -0.0010822163939794016,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009774212748249994,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "99": {
+        "peau": {
+          "all_min_m": -0.001046542874825196,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.00346598658281258,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0804852843284607,
+            0.13467678427696228,
+            0.9829235672950745
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00970015382861908,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00022447893325719392,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "100": {
+        "peau": {
+          "all_min_m": -0.0010260241622100374,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.0034659716816513864,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08048404008150101,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009557892396132472,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000248320791203821,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "101": {
+        "peau": {
+          "all_min_m": -0.000989590692466652,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465926978167805,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08048404008150101,
+            0.13292959332466125,
+            0.989028811454773
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009412874401749066,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00027184972475496894,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "102": {
+        "peau": {
+          "all_min_m": -0.0009027914192607234,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465926978167805,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009309192112897463,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00029476771070757746,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "103": {
+        "peau": {
+          "all_min_m": -0.0008069768419947665,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00920619516869306,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00031679162697292873,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "104": {
+        "peau": {
+          "all_min_m": -0.0006686045551202169,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0738292932510376,
+            0.13279590010643005,
+            0.98893141746521
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00905801791096067,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0003376681538367621,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "105": {
+        "peau": {
+          "all_min_m": -0.0005894348559603024,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008902151953227938,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0003571290703819896,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "106": {
+        "peau": {
+          "all_min_m": -0.000497271089795831,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008813355843860393,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00037490615571231234,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "107": {
+        "peau": {
+          "all_min_m": -0.0003897591372182263,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008707229694287083,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000390790793550172,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "108": {
+        "peau": {
+          "all_min_m": -0.00027767253850277673,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465912077006611,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008595083486622718,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004045892688364916,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "109": {
+        "peau": {
+          "all_min_m": -0.00017099507224596633,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008487407638999134,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004161376687773777,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "110": {
+        "peau": {
+          "all_min_m": -7.825020310925357e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00839336636603255,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000425242278282445,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "111": {
+        "peau": {
+          "all_min_m": -3.18631273636405e-05,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008320663568419706,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.0004318583938577314,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "112": {
+        "peau": {
+          "all_min_m": -8.125560068322768e-06,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00827478287371966,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.00043585190505768256,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "113": {
+        "peau": {
+          "all_min_m": -4.4213711580809445e-09,
+          "right_shoulder_min_m": 0.003465897175850635,
+          "left_shoulder_min_m": 0.003465897175845417,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07382950931787491,
+            0.12949733436107635,
+            0.9978082180023193
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008259136647989107,
+          "right_shoulder_min_m": -0.000437178108403935,
+          "left_shoulder_min_m": -0.000437178108403935,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      }
+    },
+    "subdivision_18_sampled_frames": {
+      "1": {
+        "peau": {
+          "all_min_m": 0.00012959111621205222,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07404696196317673,
+            0.1303781419992447,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00812107753150687,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "8": {
+        "peau": {
+          "all_min_m": -0.00035287883449253155,
+          "right_shoulder_min_m": 0.0035104815866969508,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008650441444601725,
+          "right_shoulder_min_m": -0.0008505065211995289,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "15": {
+        "peau": {
+          "all_min_m": -0.0009310739776001442,
+          "right_shoulder_min_m": 0.0035107498076088484,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0771125853061676,
+            0.1337299644947052,
+            0.9859310388565063
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009559650820744336,
+          "right_shoulder_min_m": -0.0007487911948017567,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "22": {
+        "peau": {
+          "all_min_m": 0.00013799454852969628,
+          "right_shoulder_min_m": 0.0035107498076088484,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010390554540503721,
+          "right_shoulder_min_m": -0.0007487911948017567,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "29": {
+        "peau": {
+          "all_min_m": 0.0004476564018217888,
+          "right_shoulder_min_m": 0.0035107498076088484,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07404696196317673,
+            0.1303781419992447,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010348056380349635,
+          "right_shoulder_min_m": -0.0007487911948017567,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "36": {
+        "peau": {
+          "all_min_m": 0.00013799454852969628,
+          "right_shoulder_min_m": 0.0035107498076088484,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.08042477816343307,
+            0.13624443113803864,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010390554540503721,
+          "right_shoulder_min_m": -0.0007487911948017567,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "43": {
+        "peau": {
+          "all_min_m": -0.0009310739776001442,
+          "right_shoulder_min_m": 0.0035107498076088484,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.0771125853061676,
+            0.1337299644947052,
+            0.9859310388565063
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009559650820744336,
+          "right_shoulder_min_m": -0.0007487911948017567,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "50": {
+        "peau": {
+          "all_min_m": -0.00035287883449253155,
+          "right_shoulder_min_m": 0.0035104815866969508,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07426442205905914,
+            0.13125893473625183,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008650441444601725,
+          "right_shoulder_min_m": -0.0008505065211995289,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "57": {
+        "peau": {
+          "all_min_m": 0.00012959111621205222,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07404696196317673,
+            0.1303781419992447,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00812107753150687,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "64": {
+        "peau": {
+          "all_min_m": -0.0003529086368097012,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510466685540975,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008650411642276729,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008505065211995289,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "71": {
+        "peau": {
+          "all_min_m": -0.00093108887875612,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.0035107200052812704,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0771125853061676,
+            0.1337299644947052,
+            0.9859310388565063
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009559635919583143,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0007488060959681409,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "78": {
+        "peau": {
+          "all_min_m": 0.00013799454852708726,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.0035107200052812704,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010390554540503721,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0007488060959681409,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "85": {
+        "peau": {
+          "all_min_m": 0.0004475967971770134,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.0035107200052812704,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            0.07404696941375732,
+            0.1303781270980835,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010348056380347054,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0007488060959681409,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "92": {
+        "peau": {
+          "all_min_m": 0.00013799454852708726,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.0035107200052812704,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.08042477816343307,
+            0.13624441623687744,
+            0.9764738082885742
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.010390554540503721,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0007488060959681409,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "99": {
+        "peau": {
+          "all_min_m": -0.00093108887875612,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.0035107200052812704,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.0771125853061676,
+            0.1337299644947052,
+            0.9859310388565063
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.009559635919583143,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0007488060959681409,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "106": {
+        "peau": {
+          "all_min_m": -0.0003529086368097012,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510466685540975,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07426441460847855,
+            0.13125894963741302,
+            0.993552565574646
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008650411642276729,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008505065211995289,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "112": {
+        "peau": {
+          "all_min_m": 0.00011761057665105046,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510362377402182,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07404696196317673,
+            0.1303781419992447,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.008133087873786277,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008917380342489678,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      },
+      "113": {
+        "peau": {
+          "all_min_m": 0.00012959111621205222,
+          "right_shoulder_min_m": 0.0035103623774074,
+          "left_shoulder_min_m": 0.003510347476240988,
+          "shoulder_vertices_below_mat_by_1mm": 0,
+          "source_landmark_at_global_min_m": [
+            -0.07404696196317673,
+            0.1303781419992447,
+            0.9956803917884827
+          ]
+        },
+        "maillot": {
+          "all_min_m": -0.00812107753150687,
+          "right_shoulder_min_m": -0.0008926172027594048,
+          "left_shoulder_min_m": -0.0008926172027594048,
+          "shoulder_vertices_below_mat_by_1mm": 0
+        }
+      }
+    },
+    "render_minima_m_and_frame": {
+      "peau": {
+        "all_min_m": [
+          -0.0010822163939794016,
+          "16"
+        ],
+        "right_shoulder_min_m": [
+          0.003465897175850635,
+          "1"
+        ],
+        "left_shoulder_min_m": [
+          0.003465897175845417,
+          "1"
+        ]
+      },
+      "maillot": {
+        "all_min_m": [
+          -0.010504935977826563,
+          "79"
+        ],
+        "right_shoulder_min_m": [
+          -0.000437178108403935,
+          "1"
+        ],
+        "left_shoulder_min_m": [
+          -0.000437178108403935,
+          "1"
+        ]
+      }
+    },
+    "subdivided_minima_m_and_frame": {
+      "peau": {
+        "all_min_m": [
+          -0.00093108887875612,
+          "71"
+        ],
+        "right_shoulder_min_m": [
+          0.0035103623774074,
+          "1"
+        ],
+        "left_shoulder_min_m": [
+          0.003510347476240988,
+          "1"
+        ]
+      },
+      "maillot": {
+        "all_min_m": [
+          -0.010390554540503721,
+          "22"
+        ],
+        "right_shoulder_min_m": [
+          -0.0008926172027594048,
+          "1"
+        ],
+        "left_shoulder_min_m": [
+          -0.0008926172027594048,
+          "1"
+        ]
+      }
+    }
+  },
+  "cloth_ground_contact_locations": {
+    "79": {
+      "subdivided": false,
+      "signed_height_m": -0.010504935977826563,
+      "source_atlas_m": [
+        -0.07565534114837646,
+        0.13810762763023376,
+        0.9663022756576538
+      ],
+      "world_m": [
+        -0.07828019559383392,
+        0.9612885649659066,
+        0.01549506455861524
+      ]
+    },
+    "22": {
+      "subdivided": true,
+      "signed_height_m": -0.010390554540503721,
+      "source_atlas_m": [
+        0.07796339690685272,
+        0.13814395666122437,
+        0.9663605690002441
+      ],
+      "world_m": [
+        0.08061977475881577,
+        0.9584518011121113,
+        0.015609445995938082
+      ]
+    },
+    "1": {
+      "subdivided": true,
+      "signed_height_m": -0.00812107753150687,
+      "source_atlas_m": [
+        -0.07404696196317673,
+        0.1303781419992447,
+        0.9956803917884827
+      ],
+      "world_m": [
+        -0.07508032023906708,
+        0.9502879914350071,
+        0.017878923004934932
+      ]
+    }
+  },
+  "review": {
+    "visual": "Inspection des deux vues décodées au départ, en cours de mouvement, aux deux extensions, au neutre intermédiaire et au raccord. Les repères D/G sont projetés depuis le rig. L’épaule passe au-dessus du tapis dans les poses contrôlées.",
+    "source_uniqueness": "112 rendus exécutés par vue et zéro image consécutive répétée. Les retours symétriques et les deux neutres laissent 57 rasters sources distincts. Les 112 rasters décodés ont des empreintes pixel différentes après compression. La symétrie des poses de la source est conservée.",
+    "ground_contact": "Peau des épaules à au moins 3,46 mm du tapis sur les 113 poses entières. Coque de manche au neutre à −0,44 mm avant subdivision et −0,89 mm après subdivision. Le minimum de la peau subdivisée est à −0,93 mm au bassin. Un pan de maillot sous le bassin reste à environ −10,5 mm.",
+    "publication": "Candidat sur la branche de travail pour contrôle José."
+  }
+}
