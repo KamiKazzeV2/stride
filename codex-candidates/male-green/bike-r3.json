@@ -1,0 +1,223 @@
+{
+  "id": "bike",
+  "title": "Vélo assis à dossier",
+  "revision": 3,
+  "avatar": "male-green",
+  "status": "Maquette de mouvement pour contrôle privé José",
+  "file": "bike-r3.mp4",
+  "sha256": "26052d5d8d5d88bbff773ef54e1e829ad42bc20f4b3a8acdccd0f06a6f20f431",
+  "bytes": 256252,
+  "mp4_control": {
+    "file": "proofs/bike-r3-controle.mp4",
+    "sha256": "efc616e137d55392bb454c332c387b1a8bd964ad32256e5cd336cf9de537c9db",
+    "bytes": 239563
+  },
+  "fps": 24,
+  "frames": 75,
+  "dimensions": {
+    "width": 416,
+    "height": 416
+  },
+  "duration_ms": 3125,
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "audio_tracks": 0,
+  "turns": 3,
+  "rpm": 57.6,
+  "native_frames_per_turn": 25,
+  "direction": "Avant, plateforme haute allant vers la console",
+  "source_checkpoint": "52e80f06321c3f01699f11038ea5e83f9cc6e1be",
+  "rig_checkpoint": "3f40568021abef9daef934bfec1da409eef8be62",
+  "source_blender": {
+    "file": "proofs/emerald-male-bike-r3-source-final.blend",
+    "sha256": "4da23ad71cb1c20fa3ab8f1276632f1ca418853150b189983241984171f5121a"
+  },
+  "source_audit": {
+    "file": "proofs/emerald-male-bike-r3-audit-final.json",
+    "sha256": "c56d9b07c89f9d7b6b0549383b4726cb84c5bfc9bb8fe79efeeea56234bc3fca"
+  },
+  "dense_trace": {
+    "file": "proofs/emerald-male-bike-r3-trace-final.json",
+    "sha256": "bc1aba06b5a142c63101c08946bda4eb9f28d63f550525191691dbc096bb5d03",
+    "samples": 401,
+    "sampling_hz": 384
+  },
+  "proof_board": {
+    "file": "proofs/emerald-male-bike-r3-preuves.jpg",
+    "sha256": "0b5c3cdb0c415aaaaf0c5197d75f9560c0df6cccbedd030991c4ee022ec00d1d"
+  },
+  "original_references": {
+    "catalogue_path": "demo2/exercise-mannequins-v7.js",
+    "id": "bike",
+    "guide": [
+      "Règle la selle pour garder le genou légèrement fléchi lorsque la pédale est en bas. Pose les pieds sur les pédales et garde le dos confortable.",
+      "Commence à faible résistance. Pédale régulièrement, épaules relâchées. Respire naturellement et augmente progressivement le rythme.",
+      "Ne tends pas complètement les genoux. Évite de te balancer sur la selle ou de commencer avec une résistance élevée."
+    ],
+    "caveat": "",
+    "images": [
+      {
+        "label": "Départ",
+        "credit": "Création STRIDE · IA · candidat à vérifier",
+        "source": "https://github.com/KamiKazzeV2/Coach-pessac",
+        "sha256": "d966c0313f70685a9dcc1c2ba79ff1e5d621f0f38c1865b06e96270b5395a41f",
+        "dimensions": [
+          760,
+          250
+        ],
+        "source_url": "inline V7",
+        "file": "bike-v7-0.webp"
+      },
+      {
+        "label": "Arrivée",
+        "credit": "Création STRIDE · IA · candidat à vérifier",
+        "source": "https://github.com/KamiKazzeV2/Coach-pessac",
+        "sha256": "afc04d44e1f2dc8b56a89ae5e76e0952ea383148e5aa6286f9d022370f178ee3",
+        "dimensions": [
+          760,
+          250
+        ],
+        "source_url": "inline V7",
+        "file": "bike-v7-1.webp"
+      }
+    ]
+  },
+  "decoded": {
+    "lat": {
+      "file": "bike-r3.mp4",
+      "bytes": 256252,
+      "sha256": "26052d5d8d5d88bbff773ef54e1e829ad42bc20f4b3a8acdccd0f06a6f20f431",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "width": 416,
+      "height": 416,
+      "fps": 24,
+      "duration_s": 3.125,
+      "encoded_frames": 75,
+      "distinct_native_frames_per_turn": 25,
+      "encoded_turns": 3,
+      "decoded_frames_with_replay": 150,
+      "decoded_turns_with_replay": 6,
+      "adjacent_exact_duplicate_count_with_replay": 0,
+      "adjacent_mean_abs_pixel_delta_range": [
+        0.9551282051282052,
+        2.5171177730522682
+      ],
+      "decoded_endpoints_mean_abs_pixel_delta": [
+        1.0654971030571991,
+        1.0654971030571991,
+        1.0654971030571991,
+        1.0654971030571991,
+        1.0654971030571991
+      ],
+      "file_loop_mean_abs_pixel_delta": 1.0654971030571991,
+      "same_loop_delta_before_encoding": 0.8949068509615384,
+      "immediate_loop_adjacent_mean_abs_pixel_delta": [
+        1.1603141950197238,
+        0.9551282051282052
+      ],
+      "native_to_decoded_mean_abs_pixel_delta_max": 1.865648499137081,
+      "decoded_recurrence_mean_abs_pixel_delta_max": 0.0,
+      "decoded_recurrence_pixel_identical": true
+    },
+    "controle": {
+      "file": "bike-r3-controle.mp4",
+      "bytes": 239563,
+      "sha256": "efc616e137d55392bb454c332c387b1a8bd964ad32256e5cd336cf9de537c9db",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "width": 416,
+      "height": 416,
+      "fps": 24,
+      "duration_s": 3.125,
+      "encoded_frames": 75,
+      "distinct_native_frames_per_turn": 25,
+      "encoded_turns": 3,
+      "decoded_frames_with_replay": 150,
+      "decoded_turns_with_replay": 6,
+      "adjacent_exact_duplicate_count_with_replay": 0,
+      "adjacent_mean_abs_pixel_delta_range": [
+        0.7916647405078896,
+        1.9556675295857988
+      ],
+      "decoded_endpoints_mean_abs_pixel_delta": [
+        1.1722717887080867,
+        1.1722717887080867,
+        1.1722717887080867,
+        1.1722717887080867,
+        1.1722717887080867
+      ],
+      "file_loop_mean_abs_pixel_delta": 1.1722717887080867,
+      "same_loop_delta_before_encoding": 0.9741085737179487,
+      "immediate_loop_adjacent_mean_abs_pixel_delta": [
+        1.3214720475838264,
+        1.0347459781804733
+      ],
+      "native_to_decoded_mean_abs_pixel_delta_max": 1.8103504068047338,
+      "decoded_recurrence_mean_abs_pixel_delta_max": 0.0,
+      "decoded_recurrence_pixel_identical": true
+    }
+  },
+  "mechanical_checks": {
+    "dense_crank_contact_and_joint_measurements": {
+      "samples": 401,
+      "sampling_hz": 384,
+      "min_knee_flex_deg": 21.987331749660264,
+      "max_knee_flex_deg": 106.30531012888858,
+      "min_knee_center_spacing_m": 0.36858075498826187,
+      "axle_center_max_drift_m": 0.0,
+      "radial_opposition_error_max_m": 1.4901161193847656e-08,
+      "max_radius_error_m": 4.4084201178407056e-08,
+      "min_forward_step_deg": 0.8999457250408801,
+      "max_forward_step_deg": 0.9000276873109202,
+      "shoe_ray_clearance_min_m": 9.18716192245192e-07,
+      "shoe_ray_clearance_max_m": 1.5305951237675613e-06,
+      "foot_to_spindle_anchor_max_error_m": 6.664001874625056e-08,
+      "max_shin_ankle_joint_gap_m": 2.9266502724345308e-05,
+      "static_body_matrix_max_difference": 0.0,
+      "hand_to_grip_axis_max_offset_m": 3.3365362869416415e-07,
+      "seam_max_matrix_difference": 2.384185791015625e-07,
+      "shoe_floor_minimum_m": 0.044372463156084674,
+      "total_turn_deg": 360.0000066028181,
+      "foot_bone_vs_shin_deg": [
+        29.031483425612834,
+        62.650381444994686
+      ]
+    },
+    "limb_surface_clearances_m": {
+      "seat_skin_min_signed_m": [
+        -0.000604308128356934,
+        0.0032871003150939937
+      ],
+      "back_skin_min_signed_m": [
+        -0.0010000000000000009,
+        -0.0010000000000000009
+      ],
+      "knee_surface_lateral_interval_m": [
+        0.16361720114946365,
+        0.1805303767323494
+      ],
+      "leg_skin_to_cover_aabb_m": [
+        0.03140595280222832,
+        0.04509525001049042
+      ],
+      "shoe_to_cover_aabb_m": 0.024699729678040377
+    },
+    "sole_pitch_deg": [
+      -28.999957351045712,
+      -15.00004264895429
+    ],
+    "sole_vs_tibia_deg": [
+      86.30207661613073,
+      119.88290657617353
+    ],
+    "triangles_console_intersecting_skin_or_shoes": 0
+  },
+  "review": {
+    "method": "Inspection des 25 poses décodées par vue et des quatre images entourant chaque raccord des trois tours, puis de la reprise du fichier. Deux lectures décodées par vue, phases répétées vérifiées identiques au pixel. Calage vérifié visuellement face aux deux images V7 originales.",
+    "checked": "Assise basse sur rail et dossier inclinés, console en avant, axe commun sous carter, prises latérales fixes, semelles solidaires des plateformes opposées, recul et extension des jambes, stabilité des hanches, du dossier et du buste.",
+    "limits": "La vue latérale masque ponctuellement le pied opposé. Le trois-quarts et les détails de contact complètent le profil. Le rig partagé garde sa silhouette et ses plis parfois anguleux. Les jeux contre le carter sont des marges conservatrices de boîte englobante sur la géométrie des 25 poses, distinctes des 401 mesures cinématiques. La distance signée du dos à son plan rembourré est −1 mm et celle du point inférieur du bassin au plan du siège varie de −0,6 à +3,3 mm sur la région de peau mesurée."
+  }
+}
