@@ -161,7 +161,6 @@
       scroll.tabIndex = 0;
       gallery.before(scroll);
       scroll.append(gallery);
-      window.mountStrideDragonTest?.(doc, gallery, controls, slider, out, options);
       window.mountStrideRubisPilot?.(doc, gallery, slider, out, options);
       for (const id of ['all', 'male', 'female', 'theme']) {
         const input = doc.getElementById(id);
