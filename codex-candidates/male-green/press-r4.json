@@ -1,0 +1,156 @@
+{
+  "id": "press",
+  "title": "Chest Press",
+  "revision": 4,
+  "avatar": "male-green",
+  "status": "Pilote privé pour contrôle STRIDE",
+  "file": "press-r4.mp4",
+  "sha256": "ee431314ec8b6be8fed52d2877a4aeed30f95a81ca16fc32690e1a6e12986382",
+  "bytes": 141553,
+  "mp4_control": {
+    "file": "proofs/press-r4-controle.mp4",
+    "sha256": "f1c24d068d022e8d18df97b17b8f215ed0cc13505e1dc97bd9486732eb3ac9b8",
+    "bytes": 144709,
+    "width": 480,
+    "height": 480,
+    "fps": 24,
+    "frames": 56,
+    "duration_s": 2.3333333333333335,
+    "codec": "H.264",
+    "pixel_format": "yuv420p",
+    "audio_tracks": 0,
+    "silence": true,
+    "decoded_total_frames": 112,
+    "second_loop_pixel_identical": true,
+    "consecutive_duplicates": 0,
+    "seam_native_rgb_absolute_mean": 0.03185329861111111,
+    "seam_decoded_rgb_absolute_mean": 0.19083333333333333,
+    "maximum_mean_codec_delta_rgb": 1.5478139467592593
+  },
+  "dimensions": {
+    "width": 480,
+    "height": 480
+  },
+  "native_frames": [
+    101,
+    156
+  ],
+  "frames": 56,
+  "fps": 24,
+  "duration_s": 2.3333333333333335,
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "audio_tracks": 0,
+  "source_checkpoint": "51574fb49da9b451fefce173aa284de008616e24",
+  "source_blender": {
+    "file": "proofs/emerald-male-press-r4-source-h.blend",
+    "sha256": "87bb89c26cda246feec9f575336dc0e03bf7d81722e34be00486f3d08934723a",
+    "bytes": 9403818
+  },
+  "source_audit": {
+    "file": "proofs/press-r4-geometry-h.json",
+    "sha256": "8cb96de5169e253e28fe9479298f38ebfb731a622e2a7fb22b3247d111b7b28d",
+    "bytes": 58637
+  },
+  "kinematic_trace": {
+    "file": "proofs/press-r4-trace-h.json",
+    "sha256": "273f210800096f64abb96aab0d1fd8a27f6b87c75e3a25b6b5992011f44f36b7",
+    "bytes": 196570
+  },
+  "local_skin_trace": {
+    "file": "proofs/press-r4-local-review-h.json",
+    "sha256": "67d0dbef9052de149e1ba0dc13a0982e89615dd0b192db4b97e0c1d53ff3a8f2",
+    "bytes": 23968
+  },
+  "review_v7_board": {
+    "file": "proofs/emerald-male-press-r4-poses-h.jpg",
+    "sha256": "916c3d918e8b0eed4c929a25f802a2930eeceed4eff3b50004af3bb54683bb4d",
+    "bytes": 189831
+  },
+  "mobile_board": {
+    "file": "proofs/emerald-male-press-r4-mobile-h.jpg",
+    "sha256": "2ae3589b5841e4ce30d644810b561afb6c2ebccdac1b26ebfab6ae91886977fd",
+    "bytes": 75887
+  },
+  "decoded_seam_board": {
+    "file": "proofs/press-r4-raccords-decodes.jpg",
+    "sha256": "c1c96198ce38349840b51e62661a4fa9f983b33a0461e3ee8ff83494631d743f",
+    "bytes": 94247
+  },
+  "original_references": {
+    "press": [
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Départ",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/start.webp",
+        "sha256": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db"
+      },
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Arrivée",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/end.webp",
+        "sha256": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+      }
+    ],
+    "guide": [
+      "Assieds-toi, dos contre le dossier et pieds au sol. Règle le siège pour placer les poignées à hauteur du milieu de la poitrine. Choisis une charge légère.",
+      "Pousse les poignées devant toi en expirant. Arrête-toi avant de verrouiller les coudes. Reviens lentement en inspirant, sans laisser les poids retomber.",
+      "Ne hausse pas les épaules, ne cambre pas fortement le dos et ne laisse pas les coudes partir trop loin derrière le buste."
+    ],
+    "portrait": {
+      "source": "demo2/avatars.js",
+      "entry": "green.male[0]",
+      "sha256": "484f3d8ed308dac5570e3915e630230c0c82f441be84a82f1a78e265252a3c71"
+    }
+  },
+  "decoded": {
+    "lat": {
+      "file": "press-r4.mp4",
+      "sha256": "ee431314ec8b6be8fed52d2877a4aeed30f95a81ca16fc32690e1a6e12986382",
+      "bytes": 141553,
+      "width": 480,
+      "height": 480,
+      "fps": 24,
+      "frames": 56,
+      "duration_s": 2.3333333333333335,
+      "codec": "H.264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "silence": true,
+      "decoded_total_frames": 112,
+      "second_loop_pixel_identical": true,
+      "consecutive_duplicates": 0,
+      "seam_native_rgb_absolute_mean": 0.04865306712962963,
+      "seam_decoded_rgb_absolute_mean": 0.15274594907407407,
+      "maximum_mean_codec_delta_rgb": 1.5366015625
+    },
+    "controle": {
+      "file": "press-r4-controle.mp4",
+      "sha256": "f1c24d068d022e8d18df97b17b8f215ed0cc13505e1dc97bd9486732eb3ac9b8",
+      "bytes": 144709,
+      "width": 480,
+      "height": 480,
+      "fps": 24,
+      "frames": 56,
+      "duration_s": 2.3333333333333335,
+      "codec": "H.264",
+      "pixel_format": "yuv420p",
+      "audio_tracks": 0,
+      "silence": true,
+      "decoded_total_frames": 112,
+      "second_loop_pixel_identical": true,
+      "consecutive_duplicates": 0,
+      "seam_native_rgb_absolute_mean": 0.03185329861111111,
+      "seam_decoded_rgb_absolute_mean": 0.19083333333333333,
+      "maximum_mean_codec_delta_rgb": 1.5478139467592593
+    }
+  },
+  "review": {
+    "images": "Rendus natifs Blender en 480 × 480 sur le maillage audité avant subdivision. Les 56 poses décodées par caméra et les reprises ont été parcourues.",
+    "mechanism": "Pivots fixes, poignées solidaires recalées une fois, cinq plaques en paquet sur guides avec 4 mm de jeu minimum, assise et dossier stables. Trace de 225 instants.",
+    "anatomy": "Coude sous l’épaule au départ, environ 14° de flexion en extension. Sections près du pli suivies sur les cinq phases, deltoïde externe et intersections suivis sur 29 poses.",
+    "limits": "Le visage demeure une reconstruction stylisée et le levier proche passe devant une partie du visage à l’extension dans la vue trois-quarts. Les mesures de la compression contre l’assise et le dossier proviennent de l’enveloppe du rembourrage."
+  }
+}
