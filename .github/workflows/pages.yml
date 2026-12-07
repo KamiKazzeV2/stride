@@ -66,6 +66,11 @@ jobs:
         with:
           path: site
           retention-days: 1
+          name: stride-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Attendre la disponibilité du paquet
+        run: sleep 15
       - name: Publier le site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: stride-pages-${{ github.run_id }}-${{ github.run_attempt }}
