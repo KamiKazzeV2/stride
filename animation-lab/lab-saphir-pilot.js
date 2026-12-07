@@ -40,7 +40,7 @@
       const p=+slider.value, f=p*11/100, k=Math.floor(f), m=f-k;
       const [a,b,clear,aura]=cover.children;
       const urls=(el,id)=>{const u=art(id);if(el.src!==u)el.src=u;};
-      if(p>=91&&p<100){urls(a,'p'+p);b.style.opacity='0';}
+      if((p>=64&&p<=72)||(p>=91&&p<100)){urls(a,'p'+p);b.style.opacity='0';}
       else if([3,8].includes(k)){urls(a,'f'+(m<.5?k:k+1));b.style.opacity='0';}
       else{urls(a,'f'+k);urls(b,'f'+Math.min(11,k+1));b.style.opacity=String(m);}
       if(p>80&&p<100){
@@ -52,7 +52,7 @@
       if(!rendered.size) {
         const idle=doc.defaultView.requestIdleCallback||((fn)=>doc.defaultView.setTimeout(fn,100));
         // Prefetch only once Saphir has appeared in the gallery, not on the animation tab.
-        idle(()=>{for(let i=0;i<12;i++)load('f'+i);for(let i=91;i<100;i++)load('p'+i);for(const id of ['clean','lit'])load(id);});
+        idle(()=>{for(let i=0;i<12;i++)load('f'+i);for(let i=64;i<=72;i++)load('p'+i);for(let i=91;i<100;i++)load('p'+i);for(const id of ['clean','lit'])load(id);});
       }
     };
     function syncMale(){
