@@ -1,0 +1,1285 @@
+{
+  "status": "Checkpoint V6 non définitif · éprouvette technique et témoins à relecture",
+  "base_commit": "cdd5d243b8f14c223d76f1f30970326439230a50",
+  "same_topology_hand_rest_weights_bone_rest_as_v5": {
+    "vertices": 101270,
+    "bones": 46,
+    "surface_ordering_sha256": "eb4b748bf9c8e5a230007ec24fece282e4c860046795c6380bb6ee6af871707b",
+    "bones_rest_sha256": "dd597c65d0003c6ae727f1d92adc8f9a508a40f8d4b1be4d7ab218947a98c9f3",
+    "hand_rest_vertices_sha256": "178ecab62a3c5ed362ec5489d8b351a43f0c05910b60680dc111b9e5bbda6228",
+    "hand_deform_weights_sha256": "3ea6608836ddd0c7a91b5dce2bcb4844be3a3e0eb0efd3795734275ab1673865"
+  },
+  "garment_vertex_count": 19710,
+  "v7_and_demo_sources": {
+    "press": [
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Départ",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/start.webp",
+        "sha256": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db"
+      },
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Arrivée",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/end.webp",
+        "sha256": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+      }
+    ],
+    "guide": [
+      "Assieds-toi, dos contre le dossier et pieds au sol. Règle le siège pour placer les poignées à hauteur du milieu de la poitrine. Choisis une charge légère.",
+      "Pousse les poignées devant toi en expirant. Arrête-toi avant de verrouiller les coudes. Reviens lentement en inspirant, sans laisser les poids retomber.",
+      "Ne hausse pas les épaules, ne cambre pas fortement le dos et ne laisse pas les coudes partir trop loin derrière le buste."
+    ],
+    "portrait": {
+      "source": "demo2/avatars.js",
+      "entry": "green.male[0]",
+      "sha256": "484f3d8ed308dac5570e3915e630230c0c82f441be84a82f1a78e265252a3c71"
+    }
+  },
+  "scale_notes": "1 unité Blender correspond à 1 m dans le montage.",
+  "metric_audit_113_whole_and_half_frame": {
+    "body_support_matrix_max_drift": 0.0,
+    "foot_matrix_max_drift": 0.0,
+    "shaft_axis_center_max_drift": 0.0,
+    "lever_arc_radius_max_drift": 1.204028113876987e-07,
+    "hand_to_tube_center_max_error": 2.682209014892578e-07,
+    "distal_forearm_wrist_max_gap": 0.0001931268789218508,
+    "min_floor_distance": 0.023000027984380722,
+    "seam_matrix_max_difference": 0.0,
+    "plate_min_gap": 0.003999948501586914
+  },
+  "calibration": {
+    "reference_landmarks_full_size_px": {
+      "start": {
+        "visible_pin": [
+          514,
+          64
+        ],
+        "grip": [
+          558.5,
+          283
+        ],
+        "shoulder": [
+          425,
+          253
+        ],
+        "elbow": [
+          420,
+          310
+        ],
+        "wrist": [
+          534,
+          283
+        ],
+        "grip_diameter_px": 22
+      },
+      "end": {
+        "visible_pin": [
+          618,
+          66
+        ],
+        "grip": [
+          712,
+          274
+        ],
+        "shoulder": [
+          425,
+          253
+        ],
+        "elbow": [
+          553,
+          271
+        ],
+        "wrist": [
+          686,
+          274
+        ],
+        "grip_diameter_px": 23
+      }
+    },
+    "reference_end_projected_elbow_flexion_deg": 6.712560505900438,
+    "landmark_uncertainty_approx_px": 4,
+    "visible_pin_displacement_px": 104.01922899156675,
+    "metric_scale_from_projected_upper_arm_and_forearm": 0.0020867578471748284,
+    "reference_projected_grip_width_scene_units_range": [
+      0.045908672637846225,
+      0.04799543048502106
+    ],
+    "shaft_diameter_scene_units": 0.038,
+    "shaft_pitch_start_end_deg": [
+      28.0,
+      -11.801102358624599
+    ],
+    "shaft_axial_anchor_in_hand_rest": 0.411,
+    "hand_clock_about_shaft_deg": -4.986247426455812,
+    "grip_chord_v7_scene_units": [
+      0.3203173279762268,
+      0.018780821934342384
+    ],
+    "grip_chord_achieved_scene_units": [
+      0.3203173279762268,
+      0.018780827522277832
+    ],
+    "arc_radius_scene_units": 0.47132517964506043,
+    "arc_sweep_deg": 39.8011023586246,
+    "fixed_axis_forward_z": [
+      0.4131082594394684,
+      1.5178585052490234
+    ],
+    "ref_estimated_endpoint_tangent_deg_from_visible_pins": [
+      11.485917202116857,
+      24.31930861118292
+    ],
+    "calibrated_fixed_arc_endpoint_tangent_deg": [
+      -16.545029080614533,
+      23.256068576162377
+    ],
+    "notes": "Repères lus sur la poignée au premier plan. La translation du pivot apparent dans V7 interdit de reprendre simultanément les deux points d’ancrage et les tangentes. Le rig privilégie la corde, le rayon apparent moyen, la position assise fixe et l’extension anatomique. La largeur apparente 2D englobe le bord éclairé du cylindre, le diamètre du manchon modélisé est donné séparément."
+  },
+  "seat": {
+    "surface_z": 0.4753241539001465,
+    "adjustment_from_v5": -0.00017917156219482422,
+    "backrest_gap_center_zone": 0.00099094599485397,
+    "floor": 0.023
+  },
+  "witness_and_seam_track": [
+    {
+      "frame": 101.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 126.60905830474864,
+          "forearm_palm_angle_deg": 33.138377135798535,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.278889536857605,
+            1.0660479068756104
+          ],
+          "consistency_error": 1.2644054553268208e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 126.60905830474864,
+          "forearm_palm_angle_deg": 33.138377135798535,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.278889536857605,
+            1.0660479068756104
+          ],
+          "consistency_error": 1.2644054553268208e-07
+        }
+      }
+    },
+    {
+      "frame": 103.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 125.83167349417447,
+          "forearm_palm_angle_deg": 33.051582506920596,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.28282904624938965,
+            1.0648962259292603
+          ],
+          "consistency_error": 1.7120130796843852e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 125.83167349417447,
+          "forearm_palm_angle_deg": 33.051582506920596,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.28282904624938965,
+            1.0648962259292603
+          ],
+          "consistency_error": 1.7120130796843852e-07
+        }
+      }
+    },
+    {
+      "frame": 105.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 123.48068140072105,
+          "forearm_palm_angle_deg": 32.636853420517426,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.29450657963752747,
+            1.061699390411377
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 123.48068140072105,
+          "forearm_palm_angle_deg": 32.636853420517426,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.29450657963752747,
+            1.061699390411377
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 107.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 119.52100217281122,
+          "forearm_palm_angle_deg": 31.50600632039509,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.3134785592556,
+            1.0571835041046143
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 119.52100217281122,
+          "forearm_palm_angle_deg": 31.50600632039509,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.3134785592556,
+            1.0571835041046143
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "frame": 109.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 113.94850354599711,
+          "forearm_palm_angle_deg": 29.22349370356023,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.33895209431648254,
+            1.0524035692214966
+          ],
+          "consistency_error": 4.2146848510894035e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 113.94850354599711,
+          "forearm_palm_angle_deg": 29.22349370356023,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.33895209431648254,
+            1.0524035692214966
+          ],
+          "consistency_error": 4.2146848510894035e-08
+        }
+      }
+    },
+    {
+      "frame": 111.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 106.82706144939668,
+          "forearm_palm_angle_deg": 25.505522917546102,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.369743674993515,
+            1.0485323667526245
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 106.82706144939668,
+          "forearm_palm_angle_deg": 25.505522917546102,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.369743674993515,
+            1.0485323667526245
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 113.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 98.29533555335036,
+          "forearm_palm_angle_deg": 20.32769481909013,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.4042840003967285,
+            1.0466158390045166
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 98.29533555335036,
+          "forearm_palm_angle_deg": 20.32769481909013,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.4042840003967285,
+            1.0466158390045166
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "frame": 115.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 88.5487375700122,
+          "forearm_palm_angle_deg": 13.912818716654588,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.440695583820343,
+            1.0473413467407227
+          ],
+          "consistency_error": 2.4755668231600746e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 88.5487375700122,
+          "forearm_palm_angle_deg": 13.912818716654588,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.440695583820343,
+            1.0473413467407227
+          ],
+          "consistency_error": 2.4755668231600746e-07
+        }
+      }
+    },
+    {
+      "frame": 117.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 77.81366094961146,
+          "forearm_palm_angle_deg": 6.725403822861001,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.4769424796104431,
+            1.0508759021759033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 77.81366094961146,
+          "forearm_palm_angle_deg": 6.725403822861001,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.4769424796104431,
+            1.0508759021759033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 119.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 66.3281104639664,
+          "forearm_palm_angle_deg": 2.97440352268116,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.51102215051651,
+            1.05681574344635
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 66.3281104639664,
+          "forearm_palm_angle_deg": 2.97440352268116,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.51102215051651,
+            1.05681574344635
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 121.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 54.33675031933604,
+          "forearm_palm_angle_deg": 10.2519064771931,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5411503911018372,
+            1.0642588138580322
+          ],
+          "consistency_error": 6.664001874625056e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 54.33675031933604,
+          "forearm_palm_angle_deg": 10.2519064771931,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5411503911018372,
+            1.0642588138580322
+          ],
+          "consistency_error": 6.664001874625056e-08
+        }
+      }
+    },
+    {
+      "frame": 123.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 42.116155365781715,
+          "forearm_palm_angle_deg": 18.26486157653039,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5658907890319824,
+            1.071982979774475
+          ],
+          "consistency_error": 6.664001874625056e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 42.116155365781715,
+          "forearm_palm_angle_deg": 18.26486157653039,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5658907890319824,
+            1.071982979774475
+          ],
+          "consistency_error": 6.664001874625056e-08
+        }
+      }
+    },
+    {
+      "frame": 125.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 30.090213973383584,
+          "forearm_palm_angle_deg": 25.910225286247698,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5842050909996033,
+            1.0786850452423096
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 30.090213973383584,
+          "forearm_palm_angle_deg": 25.910225286247698,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5842050909996033,
+            1.0786850452423096
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 127.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 19.35284923961089,
+          "forearm_palm_angle_deg": 32.45281738842601,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5954289436340332,
+            1.0832245349884033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 19.35284923961089,
+          "forearm_palm_angle_deg": 32.45281738842601,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5954289436340332,
+            1.0832245349884033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 129.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 13.999788369130007,
+          "forearm_palm_angle_deg": 35.60509995454864,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5992069244384766,
+            1.0848287343978882
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 13.999788369130007,
+          "forearm_palm_angle_deg": 35.60509995454864,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5992069244384766,
+            1.0848287343978882
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "frame": 131.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 19.35284923961089,
+          "forearm_palm_angle_deg": 32.45281738842601,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5954289436340332,
+            1.0832245349884033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 19.35284923961089,
+          "forearm_palm_angle_deg": 32.45281738842601,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5954289436340332,
+            1.0832245349884033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 133.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 30.090213973383584,
+          "forearm_palm_angle_deg": 25.910225286247698,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5842050909996033,
+            1.0786850452423096
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 30.090213973383584,
+          "forearm_palm_angle_deg": 25.910225286247698,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5842050909996033,
+            1.0786850452423096
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 135.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 42.116155365781715,
+          "forearm_palm_angle_deg": 18.26486157653039,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5658907890319824,
+            1.071982979774475
+          ],
+          "consistency_error": 6.664001874625056e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 42.116155365781715,
+          "forearm_palm_angle_deg": 18.26486157653039,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5658907890319824,
+            1.071982979774475
+          ],
+          "consistency_error": 6.664001874625056e-08
+        }
+      }
+    },
+    {
+      "frame": 137.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 54.33675031933604,
+          "forearm_palm_angle_deg": 10.2519064771931,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.5411503911018372,
+            1.0642588138580322
+          ],
+          "consistency_error": 6.664001874625056e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 54.33675031933604,
+          "forearm_palm_angle_deg": 10.2519064771931,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.5411503911018372,
+            1.0642588138580322
+          ],
+          "consistency_error": 6.664001874625056e-08
+        }
+      }
+    },
+    {
+      "frame": 139.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 66.3281104639664,
+          "forearm_palm_angle_deg": 2.97440352268116,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.51102215051651,
+            1.05681574344635
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 66.3281104639664,
+          "forearm_palm_angle_deg": 2.97440352268116,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.51102215051651,
+            1.05681574344635
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 141.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 77.81366094961146,
+          "forearm_palm_angle_deg": 6.725403822861001,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.4769424796104431,
+            1.0508759021759033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 77.81366094961146,
+          "forearm_palm_angle_deg": 6.725403822861001,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.4769424796104431,
+            1.0508759021759033
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 143.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 88.5487375700122,
+          "forearm_palm_angle_deg": 13.912818716654588,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.440695583820343,
+            1.0473413467407227
+          ],
+          "consistency_error": 2.4755668231600746e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 88.5487375700122,
+          "forearm_palm_angle_deg": 13.912818716654588,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.440695583820343,
+            1.0473413467407227
+          ],
+          "consistency_error": 2.4755668231600746e-07
+        }
+      }
+    },
+    {
+      "frame": 145.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 98.29533555335036,
+          "forearm_palm_angle_deg": 20.32769481909013,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.4042840003967285,
+            1.0466158390045166
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 98.29533555335036,
+          "forearm_palm_angle_deg": 20.32769481909013,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.4042840003967285,
+            1.0466158390045166
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "frame": 147.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 106.82706144939668,
+          "forearm_palm_angle_deg": 25.505522917546102,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.369743674993515,
+            1.0485323667526245
+          ],
+          "consistency_error": 1.228781230931777e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 106.82706144939668,
+          "forearm_palm_angle_deg": 25.505522917546102,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.369743674993515,
+            1.0485323667526245
+          ],
+          "consistency_error": 1.228781230931777e-07
+        }
+      }
+    },
+    {
+      "frame": 149.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 113.94850354599711,
+          "forearm_palm_angle_deg": 29.22349370356023,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.33895209431648254,
+            1.0524035692214966
+          ],
+          "consistency_error": 4.2146848510894035e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 113.94850354599711,
+          "forearm_palm_angle_deg": 29.22349370356023,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.33895209431648254,
+            1.0524035692214966
+          ],
+          "consistency_error": 4.2146848510894035e-08
+        }
+      }
+    },
+    {
+      "frame": 151.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 119.52100217281122,
+          "forearm_palm_angle_deg": 31.50600632039509,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.3134785592556,
+            1.0571835041046143
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        },
+        "R": {
+          "elbow_flexion_deg": 119.52100217281122,
+          "forearm_palm_angle_deg": 31.50600632039509,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.3134785592556,
+            1.0571835041046143
+          ],
+          "consistency_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "frame": 153.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 123.48068140072105,
+          "forearm_palm_angle_deg": 32.636853420517426,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.29450657963752747,
+            1.061699390411377
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 123.48068140072105,
+          "forearm_palm_angle_deg": 32.636853420517426,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.29450657963752747,
+            1.061699390411377
+          ],
+          "consistency_error": 1.3657139822709083e-07
+        }
+      }
+    },
+    {
+      "frame": 155.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 125.83167349417447,
+          "forearm_palm_angle_deg": 33.051582506920596,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.28282904624938965,
+            1.0648962259292603
+          ],
+          "consistency_error": 1.7120130796843852e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 125.83167349417447,
+          "forearm_palm_angle_deg": 33.051582506920596,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.28282904624938965,
+            1.0648962259292603
+          ],
+          "consistency_error": 1.7120130796843852e-07
+        }
+      }
+    },
+    {
+      "frame": 157.0,
+      "sides": {
+        "L": {
+          "elbow_flexion_deg": 126.60905830474864,
+          "forearm_palm_angle_deg": 33.138377135798535,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            0.31700000166893005,
+            -0.278889536857605,
+            1.0660479068756104
+          ],
+          "consistency_error": 1.2644054553268208e-07
+        },
+        "R": {
+          "elbow_flexion_deg": 126.60905830474864,
+          "forearm_palm_angle_deg": 33.138377135798535,
+          "plate_clearance": 0.003999978303909302,
+          "tube_center": [
+            -0.31700000166893005,
+            -0.278889536857605,
+            1.0660479068756104
+          ],
+          "consistency_error": 1.2644054553268208e-07
+        }
+      }
+    }
+  ],
+  "witness_deform_and_contact": {
+    "101": {
+      "grip_minimum_signed_gap_subdivision": {
+        "L": -0.0008476436146341859,
+        "R": -0.0008575995849402808
+      },
+      "distal_pad_gaps_before_subdivision": {
+        "L": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010303545008401756,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010472729630829451,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.0010891029543896903,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.0004667045225254553,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.001158620989012791,
+            "vertices": 1486
+          }
+        },
+        "R": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010303762654443084,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010471362022493047,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.0010890885006454368,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.0004667704245766603,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.0011587358415246982,
+            "vertices": 1486
+          }
+        }
+      },
+      "garment_outer_shell_check_at_armpit_before_subdivision": {
+        "samples": 4961,
+        "p05_signed_outer_shell_clearance": 0.004828638338949531,
+        "fraction_shell_behind_skin_more_than_1mm": 0.0
+      },
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.65256,
+            0.99914,
+            1.34867,
+            2.14376
+          ],
+          "hanche": [
+            0.65835,
+            1.00295,
+            1.43665,
+            4.07215
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.65254,
+            0.99914,
+            1.34866,
+            2.14356
+          ],
+          "hanche": [
+            0.65789,
+            1.0041,
+            1.43753,
+            4.0699
+          ]
+        }
+      }
+    },
+    "115": {
+      "grip_minimum_signed_gap_subdivision": {
+        "L": -0.0008475774782718409,
+        "R": -0.0008576474600045687
+      },
+      "distal_pad_gaps_before_subdivision": {
+        "L": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010304194465282739,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010472398236228316,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.0010893938246307987,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.00046672636023728856,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.0011585776627602573,
+            "vertices": 1486
+          }
+        },
+        "R": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010303241722711305,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010472383978577665,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.0010892507304069259,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.0004666685876942335,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.0011586180503610766,
+            "vertices": 1486
+          }
+        }
+      },
+      "garment_outer_shell_check_at_armpit_before_subdivision": {
+        "samples": 4961,
+        "p05_signed_outer_shell_clearance": 0.0047843895154073834,
+        "fraction_shell_behind_skin_more_than_1mm": 0.0
+      },
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.81881,
+            0.99802,
+            1.22363,
+            1.68516
+          ],
+          "hanche": [
+            0.65835,
+            1.00295,
+            1.43665,
+            4.07215
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.8188,
+            0.99805,
+            1.22364,
+            1.68513
+          ],
+          "hanche": [
+            0.65789,
+            1.0041,
+            1.43753,
+            4.0699
+          ]
+        }
+      }
+    },
+    "129": {
+      "grip_minimum_signed_gap_subdivision": {
+        "L": -0.0008476094441502192,
+        "R": -0.0008575094999524052
+      },
+      "distal_pad_gaps_before_subdivision": {
+        "L": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010307480285101991,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010475758031370554,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.001089411844673347,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.0004669041207857258,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.0011582499494001176,
+            "vertices": 1486
+          }
+        },
+        "R": {
+          "Annulaire": {
+            "min_distal_surface_gap": 0.0010306906120590917,
+            "vertices": 1253
+          },
+          "Auriculaire": {
+            "min_distal_surface_gap": 0.0010472877555317214,
+            "vertices": 786
+          },
+          "Index": {
+            "min_distal_surface_gap": 0.0010893943989004305,
+            "vertices": 1167
+          },
+          "Majeur": {
+            "min_distal_surface_gap": 0.0004669169762353924,
+            "vertices": 1355
+          },
+          "Pouce": {
+            "min_distal_surface_gap": 0.0011586197466048644,
+            "vertices": 1486
+          }
+        }
+      },
+      "garment_outer_shell_check_at_armpit_before_subdivision": {
+        "samples": 4961,
+        "p05_signed_outer_shell_clearance": 0.002975741808768362,
+        "fraction_shell_behind_skin_more_than_1mm": 0.026607538802660754
+      },
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.81454,
+            0.99999,
+            1.52738,
+            2.3211
+          ],
+          "hanche": [
+            0.65835,
+            1.00295,
+            1.43665,
+            4.07215
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.81457,
+            0.99999,
+            1.52783,
+            2.32102
+          ],
+          "hanche": [
+            0.65789,
+            1.0041,
+            1.43753,
+            4.0699
+          ]
+        }
+      }
+    }
+  },
+  "fitting_proxy_and_articulation": {
+    "center": [
+      -0.04366541679209963,
+      0.8871067833806101
+    ],
+    "radius": 0.019,
+    "angles_rad": {
+      "Index": [
+        0.1331616904107214,
+        0.039209904127616074,
+        0.030022694536933826
+      ],
+      "Majeur": [
+        0.1294442789273322,
+        0.06172891698323725,
+        0.0425327751581085
+      ],
+      "Annulaire": [
+        0.06765660808924591,
+        0.03709400857259265,
+        0.024673175967450854
+      ],
+      "Auriculaire": [
+        -0.014426237033519553,
+        -0.019121342977281134,
+        -0.008195480475059124
+      ],
+      "Pouce": [
+        -0.6460284929505,
+        0.6550374718667313,
+        -0.07565122799003399
+      ]
+    },
+    "proxy_results": {
+      "Index": {
+        "proxy_minimum_gap": 0.0009055465272532169,
+        "proxy_distal_gap": 0.001089287778842006,
+        "tip_angle_deg": -128.89350461016411
+      },
+      "Majeur": {
+        "proxy_minimum_gap": 0.00046577393507009346,
+        "proxy_distal_gap": 0.0004666735110449953,
+        "tip_angle_deg": -132.74086617626077
+      },
+      "Annulaire": {
+        "proxy_minimum_gap": 0.0009339783362647264,
+        "proxy_distal_gap": 0.00103036198181692,
+        "tip_angle_deg": -133.26808332410258
+      },
+      "Auriculaire": {
+        "proxy_minimum_gap": 0.001047382197571528,
+        "proxy_distal_gap": 0.001047382197571528,
+        "tip_angle_deg": -126.16493065626621
+      },
+      "Pouce": {
+        "proxy_minimum_gap": 0.0005441524763679859,
+        "proxy_distal_gap": 0.001228946421440235,
+        "tip_angle_deg": 151.30191605580615
+      }
+    },
+    "proxy_rms": 0.00036347494663701386
+  },
+  "anatomical_review": {
+    "end_elbow": "14,0° mesurés sur les deux coudes en 3D contre ~40° en V5. La référence V7 donne environ 7° dans le plan de l’image, avec une incertitude sur les repères.",
+    "hand": "Les cinq zones distales de chaque main sont à environ 0,47–1,16 mm du manchon. Le maillage subdivisé pénètre ailleurs dans le cylindre de 0,85 à 0,86 mm. Les trois poses reproduisent cette combinaison de jeu distal et d’interférence locale.",
+    "wrist": "À l’arrivée la paume et l’avant-bras présentent un écart d’environ 35,6° de chaque côté.",
+    "chord_and_tangent": "La poignée parcourt la corde V7 de 320 mm vers l’avant et 19 mm vers le haut à l’échelle retenue. La tangente terminale est proche de la référence. La tangente de départ descend de 16,5° avec l’axe fixe, alors que le pivot apparent de V7 indique une montée de 11,5°.",
+    "garment": "Le maillot vert raglan corrige la grande ouverture latérale. Une compression et une petite percée de peau restent visibles à l’emmanchure en extension. Le short garde son pli marqué au bord de l’assise.",
+    "identity": "Le vert profond, les manches courtes et les liserés rapprochent le maillot de la Démo. La ligne mandibulaire et les masses de la coiffure restent stylisées.",
+    "checkpoints": "Images de départ 101, milieu 115, arrivée 129. La pose 157 revient à 101. L’ossature, les poids et la géométrie au repos des mains de V5 restent identiques. Ouverture avec Blender 4.3.2.",
+    "decision": "Seuil du pilote non franchi sur fermeture, poignet et plis. Trois poses témoin archivées."
+  },
+  "files": {
+    "emerald-male-maquette-v6-non-definitive.blend": {
+      "bytes": 22804089,
+      "sha256": "f59ab1790f9763fb51086b2a5264af249d1860b5bbf01ba0ce82dccbf8b2c3f9"
+    },
+    "emerald-male-v6-poses-non-definitive.jpg": {
+      "bytes": 288354,
+      "sha256": "415974925d99f77ee63cb133bb91b7493f96898e4d9fe212cfc44e9b5d794dfd"
+    },
+    "emerald-male-v6-details-non-definitive.jpg": {
+      "bytes": 122804,
+      "sha256": "5be1f2dc8329dc04af23aa2a65aef4812b52ab1eeaffc8b7be9760d1ecc09796"
+    },
+    "emerald-male-v6-references-non-definitive.jpg": {
+      "bytes": 147868,
+      "sha256": "daa113de7e2044ec80582bb5106d712a2ed624176ad68f72ce91cb8fcefb5cea"
+    }
+  }
+}
