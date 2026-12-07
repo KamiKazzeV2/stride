@@ -1,0 +1,640 @@
+{
+  "status": "non définitif",
+  "vertices": 56014,
+  "deforming_bones": 16,
+  "one_closed_component": true,
+  "weights_error": 4.470348358154297e-08,
+  "local_measure_note": "Ratios de longueurs d’arêtes et de surfaces par rapport à la pose neutre, même voisinage au repos, avant subdivision. Ne remplace pas le contrôle visuel.",
+  "frames": {
+    "G · mi-course": {
+      "frame": 16,
+      "angles_deg": {
+        "shoulder": -28.6,
+        "elbow": -39.52,
+        "hip": -27.560000000000002,
+        "knee": 36.92
+      },
+      "camera": "avant oblique",
+      "max_bone_length_shift": 2.294778823852539e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2168,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8089,
+            1.065,
+            1.2344,
+            1.4403
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.3746,
+            1.0967,
+            1.3995
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8417,
+            1.0382,
+            1.1926,
+            1.2393
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8359,
+            1.0413,
+            1.2629
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1199,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8866,
+            0.9982,
+            1.1174,
+            2.9844
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8567,
+            0.9998,
+            1.196
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9308,
+            1.0003,
+            1.0669,
+            1.1191
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9109,
+            1.0032,
+            1.0877
+          ]
+        }
+      },
+      "pose_correctives": {
+        "Correctif local · Bras.L": 0.537,
+        "Correctif local · Cuisse.L": 0.5178,
+        "Correctif local · Bras.R": 0.0,
+        "Correctif local · Cuisse.R": 0.0
+      }
+    },
+    "G · fin de course": {
+      "frame": 32,
+      "angles_deg": {
+        "shoulder": -55,
+        "elbow": -76,
+        "hip": -53,
+        "knee": 71
+      },
+      "camera": "arriere oblique",
+      "max_bone_length_shift": 5.930662155151367e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2168,
+          "edge_ratio_p05_p50_p95_max": [
+            0.863,
+            1.1575,
+            1.5215,
+            2.3617
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.36,
+            1.2316,
+            1.8741
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.7169,
+            1.0735,
+            1.3995,
+            1.4893
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.6715,
+            1.0763,
+            1.5518
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1199,
+          "edge_ratio_p05_p50_p95_max": [
+            0.7937,
+            0.9982,
+            1.2822,
+            5.1443
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.7299,
+            0.9982,
+            1.3964
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8662,
+            1.0007,
+            1.1342,
+            1.2398
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8302,
+            1.0062,
+            1.1752
+          ]
+        }
+      },
+      "pose_correctives": {
+        "Correctif local · Bras.L": 1.0,
+        "Correctif local · Cuisse.L": 0.97,
+        "Correctif local · Bras.R": 0.0,
+        "Correctif local · Cuisse.R": 0.0
+      }
+    },
+    "D · mi-course": {
+      "frame": 48,
+      "angles_deg": {
+        "shoulder": -28.6,
+        "elbow": -39.52,
+        "hip": -27.560000000000002,
+        "knee": 36.92
+      },
+      "camera": "arriere oblique",
+      "max_bone_length_shift": 2.294778823852539e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2169,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8093,
+            1.0654,
+            1.2386,
+            1.4403
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.3748,
+            1.0966,
+            1.3991
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8417,
+            1.0382,
+            1.1926,
+            1.2393
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8348,
+            1.0413,
+            1.263
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1200,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8866,
+            0.9982,
+            1.1166,
+            2.9832
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8589,
+            1.0004,
+            1.1959
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9308,
+            1.0003,
+            1.0669,
+            1.1191
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9109,
+            1.0032,
+            1.0877
+          ]
+        }
+      },
+      "pose_correctives": {
+        "Correctif local · Bras.L": 0.0,
+        "Correctif local · Cuisse.L": 0.0,
+        "Correctif local · Bras.R": 0.537,
+        "Correctif local · Cuisse.R": 0.5178
+      }
+    },
+    "D · fin de course": {
+      "frame": 64,
+      "angles_deg": {
+        "shoulder": -55,
+        "elbow": -76,
+        "hip": -53,
+        "knee": 71
+      },
+      "camera": "avant oblique",
+      "max_bone_length_shift": 5.930662155151367e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2169,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8637,
+            1.1575,
+            1.5241,
+            2.3617
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.3523,
+            1.2313,
+            1.873
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.7168,
+            1.0735,
+            1.3995,
+            1.4893
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.6714,
+            1.0763,
+            1.5518
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1200,
+          "edge_ratio_p05_p50_p95_max": [
+            0.7938,
+            0.9984,
+            1.2814,
+            5.1419
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.7304,
+            1.0004,
+            1.3956
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8662,
+            1.0007,
+            1.1342,
+            1.2398
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8302,
+            1.0062,
+            1.1752
+          ]
+        }
+      },
+      "pose_correctives": {
+        "Correctif local · Bras.L": 0.0,
+        "Correctif local · Cuisse.L": 0.0,
+        "Correctif local · Bras.R": 1.0,
+        "Correctif local · Cuisse.R": 0.97
+      }
+    }
+  },
+  "grip_fixture": {
+    "L": {
+      "min_distance_scene_units": 0.000125468970509246,
+      "distance_note": "Distance non signée au corps sur un anneau central de la jauge. Une faible distance ne prouve ni opposition du pouce ni absence de traversée."
+    },
+    "R": {
+      "min_distance_scene_units": 0.00010981017112499103,
+      "distance_note": "Distance non signée au corps sur un anneau central de la jauge. Une faible distance ne prouve ni opposition du pouce ni absence de traversée."
+    }
+  },
+  "previous_same_poses": {
+    "G · mi-course": {
+      "frame": 16,
+      "angles_deg": {
+        "shoulder": -28.6,
+        "elbow": -39.52,
+        "hip": -27.560000000000002,
+        "knee": 36.92
+      },
+      "camera": "avant oblique",
+      "max_bone_length_shift": 2.294778823852539e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2192,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9564,
+            1.0,
+            1.2509,
+            2.1324
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9364,
+            1.0,
+            1.2435
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8979,
+            1.0018,
+            1.3702,
+            5.4796
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8804,
+            1.0091,
+            1.3165
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1199,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9498,
+            1.0001,
+            1.1202,
+            1.9563
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8909,
+            0.9981,
+            1.102
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.931,
+            1.0007,
+            1.0667,
+            1.1171
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9103,
+            1.0032,
+            1.0853
+          ]
+        }
+      },
+      "pose_correctives": {}
+    },
+    "G · fin de course": {
+      "frame": 32,
+      "angles_deg": {
+        "shoulder": -55,
+        "elbow": -76,
+        "hip": -53,
+        "knee": 71
+      },
+      "camera": "arriere oblique",
+      "max_bone_length_shift": 5.930662155151367e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2192,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9563,
+            1.0,
+            1.6567,
+            3.2114
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9468,
+            1.0,
+            1.5855
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.83,
+            1.0066,
+            2.042,
+            10.3486
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8079,
+            1.021,
+            2.0392
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1199,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9147,
+            1.0004,
+            1.446,
+            3.0005
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8034,
+            0.9965,
+            1.188
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8666,
+            1.0014,
+            1.1337,
+            1.2353
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8313,
+            1.0062,
+            1.1701
+          ]
+        }
+      },
+      "pose_correctives": {}
+    },
+    "D · mi-course": {
+      "frame": 48,
+      "angles_deg": {
+        "shoulder": -28.6,
+        "elbow": -39.52,
+        "hip": -27.560000000000002,
+        "knee": 36.92
+      },
+      "camera": "arriere oblique",
+      "max_bone_length_shift": 2.294778823852539e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2192,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9561,
+            1.0,
+            1.2538,
+            2.1296
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9326,
+            1.0,
+            1.2435
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8978,
+            1.0018,
+            1.3702,
+            5.4796
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8786,
+            1.0088,
+            1.2789
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1200,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9497,
+            1.0001,
+            1.1199,
+            1.9551
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8847,
+            0.9981,
+            1.0962
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.931,
+            1.0007,
+            1.0668,
+            1.1171
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9104,
+            1.0032,
+            1.0853
+          ]
+        }
+      },
+      "pose_correctives": {}
+    },
+    "D · fin de course": {
+      "frame": 64,
+      "angles_deg": {
+        "shoulder": -55,
+        "elbow": -76,
+        "hip": -53,
+        "knee": 71
+      },
+      "camera": "avant oblique",
+      "max_bone_length_shift": 5.930662155151367e-06,
+      "regions": {
+        "epaule": {
+          "radius_scene_units": 0.09,
+          "edges": 2192,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9562,
+            1.0,
+            1.6532,
+            3.2062
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.9312,
+            1.0,
+            1.5839
+          ]
+        },
+        "coude": {
+          "radius_scene_units": 0.073,
+          "edges": 1863,
+          "edge_ratio_p05_p50_p95_max": [
+            0.83,
+            1.0066,
+            2.042,
+            10.3487
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8058,
+            1.0186,
+            2.0508
+          ]
+        },
+        "hanche": {
+          "radius_scene_units": 0.087,
+          "edges": 1200,
+          "edge_ratio_p05_p50_p95_max": [
+            0.9137,
+            1.0004,
+            1.4464,
+            2.9997
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8116,
+            0.9965,
+            1.1432
+          ]
+        },
+        "genou": {
+          "radius_scene_units": 0.073,
+          "edges": 1738,
+          "edge_ratio_p05_p50_p95_max": [
+            0.8666,
+            1.0014,
+            1.1337,
+            1.2353
+          ],
+          "quad_area_ratio_p05_p50_p95": [
+            0.8308,
+            1.0062,
+            1.1701
+          ]
+        }
+      },
+      "pose_correctives": {}
+    }
+  },
+  "based_on": "ae787766aa78245c376398965c8a4eb7ea0a88d6",
+  "bike_v7_sha256": {
+    "bike-v7-0.webp": "d966c0313f70685a9dcc1c2ba79ff1e5d621f0f38c1865b06e96270b5395a41f",
+    "bike-v7-1.webp": "afc04d44e1f2dc8b56a89ae5e76e0952ea383148e5aa6286f9d022370f178ee3"
+  },
+  "visual_review": "Excroissance de bras retirée dans les vues de contrôle ; raccourci de l’aisselle et déformation locale de hanche subsistants. Opposition du pouce insuffisamment lisible sur la jauge. Pas de pilote."
+}
