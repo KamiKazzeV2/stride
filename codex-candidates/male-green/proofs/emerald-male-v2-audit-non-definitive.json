@@ -1,0 +1,68 @@
+{
+  "base_commit": "88710e7092c5e730f706968b702eadd2c3dca0a4",
+  "status": "non définitif",
+  "vertices": 56014,
+  "polygons": 56012,
+  "components": 1,
+  "non_manifold_edges": 0,
+  "bones": 16,
+  "weights_sum_max_abs_error": 4.470348358154297e-08,
+  "volume_note": "Volume global du corps fermé évalué, sans subdivision. Les rapports d’arêtes sont locaux; ces métriques ne valident pas les contacts ou intersections.",
+  "poses": {
+    "coude": {
+      "frame": 16,
+      "bone": "Avant-bras.L",
+      "degrees": -83,
+      "edge_ratio_local_p05": 0.8243,
+      "edge_ratio_local_p95": 1.374,
+      "edge_ratio_local_max": 1.7324,
+      "global_closed_volume_ratio": 0.99996,
+      "max_shift_model_units": 0.46595
+    },
+    "epaule": {
+      "frame": 32,
+      "bone": "Bras.L",
+      "degrees": -55,
+      "edge_ratio_local_p05": 0.9416,
+      "edge_ratio_local_p95": 1.6561,
+      "edge_ratio_local_max": 2.8319,
+      "global_closed_volume_ratio": 0.99967,
+      "max_shift_model_units": 0.57517
+    },
+    "hanche": {
+      "frame": 48,
+      "bone": "Cuisse.L",
+      "degrees": -55,
+      "edge_ratio_local_p05": 0.924,
+      "edge_ratio_local_p95": 1.2377,
+      "edge_ratio_local_max": 2.7594,
+      "global_closed_volume_ratio": 1.00027,
+      "max_shift_model_units": 0.86824
+    },
+    "genou": {
+      "frame": 64,
+      "bone": "Jambe.L",
+      "degrees": 81,
+      "edge_ratio_local_p05": 0.826,
+      "edge_ratio_local_p95": 1.2024,
+      "edge_ratio_local_max": 1.3768,
+      "global_closed_volume_ratio": 0.99994,
+      "max_shift_model_units": 0.67442
+    }
+  },
+  "retouches": "Sculpture de surface, géométrie des mèches, palette de repos continue et lissage correctif local lié en pose neutre.",
+  "corrective_neutral_max_shift_model_units": 2.403028815933794e-07,
+  "references_sha256": {
+    "bike-v7-0.webp": "d966c0313f70685a9dcc1c2ba79ff1e5d621f0f38c1865b06e96270b5395a41f",
+    "bike-v7-1.webp": "afc04d44e1f2dc8b56a89ae5e76e0952ea383148e5aa6286f9d022370f178ee3",
+    "dead-v7-0.webp": "8be687746fad2b82ee8b499f07a8915a03eca00010a06cf94ecb2dc7ed044f20",
+    "dead-v7-1.webp": "1bc53665da7765f29798cf53cdb1073cce2a99c446f1386afbfd2c713d84e3ed",
+    "press-v7-0.webp": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db",
+    "press-v7-1.webp": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+  },
+  "artefacts_sha256": {
+    "emerald-male-maquette-v2-non-definitive.blend": "e7446c542d3a5dd4906a7c491f33fd4c683aefdac65da597294a5db5e76777cb",
+    "emerald-male-v2-comparison-non-definitive.jpg": "2d2f2bc86bdf15e48c275e0d05dc536efe33820dc80d649096829dfd86ec9bce",
+    "emerald-male-v2-flexions-non-definitive.jpg": "505ef7b3098eb380d434b2fd681240faf4e9b7497b25960bbe821c57ae76709b"
+  }
+}
