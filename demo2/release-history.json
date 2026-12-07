@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.20",
+  "currentVersion": "0.44.21",
   "entries": [
+    {
+      "version": "0.44.21",
+      "displayVersion": "0.44.21",
+      "summary": [
+        "Modification du profil : blocage ciblé du glissement horizontal dès le geste sur iPhone. Les gestes verticaux, le zoom et la galerie restent accessibles."
+      ]
+    },
     {
       "version": "0.44.20",
       "displayVersion": "0.44.20",
