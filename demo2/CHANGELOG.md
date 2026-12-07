@@ -4,6 +4,17 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.23
+- En séance : « Je ne la trouve pas » propose un remplacement sans modifier la salle.
+- Une absence adapte immédiatement la séance. Lorsque les signalements partagés sont activés, un premier compte vérifié marque l’appareil « À vérifier » ; deux comptes distincts le marquent absent dans cette salle. Un compte ne compte qu’une fois.
+- Le compte de signalement est facultatif et séparé du profil sportif. Le catalogue ne publie ni e-mail ni identité.
+
+## V0.44.22
+- Démo : téléchargement facultatif des illustrations validées pour les séances sans réseau ; les vidéos restent en ligne.
+- Sauvegarde : export de tous les profils et restauration depuis l’accueil ; les profils existants ne sont pas écrasés et les anciens exports restent compatibles.
+- Salles : le catalogue commun reste consultable ; les changements de matériel sont mémorisés sur cet appareil sans modifier les équipements des autres.
+- Tests du coach : 3 séries comme point de départ pour le profil régulier testé, avec adaptation selon niveau et récupération.
+
 ## V0.44.21
 - Modification du profil : blocage ciblé du glissement horizontal dès le geste sur iPhone. Les gestes verticaux, le zoom et la galerie restent accessibles.
 

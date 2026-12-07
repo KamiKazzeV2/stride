@@ -1,6 +1,25 @@
 {
-  "currentVersion": "0.44.21",
+  "currentVersion": "0.44.23",
   "entries": [
+    {
+      "version": "0.44.23",
+      "displayVersion": "0.44.23",
+      "summary": [
+        "En séance : « Je ne la trouve pas » propose un remplacement sans modifier la salle.",
+        "Une absence adapte immédiatement la séance. Lorsque les signalements partagés sont activés, un premier compte vérifié marque l’appareil « À vérifier » ; deux comptes distincts le marquent absent dans cette salle. Un compte ne compte qu’une fois.",
+        "Le compte de signalement est facultatif et séparé du profil sportif. Le catalogue ne publie ni e-mail ni identité."
+      ]
+    },
+    {
+      "version": "0.44.22",
+      "displayVersion": "0.44.22",
+      "summary": [
+        "Démo : téléchargement facultatif des illustrations validées pour les séances sans réseau ; les vidéos restent en ligne.",
+        "Sauvegarde : export de tous les profils et restauration depuis l’accueil ; les profils existants ne sont pas écrasés et les anciens exports restent compatibles.",
+        "Salles : le catalogue commun reste consultable ; les changements de matériel sont mémorisés sur cet appareil sans modifier les équipements des autres.",
+        "Tests du coach : 3 séries comme point de départ pour le profil régulier testé, avec adaptation selon niveau et récupération."
+      ]
+    },
     {
       "version": "0.44.21",
       "displayVersion": "0.44.21",

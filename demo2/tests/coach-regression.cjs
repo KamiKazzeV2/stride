@@ -52,7 +52,8 @@ const strengthLog=(k,age,feel='easy')=>({programId:'p',end:now-age*3600000,start
 h.set({...base,history:[strengthLog('hip',72),strengthLog('hip',96)]});
 const gl={...p,focus:'glutes',sports:'',completed:12};
 ok(h.plannedSets(gl,'hip',now)===3,'good sessions progress');
-ok(h.plannedSets({...gl,completed:0},'hip',now)===2,'base conservative');
+ok(h.plannedSets({...gl,completed:0},'hip',now)===3,'regular profile starts at three');
+h.set({...base,level:'beginner'});ok(h.plannedSets({...gl,completed:0},'hip',now)===2,'beginner starts at two');
 h.set({...base,history:[strengthLog('hip',5)]});ok(h.recentMuscles(now).has('glutes')&&h.weeklyCounts(now).glutes===1,'history exposure');
 h.set(base);ok(h.weekKinds({...gl,frequency:3}).join(',')==='lowerA,upperA,lowerB','glute split');
 ok(h.weekKinds({...gl,focus:'upper',frequency:3}).join(',')==='upperA,lowerA,upperB','upper split');
@@ -110,7 +111,8 @@ let bad=false;try{h.parseHealthSleepXML('<evil/>',now)}catch(e){bad=true}ok(bad,
 
 h.set({...base,history:[{...gymLog(1,30,10,'hard'),feedback:{fatigue:'high',difficulty:'hard'}},gymLog(0.5,30,12)]});
 ok(h.hardFatigue(now),'fatigue not erased by easier later session');
-h.set({...base,history:[strengthLog('hip',72),strengthLog('hip',73)]});ok(h.plannedSets(gl,'hip',now)===2,'distinct days for set progression');
+h.set({...base,level:'beginner',history:[gymLog(4,30,12),gymLog(4,30,12)]});ok(h.plannedSets(gl,'hip',now)===2,'duplicate day cannot increase beginner sets');
+h.set({...base,level:'beginner',history:[gymLog(4,30,12),gymLog(7,30,12)]});ok(h.plannedSets(gl,'hip',now)===3,'two distinct easy days can increase beginner sets');
 h.set(base);ok(h.goalWeights({...gl,secondary:['legs','legs']}).glutes===5,'overlap not counted twice');
 ok(h.goalWeights({...gl,focus:'upper',secondary:['arms','chest']}).biceps===5,'primary weight dominates');
 let adaptiveCases=0,adaptiveValid=0,adaptiveBlocked=0;
