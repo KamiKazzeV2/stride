@@ -1,0 +1,140 @@
+{
+  "id": "dead",
+  "avatar": "male-green",
+  "source": "Corps commun du Chest Press R4 importé en mémoire dans une copie de la scène R3",
+  "correctifs": "Pondération et enveloppe R4 au repos. Les correctifs dynamiques propres au Chest Press sont désactivés pour mesurer le transfert du corps.",
+  "method": "Croisements entre paires sans sommet commun dans les fenêtres anatomiques. Maillage évalué avant subdivision. Jeux sur les boîtes englobantes de la machine ou par rapport au plan du tapis.",
+  "reference_hashes": [
+    "8be687746fad2b82ee8b499f07a8915a03eca00010a06cf94ecb2dc7ed044f20",
+    "1bc53665da7765f29798cf53cdb1073cce2a99c446f1386afbfd2c713d84e3ed"
+  ],
+  "poses": {
+    "1": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "height_vs_mat_mm": {
+        "épaule L": -2.846,
+        "épaule R": -2.846,
+        "omoplates": -3.105,
+        "bassin": -3.55
+      },
+      "body_vertices_under_mat_by_1mm": 176
+    },
+    "15": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "height_vs_mat_mm": {
+        "épaule L": -2.846,
+        "épaule R": -2.846,
+        "omoplates": -3.105,
+        "bassin": -3.814
+      },
+      "body_vertices_under_mat_by_1mm": 186
+    },
+    "29": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "height_vs_mat_mm": {
+        "épaule L": -2.846,
+        "épaule R": -2.846,
+        "omoplates": -3.105,
+        "bassin": -3.786
+      },
+      "body_vertices_under_mat_by_1mm": 217
+    },
+    "71": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "height_vs_mat_mm": {
+        "épaule L": -2.846,
+        "épaule R": -2.846,
+        "omoplates": -3.105,
+        "bassin": -3.814
+      },
+      "body_vertices_under_mat_by_1mm": 186
+    },
+    "85": {
+      "local_nonadjacent_intersection_pairs": {
+        "L": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        },
+        "R": {
+          "épaule": 0,
+          "coude": 0,
+          "hanche": 0,
+          "genou": 0
+        }
+      },
+      "height_vs_mat_mm": {
+        "épaule L": -2.846,
+        "épaule R": -2.846,
+        "omoplates": -3.105,
+        "bassin": -3.786
+      },
+      "body_vertices_under_mat_by_1mm": 217
+    }
+  },
+  "proof": {
+    "file": "emerald-male-r4-dead-transfert.jpg",
+    "sha256": "8cc37f561684def9738d015f798500dca13c7272a1199a178f53cd59757f88b7"
+  },
+  "scene_r3": {
+    "file": "emerald-male-dead-r3-source-candidat.blend",
+    "sha256": "bdca1e916dff09965ecac070268f7721a5fbc37acc14fbba4d0f0a2b39907cee"
+  },
+  "checkpoint_corps_r4": "51574fb49da9b451fefce173aa284de008616e24",
+  "resultat": "Transfert direct écarté pour Dead Bug.",
+  "observation": "Les diagonales restent lisibles. Un bourrelet d’emmanchure revient quand le bras s’éloigne derrière la tête. Le plan du tapis traverse la surface du bassin jusqu’à 3,81 mm, les omoplates jusqu’à 3,11 mm et les épaules jusqu’à 2,85 mm.",
+  "scope": "Cinq poses dans deux vues. Diagnostic du corps commun en mémoire. Les fichiers sources et les vidéos R3 sont préservés."
+}
