@@ -22,7 +22,19 @@ jobs:
         uses: actions/checkout@v6
         with:
           path: source
+          fetch-depth: 2
           persist-credentials: false
+      - name: Vérifier la version du catalogue d’animations
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          cd source
+          if [[ -z "${BEFORE}" ]]; then BEFORE="$(git rev-parse HEAD^)"; fi
+          if [[ ! "${BEFORE}" =~ ^0+$ ]] && ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "${BEFORE}"
+          fi
+          python3 .github/check-lab-animation-version.py "${BEFORE}"
       - name: Préparer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Copier uniquement les fichiers du site en production
@@ -41,7 +53,7 @@ jobs:
           from pathlib import Path
           lab=Path("site/animation-lab")
           manifest=json.loads((lab/"assets/manifest.json").read_text())
-          assert manifest["version"]=="1.0"
+          assert manifest["schema"]=="stride-animation-lab-manifest-1"
           ids=set()
           for c in manifest["clips"]:
               assert c["id"] not in ids

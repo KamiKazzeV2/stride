@@ -1,7 +1,7 @@
 {
   "schema": "stride-animation-lab-manifest-1",
   "avatar": "male-green",
-  "version": "1.0",
+  "version": "1.17",
   "clips": [
     {
       "id": "bike",
@@ -289,6 +289,211 @@
       "hash": "e269529c6bd84a654bc81e2432a560dfee3d5274985481cf0e35a02d0f3326ab",
       "href": "./assets/lowrow-r1.json",
       "note": "Tirage bas : pieds calés, poignée et câble continus, plaques guidées en un seul bloc."
+    }
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "total": 2,
+      "added": [
+        "bike",
+        "press"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "2035d78b9df3333a35c1d56f95b20cf320d32620"
+    },
+    {
+      "version": "1.1",
+      "total": 3,
+      "added": [
+        "row"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "89af43b85b1dd3d22189859666edcfab7850fb40"
+    },
+    {
+      "version": "1.2",
+      "total": 5,
+      "added": [
+        "glutebridge",
+        "wallpress"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "971733e73d20aa2417be9b3ee7176e2b05def2f7"
+    },
+    {
+      "version": "1.3",
+      "total": 7,
+      "added": [
+        "curl",
+        "dead"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "cb243c65354170ba9c5510c50e3eceedf7677ae5"
+    },
+    {
+      "version": "1.4",
+      "total": 9,
+      "added": [
+        "ham",
+        "strideCorePlay-1"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "c341d76164c158d64faaa87292f830f518b0000f"
+    },
+    {
+      "version": "1.5",
+      "total": 11,
+      "added": [
+        "strideWarm-3",
+        "strideCorePlay-2"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "9b73ab312d71ef76b9d73484aa802395b4d58d6a"
+    },
+    {
+      "version": "1.6",
+      "total": 14,
+      "added": [
+        "strideMarch",
+        "strideWarm-1",
+        "strideCoord-1"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "5c5cac88193d58dfbb16bfd1808c7c52b2b0154b"
+    },
+    {
+      "version": "1.7",
+      "total": 15,
+      "added": [
+        "strideCircuit-1"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "fc08da380478f4cb7248a6f2fcb5cde7e36447b5"
+    },
+    {
+      "version": "1.8",
+      "total": 18,
+      "added": [
+        "strideCircuit-2",
+        "strideCool-1",
+        "strideCoord-2"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "a88eeec0cb918e091e71db17ab45ca634feed672"
+    },
+    {
+      "version": "1.9",
+      "total": 23,
+      "added": [
+        "strideWarm-2",
+        "strideCool-2",
+        "strideCorePlay-3",
+        "pec",
+        "ergrow"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "a575dfed4911324d031dd094ada552f6b52ab880"
+    },
+    {
+      "version": "1.10",
+      "total": 25,
+      "added": [
+        "cablefly",
+        "ergski"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "91df41945d72373156e5f456716f6b8b23bb494b"
+    },
+    {
+      "version": "1.11",
+      "total": 31,
+      "added": [
+        "strideCircuit-3",
+        "lat",
+        "leg",
+        "tri",
+        "strideCool-3",
+        "pal"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "10f4af0f6d6805ad00e1bf5f922acac4b06036ca"
+    },
+    {
+      "version": "1.12",
+      "total": 33,
+      "added": [
+        "dbpress",
+        "walkmill"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "bc4457486e8561015eeb2108fde5da68d7686b96"
+    },
+    {
+      "version": "1.13",
+      "total": 34,
+      "added": [
+        "hip"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "a6cbdb585c7e236df5ef338370b0c770ae7fa4ec"
+    },
+    {
+      "version": "1.14",
+      "total": 36,
+      "added": [
+        "ergstairs",
+        "ergellip"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "7f15f9166bfc12a30335435cfee944d606e7b9b5"
+    },
+    {
+      "version": "1.15",
+      "total": 37,
+      "added": [
+        "abduct"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "1757347e31200ca09a571a543ce899a93df3c79b"
+    },
+    {
+      "version": "1.16",
+      "total": 38,
+      "added": [
+        "kick"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "9a5fdadb06db255ec490e38019c5784735428be4"
+    },
+    {
+      "version": "1.17",
+      "total": 41,
+      "added": [
+        "hack",
+        "lyingham",
+        "lowrow"
+      ],
+      "updated": [],
+      "removed": [],
+      "source": "b4fc6f33087c109a8281b002eafec129278ba75a"
     }
   ]
 }
