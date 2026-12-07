@@ -61,3 +61,9 @@ html.lab-avatar-compact {
   position:absolute; inset:auto; display:block; height:auto; object-fit:contain; pointer-events:none; opacity:0;
 }
 #labAvatarOptions .avatar-show-stages[hidden] { display:none; }
+
+.lab-saphir-stage{position:absolute;inset:0;display:block;z-index:5;pointer-events:none}
+.lab-saphir-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab-saphir-stage img:not(:first-child){opacity:0}
+.lab-avatar-compact .grid:not(.show-stages) .caption .lab-saphir-badge:not([hidden]){display:inline}
+.lab-saphir-male-aura{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:5}

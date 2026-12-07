@@ -24,7 +24,7 @@
     const label=doc.createElement('label'), enable=doc.createElement('input');
     label.className='avatar-show-stages';
     enable.type='checkbox';
-    enable.checked=true;
+    enable.checked=false;
     enable.disabled=true;
     label.append(enable,' Dragons des autres énergies : essai');
     options.append(label);
@@ -33,6 +33,7 @@
       const opacity=enable.checked ? phases(Number(slider.value)) : 0;
       for(const entry of gallery.querySelectorAll('.card')){
         const art=roster[entry.dataset.key];
+        if(entry.classList.contains('lab-saphir-preview')){entry.querySelector('.lab-roster-dragon')?.remove();continue;}
         if (!art) continue;
         const portrait=entry.querySelector('.portrait');
         let overlay=portrait.querySelector('.lab-roster-dragon');
