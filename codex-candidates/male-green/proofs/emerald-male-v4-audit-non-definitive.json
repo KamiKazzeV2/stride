@@ -1,0 +1,352 @@
+{
+  "status": "Non définitif",
+  "vertices": 101270,
+  "components": 1,
+  "deforming_bones": 46,
+  "frames": {
+    "16": {
+      "L": {
+        "epaule": [
+          0.9231,
+          1.0,
+          1.0895,
+          1.2969
+        ],
+        "coude": [
+          0.8426,
+          1.0,
+          1.1831,
+          1.2311
+        ],
+        "hanche": [
+          0.8757,
+          0.9971,
+          1.1195,
+          1.9603
+        ],
+        "genou": [
+          0.9308,
+          1.0003,
+          1.0669,
+          1.1191
+        ]
+      },
+      "R": {
+        "epaule": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coude": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "genou": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "32": {
+      "L": {
+        "epaule": [
+          0.8716,
+          1.0003,
+          1.2387,
+          1.6885
+        ],
+        "coude": [
+          0.7266,
+          1.0002,
+          1.3714,
+          1.4593
+        ],
+        "hanche": [
+          0.7787,
+          0.9963,
+          1.251,
+          3.0357
+        ],
+        "genou": [
+          0.8662,
+          1.0007,
+          1.1342,
+          1.2398
+        ]
+      },
+      "R": {
+        "epaule": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coude": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "genou": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "48": {
+      "L": {
+        "epaule": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coude": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "genou": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "R": {
+        "epaule": [
+          0.9231,
+          1.0,
+          1.0895,
+          1.2969
+        ],
+        "coude": [
+          0.8426,
+          1.0,
+          1.1831,
+          1.2311
+        ],
+        "hanche": [
+          0.8758,
+          0.9971,
+          1.1199,
+          1.9595
+        ],
+        "genou": [
+          0.9308,
+          1.0003,
+          1.0669,
+          1.1191
+        ]
+      }
+    },
+    "64": {
+      "L": {
+        "epaule": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coude": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hanche": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "genou": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "R": {
+        "epaule": [
+          0.8716,
+          1.0003,
+          1.2387,
+          1.6882
+        ],
+        "coude": [
+          0.7266,
+          1.0002,
+          1.3714,
+          1.4593
+        ],
+        "hanche": [
+          0.7787,
+          0.9963,
+          1.2529,
+          3.0342
+        ],
+        "genou": [
+          0.8662,
+          1.0007,
+          1.1342,
+          1.2398
+        ]
+      }
+    },
+    "96": {
+      "L": {
+        "epaule": [
+          0.8987,
+          1.0001,
+          1.15,
+          1.4624
+        ],
+        "coude": [
+          0.7666,
+          1.0001,
+          1.2968,
+          1.3694
+        ],
+        "hanche": [
+          0.6784,
+          0.9988,
+          1.4047,
+          4.2053
+        ],
+        "genou": [
+          0.8469,
+          1.0008,
+          1.155,
+          1.2779
+        ]
+      },
+      "R": {
+        "epaule": [
+          0.8986,
+          1.0001,
+          1.15,
+          1.4623
+        ],
+        "coude": [
+          0.7666,
+          1.0001,
+          1.2969,
+          1.3694
+        ],
+        "hanche": [
+          0.6778,
+          0.9988,
+          1.4085,
+          4.2029
+        ],
+        "genou": [
+          0.8469,
+          1.0008,
+          1.155,
+          1.2779
+        ]
+      }
+    }
+  },
+  "grip": {
+    "L": {
+      "radius_scene_units": 0.01219179035014697,
+      "min_radial_gap_projected_triangles": 0.0003500002008116204,
+      "axis_center": [
+        0.4320000112056732,
+        -0.03999999910593033,
+        0.8820000290870667
+      ],
+      "digit_bones": 15,
+      "digits": 5
+    },
+    "R": {
+      "radius_scene_units": 0.01219176285134296,
+      "min_radial_gap_projected_triangles": 0.00034999927286701905,
+      "axis_center": [
+        -0.4320000112056732,
+        -0.03999999910593033,
+        0.8820000290870667
+      ],
+      "digit_bones": 15,
+      "digits": 5
+    }
+  },
+  "notes": "Jeu radial calculé sur les triangles de la surface subdivisée à la pose 80. Jauge dimensionnée pour cette preuve statique. Le test vérifie la non-traversée de la jauge. Prise en mouvement et tenue sous charge hors de cette preuve. Ratios d’arêtes calculés avant subdivision.",
+  "base_commit": "c4fa50174d024db7321a002d9ee3aa3106024673",
+  "portrait_reference": {
+    "path": "demo2/avatars.js",
+    "entry": "green.male[0]",
+    "sha256_webp": "484f3d8ed308dac5570e3915e630230c0c82f441be84a82f1a78e265252a3c71"
+  },
+  "mesh_audit": {
+    "manifold_edges": true,
+    "normalized_deform_weights_max_error_bound": 1e-05,
+    "edge_ratio_order": [
+      "p05",
+      "médiane",
+      "p95",
+      "maximum"
+    ]
+  },
+  "frame_labels": {
+    "1": "Repos",
+    "16": "Gauche milieu",
+    "32": "Gauche fin",
+    "48": "Droite milieu",
+    "64": "Droite fin",
+    "80": "Prise statique bilatérale",
+    "96": "Flexion assise bilatérale"
+  },
+  "visual_review": {
+    "portrait": "Arête du nez et plans des joues repris. Ombre sous la mâchoire rassemblée. Le contour mandibulaire reste plus massif et les yeux plus petits que sur le portrait.",
+    "grip": "Paumes et pouces autour de la jauge, quatre doigts lisibles côté paume. Contrôle des deux mains dans deux vues opposées.",
+    "seated": "Bosse postérieure de la V3 fortement réduite à la même pose. Une petite pointe colorée demeure au bord de l’aisselle en vue arrière. Le short garde un pli abrupt à la hanche sous la flexion assise.",
+    "pilots": "En attente. Les écarts de profil et de déformation imposent de garder ce jalon en maquette."
+  },
+  "files": {
+    "emerald-male-maquette-v4-non-definitive.blend": {
+      "bytes": 11337574,
+      "sha256": "a0ef8c6ff27f479805c285833de7924b40a077929b52af30a377ea27e006d859"
+    },
+    "emerald-male-v4-portrait-non-definitive.jpg": {
+      "bytes": 77364,
+      "sha256": "e1ce9aec8f50c31392cab7db3431eb5c4de3a68cb4fb5223210eedda76d63645"
+    },
+    "emerald-male-v4-prise-non-definitive.jpg": {
+      "bytes": 104698,
+      "sha256": "baf12b72673e174d8f1e37d4d1799ab0b31fa993e578071d65bc608c9835a9e4"
+    },
+    "emerald-male-v4-assise-non-definitive.jpg": {
+      "bytes": 220796,
+      "sha256": "8a993fa0c37a7550d853290726f8d5cf95ff1169aa3133d6657d47a1b4b955ea"
+    }
+  }
+}
