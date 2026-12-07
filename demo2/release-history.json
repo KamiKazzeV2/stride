@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.24",
+  "currentVersion": "0.44.25",
   "entries": [
+    {
+      "version": "0.44.25",
+      "displayVersion": "0.44.25",
+      "summary": [
+        "L’explorateur affiche les portraits sans les recouvrir : seul le panneau d’avatars défile, avec un curseur d’évolution toujours accessible.",
+        "Les filtres et raccourcis se replient dans Options. Un bouton compact indique précisément quel avatar sera sélectionné. Les 14 personnages et l’évolution 0–100 % restent disponibles."
+      ]
+    },
     {
       "version": "0.44.24",
       "displayVersion": "0.44.24",

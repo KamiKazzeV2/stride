@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.25
+- L’explorateur affiche les portraits sans les recouvrir : seul le panneau d’avatars défile, avec un curseur d’évolution toujours accessible.
+- Les filtres et raccourcis se replient dans Options. Un bouton compact indique précisément quel avatar sera sélectionné. Les 14 personnages et l’évolution 0–100 % restent disponibles.
+
 ## V0.44.24
 - Création et modification du profil : aperçu interactif et choix des 14 avatars conservés ; la galerie défile sans masquer les cartes sous les commandes.
 - Santé : une mesure atypique déclenche une vérification d’unité ou de virgule, sans empêcher de l’enregistrer si elle est correcte.
