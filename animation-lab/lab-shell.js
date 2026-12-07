@@ -121,7 +121,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.5', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.7', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -161,6 +161,7 @@
       scroll.tabIndex = 0;
       gallery.before(scroll);
       scroll.append(gallery);
+      window.mountStrideAmethystePilot?.(doc, gallery, slider, options);
       window.mountStrideRubisPilot?.(doc, gallery, slider, out, options);
       for (const id of ['all', 'male', 'female', 'theme']) {
         const input = doc.getElementById(id);
