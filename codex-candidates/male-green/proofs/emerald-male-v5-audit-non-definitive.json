@@ -1,0 +1,1241 @@
+{
+  "status": "Non définitif · éprouvette technique",
+  "frame_interval": [
+    101,
+    156
+  ],
+  "reprise": 157,
+  "measurements_units": "Unités de la scène, sauf les rapports d’arêtes et les angles explicitement indiqués.",
+  "same_v4_topology_bones_hands": {
+    "vertices": 101270,
+    "bones": 46,
+    "surface_ordering_sha256": "eb4b748bf9c8e5a230007ec24fece282e4c860046795c6380bb6ee6af871707b",
+    "bones_rest_sha256": "dd597c65d0003c6ae727f1d92adc8f9a508a40f8d4b1be4d7ab218947a98c9f3",
+    "hand_rest_vertices_sha256": "178ecab62a3c5ed362ec5489d8b351a43f0c05910b60680dc111b9e5bbda6228",
+    "hand_deform_weights_sha256": "3ea6608836ddd0c7a91b5dce2bcb4844be3a3e0eb0efd3795734275ab1673865"
+  },
+  "metrics_113_integer_and_half_frames": {
+    "wrist_grip_center_error": 4.924151790695877e-07,
+    "forearm_wrist_joint_gap": 9.80144694186811e-05,
+    "shoulder_anchor_motion": 0.0,
+    "support_bone_world_matrix_drift": 0.0,
+    "shoe_world_matrix_drift": 0.0,
+    "hardware_pivot_motion": 0.0,
+    "hardware_arc_radius_drift": 1.4099985712334728e-07,
+    "shoe_min_z": 0.023000027984380722,
+    "shoe_max_z_contact": 0.023000027984380722,
+    "seam_max_world_matrix_difference": 0.0
+  },
+  "render_sample_trace": [
+    {
+      "frame": 101.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799113405585,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.296999990940094,
+            1.0099999904632568
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 1.9824705564454303e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799113405585,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.296999990940094,
+            1.0099999904632568
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 1.9824705564454303e-07
+        }
+      }
+    },
+    {
+      "frame": 103.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798489512444,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.30062609910964966,
+            1.0108003616333008
+          ],
+          "wrist_error": 1.2644054553268208e-07,
+          "forearm_wrist_gap": 1.4975481660844222e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798489512444,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.30062609910964966,
+            1.0108003616333008
+          ],
+          "wrist_error": 1.2644054553268208e-07,
+          "forearm_wrist_gap": 1.4975481660844222e-07
+        }
+      }
+    },
+    {
+      "frame": 105.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463797703407014,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.31129878759384155,
+            1.0132663249969482
+          ],
+          "wrist_error": 1.228781230931777e-07,
+          "forearm_wrist_gap": 1.1920928955078125e-07
+        },
+        "R": {
+          "lever_radius": 0.7463797703407014,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.31129878759384155,
+            1.0132663249969482
+          ],
+          "wrist_error": 1.228781230931777e-07,
+          "forearm_wrist_gap": 1.1920928955078125e-07
+        }
+      }
+    },
+    {
+      "frame": 107.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.746379822747731,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.3284114599227905,
+            1.0175671577453613
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 1.0745380149674383e-07
+        },
+        "R": {
+          "lever_radius": 0.746379822747731,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.3284114599227905,
+            1.0175671577453613
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 1.0745380149674383e-07
+        }
+      }
+    },
+    {
+      "frame": 109.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798951193373,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.3509889245033264,
+            1.02390718460083
+          ],
+          "wrist_error": 1.519626234052415e-07,
+          "forearm_wrist_gap": 1.2644054553268208e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798951193373,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.3509889245033264,
+            1.02390718460083
+          ],
+          "wrist_error": 1.519626234052415e-07,
+          "forearm_wrist_gap": 1.2644054553268208e-07
+        }
+      }
+    },
+    {
+      "frame": 111.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799125883447,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.37774550914764404,
+            1.0324279069900513
+          ],
+          "wrist_error": 1.7120130796843852e-07,
+          "forearm_wrist_gap": 2.6656007498500226e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799125883447,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.37774550914764404,
+            1.0324279069900513
+          ],
+          "wrist_error": 1.7120130796843852e-07,
+          "forearm_wrist_gap": 2.6656007498500226e-07
+        }
+      }
+    },
+    {
+      "frame": 113.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798302344492,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.40717047452926636,
+            1.0431054830551147
+          ],
+          "wrist_error": 2.421152116249788e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798302344492,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.40717047452926636,
+            1.0431054830551147
+          ],
+          "wrist_error": 2.421152116249788e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 115.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4376358389854431,
+            1.0556696653366089
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.950279395762582e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4376358389854431,
+            1.0556696653366089
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.950279395762582e-07
+        }
+      }
+    },
+    {
+      "frame": 117.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798152610127,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4675167500972748,
+            1.0695669651031494
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.4027400458748785e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798152610127,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4675167500972748,
+            1.0695669651031494
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.4027400458748785e-07
+        }
+      }
+    },
+    {
+      "frame": 119.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4953049421310425,
+            1.0839769840240479
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.5463115409962923e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4953049421310425,
+            1.0839769840240479
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.5463115409962923e-07
+        }
+      }
+    },
+    {
+      "frame": 121.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799001104824,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5196990966796875,
+            1.0978854894638062
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 8.429369702178807e-08
+        },
+        "R": {
+          "lever_radius": 0.7463799001104824,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5196990966796875,
+            1.0978854894638062
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 8.429369702178807e-08
+        }
+      }
+    },
+    {
+      "frame": 123.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798801459021,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5396580100059509,
+            1.1101973056793213
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798801459021,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5396580100059509,
+            1.1101973056793213
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 125.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799600042198,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5544147491455078,
+            1.119870901107788
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799600042198,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5544147491455078,
+            1.119870901107788
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 127.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798102698671,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5634588003158569,
+            1.1260508298873901
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.384185791015625e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798102698671,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5634588003158569,
+            1.1260508298873901
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.384185791015625e-07
+        }
+      }
+    },
+    {
+      "frame": 129.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799400396411,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5665041208267212,
+            1.1281757354736328
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.9200193199910854e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799400396411,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5665041208267212,
+            1.1281757354736328
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.9200193199910854e-07
+        }
+      }
+    },
+    {
+      "frame": 131.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798102698671,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5634588003158569,
+            1.1260508298873901
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.384185791015625e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798102698671,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5634588003158569,
+            1.1260508298873901
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.384185791015625e-07
+        }
+      }
+    },
+    {
+      "frame": 133.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799600042198,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5544147491455078,
+            1.119870901107788
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799600042198,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5544147491455078,
+            1.119870901107788
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 135.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798801459021,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5396580100059509,
+            1.1101973056793213
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798801459021,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5396580100059509,
+            1.1101973056793213
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 137.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799001104824,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.5196990966796875,
+            1.0978854894638062
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 8.429369702178807e-08
+        },
+        "R": {
+          "lever_radius": 0.7463799001104824,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.5196990966796875,
+            1.0978854894638062
+          ],
+          "wrist_error": 1.3657139822709083e-07,
+          "forearm_wrist_gap": 8.429369702178807e-08
+        }
+      }
+    },
+    {
+      "frame": 139.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4953049421310425,
+            1.0839769840240479
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.5463115409962923e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4953049421310425,
+            1.0839769840240479
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.5463115409962923e-07
+        }
+      }
+    },
+    {
+      "frame": 141.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798152610127,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4675167500972748,
+            1.0695669651031494
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.4027400458748785e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798152610127,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4675167500972748,
+            1.0695669651031494
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 2.4027400458748785e-07
+        }
+      }
+    },
+    {
+      "frame": 143.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.4376358389854431,
+            1.0556696653366089
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.950279395762582e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798701636118,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.4376358389854431,
+            1.0556696653366089
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 2.950279395762582e-07
+        }
+      }
+    },
+    {
+      "frame": 145.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798302344492,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.40717047452926636,
+            1.0431054830551147
+          ],
+          "wrist_error": 2.421152116249788e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798302344492,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.40717047452926636,
+            1.0431054830551147
+          ],
+          "wrist_error": 2.421152116249788e-07,
+          "forearm_wrist_gap": 2.6151431761360534e-07
+        }
+      }
+    },
+    {
+      "frame": 147.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799125883447,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.37774550914764404,
+            1.0324279069900513
+          ],
+          "wrist_error": 1.7120130796843852e-07,
+          "forearm_wrist_gap": 2.6656007498500226e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799125883447,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.37774550914764404,
+            1.0324279069900513
+          ],
+          "wrist_error": 1.7120130796843852e-07,
+          "forearm_wrist_gap": 2.6656007498500226e-07
+        }
+      }
+    },
+    {
+      "frame": 149.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798951193373,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.3509889245033264,
+            1.02390718460083
+          ],
+          "wrist_error": 1.519626234052415e-07,
+          "forearm_wrist_gap": 1.2644054553268208e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798951193373,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.3509889245033264,
+            1.02390718460083
+          ],
+          "wrist_error": 1.519626234052415e-07,
+          "forearm_wrist_gap": 1.2644054553268208e-07
+        }
+      }
+    },
+    {
+      "frame": 151.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.746379822747731,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.3284114599227905,
+            1.0175671577453613
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 1.0745380149674383e-07
+        },
+        "R": {
+          "lever_radius": 0.746379822747731,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.3284114599227905,
+            1.0175671577453613
+          ],
+          "wrist_error": 2.5636927089222153e-07,
+          "forearm_wrist_gap": 1.0745380149674383e-07
+        }
+      }
+    },
+    {
+      "frame": 153.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463797703407014,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.31129878759384155,
+            1.0132663249969482
+          ],
+          "wrist_error": 1.228781230931777e-07,
+          "forearm_wrist_gap": 1.1920928955078125e-07
+        },
+        "R": {
+          "lever_radius": 0.7463797703407014,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.31129878759384155,
+            1.0132663249969482
+          ],
+          "wrist_error": 1.228781230931777e-07,
+          "forearm_wrist_gap": 1.1920928955078125e-07
+        }
+      }
+    },
+    {
+      "frame": 155.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463798489512444,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.30062609910964966,
+            1.0108003616333008
+          ],
+          "wrist_error": 1.2644054553268208e-07,
+          "forearm_wrist_gap": 1.4975481660844222e-07
+        },
+        "R": {
+          "lever_radius": 0.7463798489512444,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.30062609910964966,
+            1.0108003616333008
+          ],
+          "wrist_error": 1.2644054553268208e-07,
+          "forearm_wrist_gap": 1.4975481660844222e-07
+        }
+      }
+    },
+    {
+      "frame": 157.0,
+      "sides": {
+        "L": {
+          "lever_radius": 0.7463799113405585,
+          "handle_xyz": [
+            0.3199999928474426,
+            -0.296999990940094,
+            1.0099999904632568
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 1.9824705564454303e-07
+        },
+        "R": {
+          "lever_radius": 0.7463799113405585,
+          "handle_xyz": [
+            -0.3199999928474426,
+            -0.296999990940094,
+            1.0099999904632568
+          ],
+          "wrist_error": 2.4755668231600746e-07,
+          "forearm_wrist_gap": 1.9824705564454303e-07
+        }
+      }
+    }
+  ],
+  "grip_min_radial_gap_mesh_cylinder": {
+    "101": {
+      "L": 0.0004914626967120837,
+      "R": 0.0004911142379350284
+    },
+    "115": {
+      "L": 0.0004914155592544035,
+      "R": 0.0004911722546363084
+    },
+    "129": {
+      "L": 0.0004913695094131247,
+      "R": 0.0004913132341019238
+    },
+    "155": {
+      "L": 0.0004913114936243544,
+      "R": 0.0004911511510922763
+    }
+  },
+  "local_deformation": {
+    "101": {
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.89094,
+            0.99999,
+            1.10402,
+            1.32782
+          ],
+          "hanche": [
+            0.72194,
+            1.01257,
+            1.44111,
+            4.06528
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.89094,
+            0.99999,
+            1.10362,
+            1.32775
+          ],
+          "hanche": [
+            0.72202,
+            1.01218,
+            1.44107,
+            4.06301
+          ]
+        }
+      },
+      "active_correctives": {
+        "V5 · pli Cuisse.L": 0.9420551061630249,
+        "V5 · pli Bras.L": 0.0,
+        "V5 · pli Cuisse.R": 0.9420551061630249,
+        "V5 · pli Bras.R": 0.0
+      }
+    },
+    "115": {
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.8754,
+            0.99869,
+            1.14607,
+            1.4838
+          ],
+          "hanche": [
+            0.72194,
+            1.01257,
+            1.44111,
+            4.06528
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.8754,
+            0.99871,
+            1.14605,
+            1.48378
+          ],
+          "hanche": [
+            0.72202,
+            1.01218,
+            1.44107,
+            4.06301
+          ]
+        }
+      },
+      "active_correctives": {
+        "V5 · pli Cuisse.L": 0.9420551061630249,
+        "V5 · pli Bras.L": 0.1937617063522339,
+        "V5 · pli Cuisse.R": 0.9420551061630249,
+        "V5 · pli Bras.R": 0.1937617063522339
+      }
+    },
+    "129": {
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.83146,
+            0.99994,
+            1.40188,
+            2.08053
+          ],
+          "hanche": [
+            0.72194,
+            1.01257,
+            1.44111,
+            4.06528
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.83142,
+            0.99995,
+            1.40231,
+            2.08046
+          ],
+          "hanche": [
+            0.72202,
+            1.01218,
+            1.44107,
+            4.06301
+          ]
+        }
+      },
+      "active_correctives": {
+        "V5 · pli Cuisse.L": 0.9420551061630249,
+        "V5 · pli Bras.L": 0.7704393267631531,
+        "V5 · pli Cuisse.R": 0.9420551061630249,
+        "V5 · pli Bras.R": 0.7704393267631531
+      }
+    },
+    "143": {
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.8754,
+            0.99869,
+            1.14607,
+            1.4838
+          ],
+          "hanche": [
+            0.72194,
+            1.01257,
+            1.44111,
+            4.06528
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.8754,
+            0.99871,
+            1.14605,
+            1.48378
+          ],
+          "hanche": [
+            0.72202,
+            1.01218,
+            1.44107,
+            4.06301
+          ]
+        }
+      },
+      "active_correctives": {
+        "V5 · pli Cuisse.L": 0.9420551061630249,
+        "V5 · pli Bras.L": 0.1937617063522339,
+        "V5 · pli Cuisse.R": 0.9420551061630249,
+        "V5 · pli Bras.R": 0.1937617063522339
+      }
+    },
+    "155": {
+      "edge_ratios_p05_median_p95_max": {
+        "L": {
+          "aisselle": [
+            0.89136,
+            0.99998,
+            1.10259,
+            1.32487
+          ],
+          "hanche": [
+            0.72194,
+            1.01257,
+            1.44111,
+            4.06528
+          ]
+        },
+        "R": {
+          "aisselle": [
+            0.89137,
+            0.99998,
+            1.10259,
+            1.32483
+          ],
+          "hanche": [
+            0.72202,
+            1.01218,
+            1.44107,
+            4.06301
+          ]
+        }
+      },
+      "active_correctives": {
+        "V5 · pli Cuisse.L": 0.9420551061630249,
+        "V5 · pli Bras.L": 0.0,
+        "V5 · pli Cuisse.R": 0.9420551061630249,
+        "V5 · pli Bras.R": 0.0
+      }
+    }
+  },
+  "mechanical_design": {
+    "seating": {
+      "drop": -0.3543493151664734,
+      "seat_z": 0.4755033254623413,
+      "back_y": 0.1301031758904457,
+      "floor": 0.023
+    },
+    "lengths": {
+      "upper_arm": 0.2982247471809387,
+      "forearm": 0.2491103857755661
+    }
+  },
+  "reference": {
+    "press": [
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Départ",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/start.webp",
+        "sha256": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db"
+      },
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Arrivée",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/end.webp",
+        "sha256": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+      }
+    ],
+    "guide": [
+      "Assieds-toi, dos contre le dossier et pieds au sol. Règle le siège pour placer les poignées à hauteur du milieu de la poitrine. Choisis une charge légère.",
+      "Pousse les poignées devant toi en expirant. Arrête-toi avant de verrouiller les coudes. Reviens lentement en inspirant, sans laisser les poids retomber.",
+      "Ne hausse pas les épaules, ne cambre pas fortement le dos et ne laisse pas les coudes partir trop loin derrière le buste."
+    ],
+    "portrait": {
+      "source": "demo2/avatars.js",
+      "entry": "green.male[0]",
+      "sha256": "484f3d8ed308dac5570e3915e630230c0c82f441be84a82f1a78e265252a3c71"
+    }
+  },
+  "bone_angles_at_extremes": [
+    {
+      "frame": 101,
+      "lever_deg": -0.0,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.2070000171661377,
+          1.3433492183685303
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.296999990940094,
+          1.0099999904632568
+        ],
+        "idealized_wrist_bend_deg": 7.584,
+        "elbow_flexion_deg": 118.729
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.2070000171661377,
+          1.3433492183685303
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.296999990940094,
+          1.0099999904632568
+        ],
+        "idealized_wrist_bend_deg": 7.584,
+        "elbow_flexion_deg": 118.729
+      }
+    },
+    {
+      "frame": 115,
+      "lever_deg": -11.37321,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.3535442650318146,
+          1.3716833591461182
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.43763577938079834,
+          1.0556695461273193
+        ],
+        "idealized_wrist_bend_deg": 3.616,
+        "elbow_flexion_deg": 88.041
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.3535442650318146,
+          1.3716833591461182
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.43763577938079834,
+          1.0556695461273193
+        ],
+        "idealized_wrist_bend_deg": 3.616,
+        "elbow_flexion_deg": 88.041
+      }
+    },
+    {
+      "frame": 129,
+      "lever_deg": -22.74642,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.4916236102581024,
+          1.4283595085144043
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.5665041208267212,
+          1.1281757354736328
+        ],
+        "idealized_wrist_bend_deg": 28.578,
+        "elbow_flexion_deg": 40.039
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.4916236102581024,
+          1.4283595085144043
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.5665041208267212,
+          1.1281757354736328
+        ],
+        "idealized_wrist_bend_deg": 28.578,
+        "elbow_flexion_deg": 40.039
+      }
+    },
+    {
+      "frame": 143,
+      "lever_deg": -11.37321,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.3535442650318146,
+          1.3716833591461182
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.43763577938079834,
+          1.0556695461273193
+        ],
+        "idealized_wrist_bend_deg": 3.616,
+        "elbow_flexion_deg": 88.041
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.3535442650318146,
+          1.3716833591461182
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.43763577938079834,
+          1.0556695461273193
+        ],
+        "idealized_wrist_bend_deg": 3.616,
+        "elbow_flexion_deg": 88.041
+      }
+    },
+    {
+      "frame": 156,
+      "lever_deg": -0.07151,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.20793604850769043,
+          1.3434360027313232
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.2979097366333008,
+          1.010198950767517
+        ],
+        "idealized_wrist_bend_deg": 7.555,
+        "elbow_flexion_deg": 118.565
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.20793604850769043,
+          1.3434360027313232
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.2979097366333008,
+          1.010198950767517
+        ],
+        "idealized_wrist_bend_deg": 7.555,
+        "elbow_flexion_deg": 118.565
+      }
+    },
+    {
+      "frame": 157,
+      "lever_deg": -0.0,
+      "L": {
+        "wrist": [
+          0.343999981880188,
+          -0.2070000171661377,
+          1.3433492183685303
+        ],
+        "grip": [
+          0.3199999928474426,
+          -0.296999990940094,
+          1.0099999904632568
+        ],
+        "idealized_wrist_bend_deg": 7.584,
+        "elbow_flexion_deg": 118.729
+      },
+      "R": {
+        "wrist": [
+          -0.343999981880188,
+          -0.2070000171661377,
+          1.3433492183685303
+        ],
+        "grip": [
+          -0.3199999928474426,
+          -0.296999990940094,
+          1.0099999904632568
+        ],
+        "idealized_wrist_bend_deg": 7.584,
+        "elbow_flexion_deg": 118.729
+      }
+    }
+  ],
+  "base_commit": "ea33fe5da8873e491220e18232a2e13328652ef6",
+  "video": {
+    "codec_name": "h264",
+    "width": 764,
+    "height": 448,
+    "avg_frame_rate": "24/1",
+    "duration": "4.666667",
+    "nb_read_frames": "112",
+    "cycles": 2,
+    "poses_per_cycle": 28,
+    "pixels_mean_abs_diff_last_source_pose_to_first_decoded_cycle": 0.5065030066772896,
+    "pixels_median_abs_diff_between_adjacent_source_poses": 1.3926274755292511,
+    "pixels_max_difference_between_matching_decoded_cycle_poses": 0.6762000625995903,
+    "notes": "Les deux angles sont fixes. Les 28 poses distinctes par cycle sont rendues à 12 i/s et livrées en MP4 à 24 i/s."
+  },
+  "support_and_grip_notes": "Jeu positif sur la surface subdivisée du corps à quatre poses dans les deux mains. Les pivots, la position du dos, du bassin et des semelles ont été mesurés sur 113 instants, incluant la reprise. La résistance sous charge n’entre pas dans cette éprouvette.",
+  "remaining_review": {
+    "visage": "Contour mandibulaire aminci, iris et ligne du col plus lisibles. Le tiers inférieur du visage reste trop doux et le sourcil manque de tension par rapport à la Démo.",
+    "aisselle": "En image 129, la vue latérale montre une compression postérieure du deltoïde au creux de l’aisselle. Le bord de matière est continu autour du col.",
+    "hanche": "Le short reste comprimé en un pli marqué au bord de l’assise, visible en latéral et en trois-quarts à l’image 115.",
+    "arc": "La fin de course conserve environ 40 degrés de flexion de coude sous cette contrainte. La référence V7 finit avec des bras plus étendus.",
+    "suite": "Éprouvette interne uniquement. Jalons V1 à V4 conservés. Le seuil artistique et la relecture des plis restent ouverts."
+  },
+  "files": {
+    "emerald-male-maquette-v5-non-definitive.blend": {
+      "bytes": 16674584,
+      "sha256": "502a680f20e827ae9c9575d296b79ef8cf5169784494ac2cc0b9dfbba4435c2d"
+    },
+    "emerald-male-v5-chest-press-diagnostic-non-definitive.mp4": {
+      "bytes": 742667,
+      "sha256": "2b9af1476577d78dd642ecf5a54cc757ec621f0663800fe3925a60350b97ff1d"
+    },
+    "emerald-male-v5-comparaisons-non-definitive.jpg": {
+      "bytes": 131694,
+      "sha256": "ba7d9418eb5731de49a8dc75ec61061bf4ceac100eb193d3f741642844e40bb5"
+    },
+    "emerald-male-v5-details-assise-non-definitive.jpg": {
+      "bytes": 109551,
+      "sha256": "5ea29e1a45e2c5c238285b125216898a13dc0d6cb84718a9c5c588645e0cb90a"
+    }
+  }
+}
