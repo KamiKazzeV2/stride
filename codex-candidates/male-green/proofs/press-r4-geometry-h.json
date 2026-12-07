@@ -1,0 +1,1977 @@
+{
+  "file": "emerald-male-press-r4-source-h.blend",
+  "sha256": "87bb89c26cda246feec9f575336dc0e03bf7d81722e34be00486f3d08934723a",
+  "references": {
+    "press": [
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Départ",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/start.webp",
+        "sha256": "73f63a34e15910fbefa038f164eb19541b696dd196398fde668557511d5df5db"
+      },
+      {
+        "source": "demo2/exercise-mannequins-v7.js",
+        "id": "press",
+        "label": "Arrivée",
+        "url": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/chest-press-machine/end.webp",
+        "sha256": "e8ea12d8a94ec60a3283ab6296ba8124bc65c187b13ccdd08308a9bb849f853a"
+      }
+    ],
+    "guide": [
+      "Assieds-toi, dos contre le dossier et pieds au sol. Règle le siège pour placer les poignées à hauteur du milieu de la poitrine. Choisis une charge légère.",
+      "Pousse les poignées devant toi en expirant. Arrête-toi avant de verrouiller les coudes. Reviens lentement en inspirant, sans laisser les poids retomber.",
+      "Ne hausse pas les épaules, ne cambre pas fortement le dos et ne laisse pas les coudes partir trop loin derrière le buste."
+    ],
+    "portrait": {
+      "source": "demo2/avatars.js",
+      "entry": "green.male[0]",
+      "sha256": "484f3d8ed308dac5570e3915e630230c0c82f441be84a82f1a78e265252a3c71"
+    }
+  },
+  "kinematic_samples": 225,
+  "checkpoint_poses": {
+    "101": {
+      "dossier": {
+        "max_box_depth_mm": 2.682382707264841,
+        "closest_surface_signed_mm": -2.682382707264841,
+        "vertices_inside_conservative_box": 130
+      },
+      "assise": {
+        "max_box_depth_mm": 0.22471323609352112,
+        "closest_surface_signed_mm": -0.22471323609352112,
+        "vertices_inside_conservative_box": 6
+      },
+      "sides": {
+        "L": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 14037.101040322721,
+              "radius_range_mm": [
+                62.686145305633545,
+                72.09990918636322
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9402.925540073567,
+              "radius_range_mm": [
+                46.300217509269714,
+                61.06013432145119
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7088.995393703466,
+              "radius_range_mm": [
+                24.490486830472946,
+                63.236624002456665
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5771.544472466421,
+              "radius_range_mm": [
+                22.251548245549202,
+                60.16230955719948
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4594.546934022263,
+              "radius_range_mm": [
+                35.76180338859558,
+                42.16055944561958
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3492.169787733001,
+              "radius_range_mm": [
+                32.23900869488716,
+                35.76965257525444
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20096.094950126335,
+              "radius_range_mm": [
+                71.77582383155823,
+                92.40541607141495
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17987.219598690455,
+              "radius_range_mm": [
+                73.33233207464218,
+                77.96113193035126
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13990.095033645946,
+              "radius_range_mm": [
+                64.2586424946785,
+                68.89717280864716
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.624786042603,
+              "radius_range_mm": [
+                46.26081883907318,
+                67.83448159694672
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.656368721033,
+              "radius_range_mm": [
+                40.15550762414932,
+                57.88064002990723
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4408.92178188966,
+              "radius_range_mm": [
+                34.39418226480484,
+                44.31596025824547
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.42008703196501007,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.42012613408463906,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.4203245319031809,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.419866764895669,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.419866764895669,
+              "neighborhood_vertices": 1241
+            }
+          }
+        },
+        "R": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 14047.844957161587,
+              "radius_range_mm": [
+                63.19525092840195,
+                72.02380150556564
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9395.405592728846,
+              "radius_range_mm": [
+                46.23749852180481,
+                61.01367995142937
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7078.94457940079,
+              "radius_range_mm": [
+                24.57861229777336,
+                62.01442703604698
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5743.6461597248945,
+              "radius_range_mm": [
+                22.578135132789612,
+                59.51886624097824
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4596.563702038394,
+              "radius_range_mm": [
+                35.75433045625687,
+                42.205628007650375
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3491.3494692125532,
+              "radius_range_mm": [
+                32.26197883486748,
+                35.823892802000046
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20268.120685514084,
+              "radius_range_mm": [
+                72.34790921211243,
+                93.74167025089264
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17986.689351553116,
+              "radius_range_mm": [
+                72.92438298463821,
+                78.30572873353958
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13991.688562767757,
+              "radius_range_mm": [
+                63.9217272400856,
+                69.26678866147995
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.286586283739,
+              "radius_range_mm": [
+                46.26193270087242,
+                67.833311855793
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.58177927446,
+              "radius_range_mm": [
+                40.15491157770157,
+                57.88109824061394
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4407.929994843291,
+              "radius_range_mm": [
+                34.311432391405106,
+                44.31437700986862
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.41989978737974953,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.42004954649081316,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42016580241597756,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.41995408437272075,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.41995408437272075,
+              "neighborhood_vertices": 1241
+            }
+          }
+        }
+      }
+    },
+    "115": {
+      "dossier": {
+        "max_box_depth_mm": 2.682382707264841,
+        "closest_surface_signed_mm": -2.682382707264841,
+        "vertices_inside_conservative_box": 130
+      },
+      "assise": {
+        "max_box_depth_mm": 0.22471323609352112,
+        "closest_surface_signed_mm": -0.22471323609352112,
+        "vertices_inside_conservative_box": 6
+      },
+      "sides": {
+        "L": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 13491.390831761852,
+              "radius_range_mm": [
+                54.55368757247925,
+                71.06755673885345
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9399.26462393383,
+              "radius_range_mm": [
+                46.24556005001068,
+                61.380043625831604
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7452.830354298818,
+              "radius_range_mm": [
+                37.50991448760033,
+                58.0865778028965
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5937.682262147045,
+              "radius_range_mm": [
+                34.287601709365845,
+                53.43557521700859
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4595.101386219077,
+              "radius_range_mm": [
+                35.805217921733856,
+                42.087677866220474
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3491.1444334506386,
+              "radius_range_mm": [
+                32.250482589006424,
+                35.810429602861404
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20096.094950126335,
+              "radius_range_mm": [
+                71.77582383155823,
+                92.40541607141495
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17987.219598690455,
+              "radius_range_mm": [
+                73.33233207464218,
+                77.96113193035126
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13990.095033645946,
+              "radius_range_mm": [
+                64.2586424946785,
+                68.89717280864716
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.624786042603,
+              "radius_range_mm": [
+                46.26081883907318,
+                67.83448159694672
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.656368721033,
+              "radius_range_mm": [
+                40.15550762414932,
+                57.88064002990723
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4408.92178188966,
+              "radius_range_mm": [
+                34.39418226480484,
+                44.31596025824547
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8772205486995884,
+                1.001884204143828,
+                1.197353159355935
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8590701470090754,
+                1.0624654968434413,
+                2.354522495661393
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.42000336625663826,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.4198821966857058,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42016002128363733,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.4198087937726247,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.4198087937726247,
+              "neighborhood_vertices": 1241
+            }
+          }
+        },
+        "R": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 13489.81996091746,
+              "radius_range_mm": [
+                54.77609857916832,
+                70.34019380807877
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9398.821562480733,
+              "radius_range_mm": [
+                46.22480645775795,
+                61.37702241539955
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7453.3419180917435,
+              "radius_range_mm": [
+                37.671782076358795,
+                56.49052560329437
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5923.218971921016,
+              "radius_range_mm": [
+                34.82234850525856,
+                52.308015525341034
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4594.167366307211,
+              "radius_range_mm": [
+                35.76747328042984,
+                42.162150144577026
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3490.115928597126,
+              "radius_range_mm": [
+                32.28471800684929,
+                35.813722759485245
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20268.120685514084,
+              "radius_range_mm": [
+                72.34790921211243,
+                93.74167025089264
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17986.689351553116,
+              "radius_range_mm": [
+                72.92438298463821,
+                78.30572873353958
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13991.688562767757,
+              "radius_range_mm": [
+                63.9217272400856,
+                69.26678866147995
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.286586283739,
+              "radius_range_mm": [
+                46.26193270087242,
+                67.833311855793
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.58177927446,
+              "radius_range_mm": [
+                40.15491157770157,
+                57.88109824061394
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4407.929994843291,
+              "radius_range_mm": [
+                34.311432391405106,
+                44.31437700986862
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8759719560866653,
+                1.0019241645303487,
+                1.1975004530653985
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8578238755627036,
+                1.0674429486622365,
+                2.353786892552336
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.41988027164119657,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.41995481462920803,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42005574981684657,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.419958455806356,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.419958455806356,
+              "neighborhood_vertices": 1241
+            }
+          }
+        }
+      }
+    },
+    "129": {
+      "dossier": {
+        "max_box_depth_mm": 2.682382707264841,
+        "closest_surface_signed_mm": -2.682382707264841,
+        "vertices_inside_conservative_box": 130
+      },
+      "assise": {
+        "max_box_depth_mm": 0.22471323609352112,
+        "closest_surface_signed_mm": -0.22471323609352112,
+        "vertices_inside_conservative_box": 6
+      },
+      "sides": {
+        "L": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 11569.00345388352,
+              "radius_range_mm": [
+                36.475539207458496,
+                72.46842980384827
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9381.202147831564,
+              "radius_range_mm": [
+                46.20342329144478,
+                61.57920882105827
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7629.708707607838,
+              "radius_range_mm": [
+                43.77276822924614,
+                54.90349978208542
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 6046.836808958592,
+              "radius_range_mm": [
+                38.76490518450737,
+                50.36836117506027
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4611.532171492605,
+              "radius_range_mm": [
+                35.84468364715576,
+                42.26530343294144
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3491.4402565504356,
+              "radius_range_mm": [
+                32.21536427736282,
+                35.82845628261566
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20096.094950126335,
+              "radius_range_mm": [
+                71.77582383155823,
+                92.40541607141495
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17987.219598690455,
+              "radius_range_mm": [
+                73.33233207464218,
+                77.96113193035126
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13990.095033645946,
+              "radius_range_mm": [
+                64.2586424946785,
+                68.89717280864716
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.624786042603,
+              "radius_range_mm": [
+                46.26081883907318,
+                67.83448159694672
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.656368721033,
+              "radius_range_mm": [
+                40.15550762414932,
+                57.88064002990723
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4408.92178188966,
+              "radius_range_mm": [
+                34.39418226480484,
+                44.31596025824547
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.7324044486161952,
+                1.0,
+                1.516928118901928
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.7896360176177321,
+                1.0283832224783926,
+                2.7022747532080733
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.42007075510650665,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.41992036174881564,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42009662342703746,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.4201446990091118,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.4201446990091118,
+              "neighborhood_vertices": 1241
+            }
+          }
+        },
+        "R": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 11563.934182025798,
+              "radius_range_mm": [
+                36.579430103302,
+                71.27847522497177
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9385.103899374153,
+              "radius_range_mm": [
+                46.18193954229355,
+                61.5958608686924
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7671.366783708144,
+              "radius_range_mm": [
+                43.74823346734047,
+                54.239749908447266
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 6046.870931524976,
+              "radius_range_mm": [
+                38.727354258298874,
+                50.413813441991806
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4612.903948805764,
+              "radius_range_mm": [
+                35.82151234149933,
+                42.28777810931206
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3490.182277227446,
+              "radius_range_mm": [
+                32.24583715200424,
+                35.84149479866028
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20268.120685514084,
+              "radius_range_mm": [
+                72.34790921211243,
+                93.74167025089264
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17986.689351553116,
+              "radius_range_mm": [
+                72.92438298463821,
+                78.30572873353958
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13991.688562767757,
+              "radius_range_mm": [
+                63.9217272400856,
+                69.26678866147995
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.286586283739,
+              "radius_range_mm": [
+                46.26193270087242,
+                67.833311855793
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.58177927446,
+              "radius_range_mm": [
+                40.15491157770157,
+                57.88109824061394
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4407.929994843291,
+              "radius_range_mm": [
+                34.311432391405106,
+                44.31437700986862
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.7324760334585955,
+                1.0,
+                1.5166380497636114
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.7878664364512374,
+                1.0373134585443147,
+                2.715414209870203
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.4198683073507077,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.42009238913431546,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42027977402856603,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.4200589087114299,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.4200589087114299,
+              "neighborhood_vertices": 1241
+            }
+          }
+        }
+      }
+    },
+    "143": {
+      "dossier": {
+        "max_box_depth_mm": 2.682382707264841,
+        "closest_surface_signed_mm": -2.682382707264841,
+        "vertices_inside_conservative_box": 130
+      },
+      "assise": {
+        "max_box_depth_mm": 0.22471323609352112,
+        "closest_surface_signed_mm": -0.22471323609352112,
+        "vertices_inside_conservative_box": 6
+      },
+      "sides": {
+        "L": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 13491.390831761852,
+              "radius_range_mm": [
+                54.55368757247925,
+                71.06755673885345
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9399.26462393383,
+              "radius_range_mm": [
+                46.24556005001068,
+                61.380043625831604
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7452.830354298818,
+              "radius_range_mm": [
+                37.50991448760033,
+                58.0865778028965
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5937.682262147045,
+              "radius_range_mm": [
+                34.287601709365845,
+                53.43557521700859
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4595.101386219077,
+              "radius_range_mm": [
+                35.805217921733856,
+                42.087677866220474
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3491.1444334506386,
+              "radius_range_mm": [
+                32.250482589006424,
+                35.810429602861404
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20096.094950126335,
+              "radius_range_mm": [
+                71.77582383155823,
+                92.40541607141495
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17987.219598690455,
+              "radius_range_mm": [
+                73.33233207464218,
+                77.96113193035126
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13990.095033645946,
+              "radius_range_mm": [
+                64.2586424946785,
+                68.89717280864716
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.624786042603,
+              "radius_range_mm": [
+                46.26081883907318,
+                67.83448159694672
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.656368721033,
+              "radius_range_mm": [
+                40.15550762414932,
+                57.88064002990723
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4408.92178188966,
+              "radius_range_mm": [
+                34.39418226480484,
+                44.31596025824547
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8772205486995884,
+                1.001884204143828,
+                1.197353159355935
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8590701470090754,
+                1.0624654968434413,
+                2.354522495661393
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.42000336625663826,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.4198821966857058,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42016002128363733,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.4198087937726247,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.4198087937726247,
+              "neighborhood_vertices": 1241
+            }
+          }
+        },
+        "R": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 13489.81996091746,
+              "radius_range_mm": [
+                54.77609857916832,
+                70.34019380807877
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9398.821562480733,
+              "radius_range_mm": [
+                46.22480645775795,
+                61.37702241539955
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7453.3419180917435,
+              "radius_range_mm": [
+                37.671782076358795,
+                56.49052560329437
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5923.218971921016,
+              "radius_range_mm": [
+                34.82234850525856,
+                52.308015525341034
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4594.167366307211,
+              "radius_range_mm": [
+                35.76747328042984,
+                42.162150144577026
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3490.115928597126,
+              "radius_range_mm": [
+                32.28471800684929,
+                35.813722759485245
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20268.120685514084,
+              "radius_range_mm": [
+                72.34790921211243,
+                93.74167025089264
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17986.689351553116,
+              "radius_range_mm": [
+                72.92438298463821,
+                78.30572873353958
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13991.688562767757,
+              "radius_range_mm": [
+                63.9217272400856,
+                69.26678866147995
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.286586283739,
+              "radius_range_mm": [
+                46.26193270087242,
+                67.833311855793
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.58177927446,
+              "radius_range_mm": [
+                40.15491157770157,
+                57.88109824061394
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4407.929994843291,
+              "radius_range_mm": [
+                34.311432391405106,
+                44.31437700986862
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8759719560866653,
+                1.0019241645303487,
+                1.1975004530653985
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.8578238755627036,
+                1.0674429486622365,
+                2.353786892552336
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.41988027164119657,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.41995481462920803,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.42005574981684657,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.419958455806356,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.419958455806356,
+              "neighborhood_vertices": 1241
+            }
+          }
+        }
+      }
+    },
+    "153": {
+      "dossier": {
+        "max_box_depth_mm": 2.682382707264841,
+        "closest_surface_signed_mm": -2.682382707264841,
+        "vertices_inside_conservative_box": 130
+      },
+      "assise": {
+        "max_box_depth_mm": 0.22471323609352112,
+        "closest_surface_signed_mm": -0.22471323609352112,
+        "vertices_inside_conservative_box": 6
+      },
+      "sides": {
+        "L": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 14022.702223313114,
+              "radius_range_mm": [
+                62.81815469264984,
+                71.96329534053802
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9402.197960440222,
+              "radius_range_mm": [
+                46.31752148270607,
+                61.055559664964676
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7095.316668833504,
+              "radius_range_mm": [
+                24.483341723680496,
+                63.31115961074829
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5763.580139185134,
+              "radius_range_mm": [
+                22.256281226873398,
+                59.928048402071
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4593.628372373927,
+              "radius_range_mm": [
+                35.76000779867172,
+                42.17783361673355
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3492.2533595480386,
+              "radius_range_mm": [
+                32.24960342049599,
+                35.76148673892021
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20096.094950126335,
+              "radius_range_mm": [
+                71.77582383155823,
+                92.40541607141495
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17987.219598690455,
+              "radius_range_mm": [
+                73.33233207464218,
+                77.96113193035126
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13990.095033645946,
+              "radius_range_mm": [
+                64.2586424946785,
+                68.89717280864716
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.624786042603,
+              "radius_range_mm": [
+                46.26081883907318,
+                67.83448159694672
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.656368721033,
+              "radius_range_mm": [
+                40.15550762414932,
+                57.88064002990723
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4408.92178188966,
+              "radius_range_mm": [
+                34.39418226480484,
+                44.31596025824547
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.9872700336740393,
+                1.0002230657420113,
+                1.0181833241482354
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.9915676660056263,
+                1.0118941106061787,
+                1.0569887803211557
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.4201371514673292,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.419853137954302,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.4200413014412846,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.41983457226856674,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.41983457226856674,
+              "neighborhood_vertices": 1241
+            }
+          }
+        },
+        "R": {
+          "cross_sections": {
+            "humerus_0.33": {
+              "area_mm2": 14031.36258956947,
+              "radius_range_mm": [
+                63.317522406578064,
+                71.74213975667953
+              ]
+            },
+            "humerus_0.57": {
+              "area_mm2": 9395.199901401234,
+              "radius_range_mm": [
+                46.251844614744186,
+                61.002712696790695
+              ]
+            },
+            "humerus_0.72": {
+              "area_mm2": 7082.388611829143,
+              "radius_range_mm": [
+                24.53760616481304,
+                62.019575387239456
+              ]
+            },
+            "forearm_0.33": {
+              "area_mm2": 5737.155468176192,
+              "radius_range_mm": [
+                22.644594311714172,
+                59.220533818006516
+              ]
+            },
+            "forearm_0.57": {
+              "area_mm2": 4595.39758942085,
+              "radius_range_mm": [
+                35.75268015265465,
+                42.20389574766159
+              ]
+            },
+            "forearm_0.72": {
+              "area_mm2": 3490.8984003806177,
+              "radius_range_mm": [
+                32.27168694138527,
+                35.825155675411224
+              ]
+            },
+            "thigh_0.33": {
+              "area_mm2": 20268.120685514084,
+              "radius_range_mm": [
+                72.34790921211243,
+                93.74167025089264
+              ]
+            },
+            "thigh_0.57": {
+              "area_mm2": 17986.689351553116,
+              "radius_range_mm": [
+                72.92438298463821,
+                78.30572873353958
+              ]
+            },
+            "thigh_0.72": {
+              "area_mm2": 13991.688562767757,
+              "radius_range_mm": [
+                63.9217272400856,
+                69.26678866147995
+              ]
+            },
+            "calf_0.33": {
+              "area_mm2": 9810.286586283739,
+              "radius_range_mm": [
+                46.26193270087242,
+                67.833311855793
+              ]
+            },
+            "calf_0.57": {
+              "area_mm2": 7026.58177927446,
+              "radius_range_mm": [
+                40.15491157770157,
+                57.88109824061394
+              ]
+            },
+            "calf_0.72": {
+              "area_mm2": 4407.929994843291,
+              "radius_range_mm": [
+                34.311432391405106,
+                44.31437700986862
+              ]
+            }
+          },
+          "folds": {
+            "aisselle": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.9872436854394278,
+                1.000227153689335,
+                1.0181908141975629
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "coude": {
+              "p05_p50_p95_ratio_vs_start": [
+                0.9898316703292036,
+                1.0123733176960348,
+                1.0579353663197457
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "hanche": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            },
+            "genou": {
+              "p05_p50_p95_ratio_vs_start": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "triangles_with_nonadjacent_pairs": 0
+            }
+          },
+          "grip": {
+            "Pouce": {
+              "surface_gap_mm": 0.41998166988369,
+              "neighborhood_vertices": 1117
+            },
+            "Index": {
+              "surface_gap_mm": 0.41969826092277257,
+              "neighborhood_vertices": 1315
+            },
+            "Majeur": {
+              "surface_gap_mm": 0.4199339241412504,
+              "neighborhood_vertices": 1707
+            },
+            "Annulaire": {
+              "surface_gap_mm": 0.4199648066521705,
+              "neighborhood_vertices": 1626
+            },
+            "Auriculaire": {
+              "surface_gap_mm": 0.4199648066521705,
+              "neighborhood_vertices": 1241
+            }
+          }
+        }
+      }
+    }
+  },
+  "anatomical_section_summary": {
+    "L": {
+      "humerus_0.33": {
+        "min_max_mm2": [
+          11569.00345388352,
+          14037.101040322721
+        ],
+        "max_span_ratio": 0.18526037634178338
+      },
+      "humerus_0.57": {
+        "min_max_mm2": [
+          9381.202147831564,
+          9402.925540073567
+        ],
+        "max_span_ratio": 0.0023117441024335895
+      },
+      "humerus_0.72": {
+        "min_max_mm2": [
+          7088.995393703466,
+          7629.708707607838
+        ],
+        "max_span_ratio": 0.07362717923048957
+      },
+      "forearm_0.33": {
+        "min_max_mm2": [
+          5763.580139185134,
+          6046.836808958592
+        ],
+        "max_span_ratio": 0.048079155301341645
+      },
+      "forearm_0.57": {
+        "min_max_mm2": [
+          4593.628372373927,
+          4611.532171492605
+        ],
+        "max_span_ratio": 0.003893838410792238
+      },
+      "forearm_0.72": {
+        "min_max_mm2": [
+          3491.1444334506386,
+          3492.2533595480386
+        ],
+        "max_span_ratio": 0.0003175954935560316
+      },
+      "thigh_0.33": {
+        "min_max_mm2": [
+          20096.094950126335,
+          20096.094950126335
+        ],
+        "max_span_ratio": 0.0
+      },
+      "thigh_0.57": {
+        "min_max_mm2": [
+          17987.219598690455,
+          17987.219598690455
+        ],
+        "max_span_ratio": 0.0
+      },
+      "thigh_0.72": {
+        "min_max_mm2": [
+          13990.095033645946,
+          13990.095033645946
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.33": {
+        "min_max_mm2": [
+          9810.624786042603,
+          9810.624786042603
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.57": {
+        "min_max_mm2": [
+          7026.656368721033,
+          7026.656368721033
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.72": {
+        "min_max_mm2": [
+          4408.92178188966,
+          4408.92178188966
+        ],
+        "max_span_ratio": 0.0
+      }
+    },
+    "R": {
+      "humerus_0.33": {
+        "min_max_mm2": [
+          11563.934182025798,
+          14047.844957161587
+        ],
+        "max_span_ratio": 0.18641602118648004
+      },
+      "humerus_0.57": {
+        "min_max_mm2": [
+          9385.103899374153,
+          9398.821562480733
+        ],
+        "max_span_ratio": 0.0014601537223883415
+      },
+      "humerus_0.72": {
+        "min_max_mm2": [
+          7078.94457940079,
+          7671.366783708144
+        ],
+        "max_span_ratio": 0.08062495105429872
+      },
+      "forearm_0.33": {
+        "min_max_mm2": [
+          5737.155468176192,
+          6046.870931524976
+        ],
+        "max_span_ratio": 0.05271912205040663
+      },
+      "forearm_0.57": {
+        "min_max_mm2": [
+          4594.167366307211,
+          4612.903948805764
+        ],
+        "max_span_ratio": 0.004074374710926163
+      },
+      "forearm_0.72": {
+        "min_max_mm2": [
+          3490.115928597126,
+          3491.3494692125532
+        ],
+        "max_span_ratio": 0.00035339612236324694
+      },
+      "thigh_0.33": {
+        "min_max_mm2": [
+          20268.120685514084,
+          20268.120685514084
+        ],
+        "max_span_ratio": 0.0
+      },
+      "thigh_0.57": {
+        "min_max_mm2": [
+          17986.689351553116,
+          17986.689351553116
+        ],
+        "max_span_ratio": 0.0
+      },
+      "thigh_0.72": {
+        "min_max_mm2": [
+          13991.688562767757,
+          13991.688562767757
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.33": {
+        "min_max_mm2": [
+          9810.286586283739,
+          9810.286586283739
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.57": {
+        "min_max_mm2": [
+          7026.58177927446,
+          7026.58177927446
+        ],
+        "max_span_ratio": 0.0
+      },
+      "calf_0.72": {
+        "min_max_mm2": [
+          4407.929994843291,
+          4407.929994843291
+        ],
+        "max_span_ratio": 0.0
+      }
+    }
+  },
+  "fixture": {
+    "min_plate_separation_m": 0.003999898210167885,
+    "length_delta_m": 0.00023427522568328363,
+    "fixed_body_matrix_delta": 0.0,
+    "fixed_foot_matrix_delta": 0.0,
+    "grip_local_to_pivot_delta": 2.384185791015625e-07,
+    "pivot_world_center_drift_m": 0.0,
+    "hand_axis_alignment_error_m": 3.674277068954096e-07,
+    "max_wrist_deg": 17.53359932587402,
+    "min_sole_z_m": 0.023000027743755473,
+    "plate_transverse_drift_m": 0.0,
+    "guide_matrix_drift": 0.0,
+    "hand_chain_gap_m": 0.00025614743108242374,
+    "source_loop_matrix_delta_max": 0.0
+  },
+  "method": {
+    "mesh": "Mesures de la surface évaluée avant subdivision. Radiale sur 48 rayons pour chaque section.",
+    "folds": "Paires de triangles sans sommet partagé et se croisant dans une fenêtre au repos autour de la région.",
+    "grip": "Minimum de distance des sommets de l’extrémité du doigt au cylindre dans son intervalle axial, en mm.",
+    "seat_and_back": "Profondeur dans la boîte du rembourrage, mesure enveloppe conservative pouvant inclure sa tranche arrondie."
+  },
+  "status": "Corps retenu pour contrôle vidéo privé",
+  "source_basis": {
+    "neutral_avatar": "Émeraude maquette V6, contour du visage et tenue courte revus sur le rendu.",
+    "machine": "Press R3 à 3f40568021abef9daef934bfec1da409eef8be62, axes, course et dispositifs d’appui."
+  },
+  "pose_correctives": {
+    "progress": [
+      0.0,
+      0.024,
+      0.079,
+      0.157,
+      0.266,
+      0.4,
+      0.56,
+      0.75,
+      1.0
+    ],
+    "fields": [
+      [
+        "R4 · déformation du pli 0",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 116.38244926168434,
+            "maximum_offset_mm": 39.53728130280061,
+            "deltoid_maximum_offset_mm": 48.68146107544149
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 116.38244926168434,
+            "maximum_offset_mm": 39.63220776208081,
+            "deltoid_maximum_offset_mm": 48.634475887303665
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 1",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 115.02777905734295,
+            "maximum_offset_mm": 38.10482824764382,
+            "deltoid_maximum_offset_mm": 48.26873440667078
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 115.02777905734295,
+            "maximum_offset_mm": 38.198639758233675,
+            "deltoid_maximum_offset_mm": 48.22175642071963
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 2",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 111.8153206416565,
+            "maximum_offset_mm": 34.96079825775951,
+            "deltoid_maximum_offset_mm": 47.45233379565264
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 111.8153206416565,
+            "maximum_offset_mm": 35.051956209610516,
+            "deltoid_maximum_offset_mm": 47.41658000383172
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 3",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 107.00998872811137,
+            "maximum_offset_mm": 30.837797327952277,
+            "deltoid_maximum_offset_mm": 46.68254637463886
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 107.00998872811137,
+            "maximum_offset_mm": 30.926360460026295,
+            "deltoid_maximum_offset_mm": 46.64650393441747
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 4",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 99.79353240616443,
+            "maximum_offset_mm": 30.637562927448727,
+            "deltoid_maximum_offset_mm": 46.31880073711066
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 99.79353240616443,
+            "maximum_offset_mm": 30.741674800719842,
+            "deltoid_maximum_offset_mm": 46.28100563569341
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 5",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 90.07918650521762,
+            "maximum_offset_mm": 25.28282026553749,
+            "deltoid_maximum_offset_mm": 47.137543983180926
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 90.07918650521762,
+            "maximum_offset_mm": 25.378203710088798,
+            "deltoid_maximum_offset_mm": 47.11191521177518
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 6",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 76.99614121299354,
+            "maximum_offset_mm": 11.0567279804251,
+            "deltoid_maximum_offset_mm": 50.17386443291564
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 76.99614121299354,
+            "maximum_offset_mm": 11.078674562806402,
+            "deltoid_maximum_offset_mm": 50.15570372592324
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 7",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 58.244575294366854,
+            "maximum_offset_mm": 1.5124515883890692,
+            "deltoid_maximum_offset_mm": 56.798682338237015
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 58.244575294366854,
+            "maximum_offset_mm": 1.518108820116396,
+            "deltoid_maximum_offset_mm": 56.85831592918907
+          }
+        }
+      ],
+      [
+        "R4 · déformation du pli 8",
+        {
+          "L": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 14.135929610384968,
+            "maximum_offset_mm": 0.0,
+            "deltoid_maximum_offset_mm": 74.81739011525735
+          },
+          "R": {
+            "arc_radius_mm": 40.0,
+            "elbow_deg": 14.135929610384968,
+            "maximum_offset_mm": 0.0,
+            "deltoid_maximum_offset_mm": 74.79230004276435
+          }
+        }
+      ]
+    ]
+  },
+  "local_review_summary": {
+    "L": {
+      "deltoid_mm_ranges": [
+        [
+          66.65576285232338,
+          74.81163939108924,
+          78.61573619776017
+        ],
+        [
+          67.55701831071079,
+          76.35490815912385,
+          80.38689343018667
+        ]
+      ],
+      "local_intersections_by_pose": {
+        "aisselle": {},
+        "coude": {},
+        "hanche": {},
+        "genou": {}
+      }
+    },
+    "R": {
+      "deltoid_mm_ranges": [
+        [
+          66.87283953188287,
+          74.64562751588107,
+          78.65954711197591
+        ],
+        [
+          67.71660213798981,
+          76.32504124489824,
+          80.39541337965365
+        ]
+      ],
+      "local_intersections_by_pose": {
+        "aisselle": {},
+        "coude": {},
+        "hanche": {},
+        "genou": {}
+      }
+    }
+  },
+  "visual_review": {
+    "views": "Cinq poses par caméra, départ, mi-poussée, extension, mi-retour et retour bas. Images 480 px inspectées et planche mobile 215 px.",
+    "confirmed": "Tête et appuis fixes. Deltoïde recentré sur l’humérus, tissu continu. Le pli du coude reste libre et les sections des bras ne s’amincissent plus brutalement.",
+    "limits": "Coupe à 33 % de l’humérus mêlée à la jonction du torse. Le rayon du secteur externe du deltoïde est suivi séparément sur 29 poses. Les plans du visage restent stylisés et le levier masque une partie du visage dans la vue trois-quarts à l’extension.",
+    "render": "La surface à 101 270 sommets avant subdivision est utilisée pour les poses de revue et le rendu natif. Elle correspond à la surface contrôlée."
+  },
+  "trace": {
+    "file": "press-r4-trace-h.json",
+    "sha256": "273f210800096f64abb96aab0d1fd8a27f6b87c75e3a25b6b5992011f44f36b7"
+  },
+  "board": {
+    "file": "emerald-male-press-r4-poses-h.jpg",
+    "sha256": "916c3d918e8b0eed4c929a25f802a2930eeceed4eff3b50004af3bb54683bb4d"
+  },
+  "mobile": {
+    "file": "emerald-male-press-r4-mobile-h.jpg",
+    "sha256": "2ae3589b5841e4ce30d644810b561afb6c2ebccdac1b26ebfab6ae91886977fd"
+  },
+  "local_review": {
+    "file": "press-r4-local-review-h.json",
+    "sha256": "67d0dbef9052de149e1ba0dc13a0982e89615dd0b192db4b97e0c1d53ff3a8f2"
+  }
+}

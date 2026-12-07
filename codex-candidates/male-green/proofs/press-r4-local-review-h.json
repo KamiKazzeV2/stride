@@ -1,0 +1,1005 @@
+{
+  "poses": 29,
+  "method": "29 poses de la surface évaluée avant subdivision. Rayon de sommets correspondants sur le secteur externe du deltoïde, mesuré autour de l’axe réel de l’humérus.",
+  "summary": {
+    "L": {
+      "deltoid_mm_ranges": [
+        [
+          66.65576285232338,
+          74.81163939108924,
+          78.61573619776017
+        ],
+        [
+          67.55701831071079,
+          76.35490815912385,
+          80.38689343018667
+        ]
+      ],
+      "local_intersections_by_pose": {
+        "aisselle": {},
+        "coude": {},
+        "hanche": {},
+        "genou": {}
+      }
+    },
+    "R": {
+      "deltoid_mm_ranges": [
+        [
+          66.87283953188287,
+          74.64562751588107,
+          78.65954711197591
+        ],
+        [
+          67.71660213798981,
+          76.32504124489824,
+          80.39541337965365
+        ]
+      ],
+      "local_intersections_by_pose": {
+        "aisselle": {},
+        "coude": {},
+        "hanche": {},
+        "genou": {}
+      }
+    }
+  },
+  "samples": [
+    {
+      "frame": 101,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.65576285232338,
+            74.93550401247685,
+            78.61573619776017
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.87283953188287,
+            74.9009245134293,
+            78.65954711197591
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 103,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.68344277538903,
+            74.99461392526055,
+            78.69354091372556
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.89881791017146,
+            74.96844948001177,
+            78.72752549441763
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 105,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.7635440388326,
+            75.16671508404066,
+            78.89464553570642
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.97184523697267,
+            75.12894966553613,
+            78.93790073400632
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 107,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.89965878424239,
+            75.43552310455368,
+            79.22400396468822
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.1006711492738,
+            75.3898007095055,
+            79.24779584261047
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 109,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.08119786364657,
+            75.75972538231673,
+            79.60659156777216
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.32044950349693,
+            75.72673832942425,
+            79.65528157984276
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 111,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.28247282473843,
+            76.0846072006699,
+            79.98222569158723
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.52747422921027,
+            76.04224966083521,
+            80.02569504640003
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 113,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.46666673964275,
+            76.305045729609,
+            80.27987367787533
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.65447695274217,
+            76.27925604237676,
+            80.3094038844806
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 115,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.55701831071079,
+            76.35490815912385,
+            80.38689343018667
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.71660213798981,
+            76.32504124489824,
+            80.39541337965365
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 117,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.51871423724964,
+            76.24989586187641,
+            80.30955700876731
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.70206680537434,
+            76.18063855244495,
+            80.31404680825608
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 119,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.39792479207708,
+            76.02513379162505,
+            80.07287357595229
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.61489183524145,
+            75.92161376996825,
+            80.05961243788494
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 121,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.21538619567487,
+            75.58928529669865,
+            79.58349437660239
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.44706362271502,
+            75.42746812648136,
+            79.61375139372917
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 123,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.93146879272136,
+            75.18216654835766,
+            79.14539450428242
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.16779815951766,
+            75.06797380958642,
+            79.17660212449807
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 125,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.86487096258772,
+            74.90955598288976,
+            78.89485816841108
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.16850513924777,
+            74.82710278475815,
+            78.90755781336176
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 127,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.8925052988814,
+            74.85866629109734,
+            78.85039935830305
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.15397007377614,
+            74.69889429177096,
+            78.83284668530155
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 129,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.95137320751206,
+            74.81163939108924,
+            78.79448789805635
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.16161812374621,
+            74.64562751588107,
+            78.78335367882897
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 131,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.8925052988814,
+            74.85866629109734,
+            78.85039935830305
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.15397007377614,
+            74.69889429177096,
+            78.83284668530155
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 133,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.86487096258772,
+            74.90955598288976,
+            78.89485816841108
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.16850513924777,
+            74.82710278475815,
+            78.90755781336176
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 135,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.93146879272136,
+            75.18216654835766,
+            79.14539450428242
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.16779815951766,
+            75.06797380958642,
+            79.17660212449807
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 137,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.21538619567487,
+            75.58928529669865,
+            79.58349437660239
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.44706362271502,
+            75.42746812648136,
+            79.61375139372917
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 139,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.39792479207708,
+            76.02513379162505,
+            80.07287357595229
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.61489183524145,
+            75.92161376996825,
+            80.05961243788494
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 141,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.51871423724964,
+            76.24989586187641,
+            80.30955700876731
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.70206680537434,
+            76.18063855244495,
+            80.31404680825608
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 143,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.55701831071079,
+            76.35490815912385,
+            80.38689343018667
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.71660213798981,
+            76.32504124489824,
+            80.39541337965365
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 145,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.46666673964275,
+            76.305045729609,
+            80.27987367787533
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.65447695274217,
+            76.27925604237676,
+            80.3094038844806
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 147,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.28247282473843,
+            76.0846072006699,
+            79.98222569158723
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.52747422921027,
+            76.04224966083521,
+            80.02569504640003
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 149,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.08119786364657,
+            75.75972538231673,
+            79.60659156777216
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.32044950349693,
+            75.72673832942425,
+            79.65528157984276
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 151,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.89965878424239,
+            75.43552310455368,
+            79.22400396468822
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            67.1006711492738,
+            75.3898007095055,
+            79.24779584261047
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 153,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.7635440388326,
+            75.16671508404066,
+            78.89464553570642
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.97184523697267,
+            75.12894966553613,
+            78.93790073400632
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 155,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.68344277538903,
+            74.99461392526055,
+            78.69354091372556
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.89881791017146,
+            74.96844948001177,
+            78.72752549441763
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 157,
+      "sides": {
+        "L": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.65576285232338,
+            74.93550401247685,
+            78.61573619776017
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        },
+        "R": {
+          "outer_deltoid_p10_p50_p90_mm": [
+            66.87283953188287,
+            74.9009245134293,
+            78.65954711197591
+          ],
+          "outer_deltoid_vertices": 304,
+          "local_intersecting_pairs": {
+            "aisselle": 0,
+            "coude": 0,
+            "hanche": 0,
+            "genou": 0
+          }
+        }
+      }
+    }
+  ]
+}
