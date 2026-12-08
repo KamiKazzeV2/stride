@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.48",
+  "currentVersion": "0.44.49",
   "entries": [
+    {
+      "version": "0.44.49",
+      "displayVersion": "0.44.49",
+      "summary": [
+        "Accueil : le fondu du fond coloré commence un peu avant le dernier zéro du 100 %. Le texte et l’image restent inchangés."
+      ]
+    },
     {
       "version": "0.44.48",
       "displayVersion": "0.44.48",
