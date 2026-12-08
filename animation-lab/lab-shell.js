@@ -121,7 +121,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.22', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.23', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -157,7 +157,7 @@
       const scroll = doc.createElement('div');
       scroll.className = 'avatar-gallery-scroll';
       scroll.setAttribute('role', 'region');
-      scroll.setAttribute('aria-label', 'Portraits des sept énergies');
+      scroll.setAttribute('aria-label', 'Portraits des énergies');
       scroll.tabIndex = 0;
       gallery.before(scroll);
       scroll.append(gallery);
@@ -172,6 +172,7 @@
       window.mountStrideAmbrePilots?.(doc, gallery, slider, options);
       window.mountStrideRubisPilot?.(doc, gallery, slider, out, options);
       window.mountStrideRubisFemmePilot?.(doc, gallery, slider, options);
+      window.mountStrideMonochrome?.(doc, gallery, slider, options);
       for (const id of ['all', 'male', 'female', 'theme']) {
         const input = doc.getElementById(id);
         const update = () => {

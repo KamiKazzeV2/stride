@@ -109,3 +109,35 @@ html.lab-avatar-compact {
 /* Leave the original Rubis frame underneath; preserve its dark background. */
 .lab-avatar-compact .card[data-key="red_female"] .portrait { isolation: isolate; }
 .lab-avatar-compact .portrait .lab-rubis-femme-aura { mix-blend-mode: screen; }
+
+/* Monochrome palette preview follows the single energy selector in the Lab. */
+html.lab-avatar-compact[data-lab-energy="obsidienne"] {
+  color-scheme:dark; background:#101114; color:#f3f2ef;
+  --mono-surface:#1c1e22; --mono-ink:#f3f2ef; --mono-muted:#bbc1ca;
+  --mono-edge:#8e96a2; --mono-active:#bbc1ca; --mono-on-active:#181a1d;
+}
+html.lab-avatar-compact[data-lab-energy="opale"] {
+  color-scheme:light; background:#f7f4ed; color:#282724;
+  --mono-surface:#fffdf8; --mono-ink:#282724; --mono-muted:#635a51;
+  --mono-edge:#746b78; --mono-active:#514657; --mono-on-active:#fffdf8;
+}
+html.lab-avatar-compact[data-lab-energy] body {background:transparent;color:var(--mono-ink);}
+html.lab-avatar-compact[data-lab-energy] .control :is(button,select) {
+  color:var(--mono-ink); background:var(--mono-surface); border-color:var(--mono-edge);
+}
+html.lab-avatar-compact[data-lab-energy] .control button.active {
+  color:var(--mono-on-active); background:var(--mono-active); border-color:var(--mono-active);
+}
+html.lab-avatar-compact[data-lab-energy] .control :focus-visible {outline:2px solid var(--mono-active);outline-offset:2px;}
+html.lab-avatar-compact[data-lab-energy] input {accent-color:var(--mono-active);}
+html.lab-avatar-compact #gallery[hidden] {display:none;}
+html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
+.lab-mono-card {min-width:0;background:var(--mono-card);color:#f3f2ef;overflow:hidden;border:1px solid var(--mono-border);border-radius:11px;}
+.lab-mono-card[data-key^="opale-"] {color:#282724;}
+.lab-mono-portrait {position:relative;aspect-ratio:1;overflow:hidden;isolation:isolate;}
+.lab-mono-portrait img {height:100%;width:100%;inset:0;position:absolute;object-fit:cover;}
+.lab-mono-next,.lab-mono-dragon {opacity:0;}
+.lab-mono-dragon {pointer-events:none;mix-blend-mode:screen;transform:translate(1%,1%);}
+.lab-mono-card[data-key^="opale-"] .lab-mono-dragon {mix-blend-mode:multiply;filter:contrast(.65) brightness(1.12);}
+.lab-mono-caption {padding:5px;text-align:center;}
+.lab-mono-caption small {display:block;color:var(--mono-accent);font-size:.73rem;}
