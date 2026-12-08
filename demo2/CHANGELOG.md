@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.32
+- Nouveau profil : choisir Maison affiche immédiatement les trois formats d’entraînement, avec une courte explication. Le choix est enregistré avant l’inventaire et les objectifs.
+- Maison : le tapis de fitness est directement visible lors du premier inventaire, et le mode sélectionné apparaît dès l’accueil. Les profils existants ne sont pas modifiés.
+
 ## V0.44.31
 - Objectifs : les formulations courantes sont reconnues directement, sans téléchargement. « Me préparer pour le ski dans deux mois » propose préparation sportive, discipline Ski / snowboard et une date à confirmer. Si le texte reste flou, l’appli indique quoi préciser au lieu de choisir au hasard.
 - Maison : pour un objectif ski, le coach privilégie des vidéos de préparation ou des blocs ciblés jambes, gainage et équilibre compatibles avec le matériel, plutôt que de remplir toute la séance avec de la marche.

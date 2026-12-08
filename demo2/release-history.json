@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.31",
+  "currentVersion": "0.44.32",
   "entries": [
+    {
+      "version": "0.44.32",
+      "displayVersion": "0.44.32",
+      "summary": [
+        "Nouveau profil : choisir Maison affiche immédiatement les trois formats d’entraînement, avec une courte explication. Le choix est enregistré avant l’inventaire et les objectifs.",
+        "Maison : le tapis de fitness est directement visible lors du premier inventaire, et le mode sélectionné apparaît dès l’accueil. Les profils existants ne sont pas modifiés."
+      ]
+    },
     {
       "version": "0.44.31",
       "displayVersion": "0.44.31",
