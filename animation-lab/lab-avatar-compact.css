@@ -197,7 +197,7 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
 }
 .lab-mono-card[data-key="obsidienne-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
-  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.30#graphite");
+  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.32#graphite");
 }
 /* A solo preview can use the space of the second, hidden avatar. */
 html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-homme"]:nth-child(2):last-child {

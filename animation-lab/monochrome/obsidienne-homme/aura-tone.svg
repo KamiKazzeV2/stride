@@ -3,13 +3,13 @@
     <feColorMatrix in="SourceGraphic" type="matrix"
       values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .23 .60 .17 0 0"/>
     <feComponentTransfer result="hot">
-      <feFuncA type="table" tableValues="0 0 0 0 0 0 .11 .36 .67 .91 1"/>
+      <feFuncA type="table" tableValues="0 0 0 0 0 0 .27 .58 .68 .68 .66"/>
     </feComponentTransfer>
     <feGaussianBlur in="hot" stdDeviation="1.25" result="blur"/>
     <feComposite in="blur" in2="hot" operator="out" result="fringe"/>
     <feFlood flood-color="#a1a5b2" flood-opacity=".33" result="rim"/>
     <feComposite in="rim" in2="fringe" operator="in" result="bloom"/>
-    <feFlood flood-color="#888d98" flood-opacity=".51" result="silver"/>
+    <feFlood flood-color="#515965" flood-opacity=".78" result="silver"/>
     <feComposite in="silver" in2="hot" operator="in" result="tint"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="bloom"/><feMergeNode in="tint"/></feMerge>
   </filter>
