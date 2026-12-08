@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.39",
+  "currentVersion": "0.44.40",
   "entries": [
+    {
+      "version": "0.44.40",
+      "displayVersion": "0.44.40",
+      "summary": [
+        "« C’est parti » lance directement sauf après une séance terminée partiellement à durée identique : choix entre refaire depuis le début et lancer la suivante. Une séance encore ouverte se reprend comme avant. Raccourcir un repos n’indique pas de séance partielle."
+      ]
+    },
     {
       "version": "0.44.39",
       "displayVersion": "0.44.39",
