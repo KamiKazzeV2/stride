@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.29",
+  "currentVersion": "0.44.30",
   "entries": [
+    {
+      "version": "0.44.30",
+      "displayVersion": "0.44.30",
+      "summary": [
+        "Maison : une vidéo longue de marche active ne passe plus automatiquement devant des circuits ou du cardio plus rythmés et adaptés à l’objectif. Les vidéos explicitement destinées à une autre tranche d’âge ne sont plus proposées par le coach.",
+        "Nouveau choix de rythme dans Maison : Selon mon objectif, Dynamique ou Doux. Les limites de niveau, de matériel et de sécurité sont conservées."
+      ]
+    },
     {
       "version": "0.44.29",
       "displayVersion": "0.44.29",

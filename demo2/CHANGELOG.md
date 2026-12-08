@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.30
+- Maison : une vidéo longue de marche active ne passe plus automatiquement devant des circuits ou du cardio plus rythmés et adaptés à l’objectif. Les vidéos explicitement destinées à une autre tranche d’âge ne sont plus proposées par le coach.
+- Nouveau choix de rythme dans Maison : Selon mon objectif, Dynamique ou Doux. Les limites de niveau, de matériel et de sécurité sont conservées.
+
 ## V0.44.29
 - Accueil : numéro de version visible sous le logo, avec un bouton Actualiser qui recharge la Démo sans effacer le profil ni le journal.
 
