@@ -84,3 +84,132 @@ body #strideLargeViewer[open]{
  .stride-video-work .stride-yt-frame{height:min(53dvh,460px);min-height:112px;aspect-ratio:auto}
  .stride-video-work .stride-yt-frame iframe{min-height:0}
 }
+
+/* Phone turned sideways: every live workout control stays inside the viewport.
+   Keep the portrait layout, dialog scrolling and larger accessibility text intact. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training #app:has(>.routework,>.routepause.stride-gym-pause,>.routefinish){
+  padding-block-end:3px;overscroll-behavior-y:contain;
+ }
+ body.training .routework:not(.stride-video-work){
+  grid-template-areas:"head head" "progress progress" "remaining remaining" "visual controls" "instruction controls";
+  grid-template-rows:auto auto auto auto auto;gap:3px 12px!important;
+ }
+ body.training .routework .routeprogress{height:5px;margin:0}
+ body.training .routework .stride-remaining{line-height:1;margin:0;padding:1px 0;font-size:.7rem}
+ body.training .routework:not(.stride-video-work) .routevisual .stride-mannequin-frame{
+  height:var(--stride-fit-frame,clamp(72px,31dvh,155px))!important;
+  max-height:31dvh!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .machinephoto img{
+  max-height:var(--stride-fit-frame,30dvh)!important;
+ }
+ body.training .routework .routevisual .stride-mannequin-dots{min-height:26px!important}
+ body.training .routework .routevisual .stride-mannequin-dots button{height:26px!important}
+ body.training .routework .routevisual figcaption{line-height:1!important;padding:2px 0!important}
+ .routeinstruction>small{font-size:.77rem;line-height:1}
+ body.training .routeinstruction h2{margin:2px 0!important;line-height:1.04}
+ body.training .routeinstruction .routehelp button{min-height:44px;margin:0;padding:4px 7px;font-size:.8rem}
+ body.training .routework .routeconsole{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  align-items:center;gap:4px;padding:6px;border-radius:16px;
+ }
+ body.training .routeconsole>:is(.coach-inline-note,.routevalues,.stride-target-grid,.stride-quick-actions,.stride-session-loads,.stride-busy-return){
+  grid-column:1/-1;margin:0!important;
+ }
+ body.training .routeconsole>.coach-inline-note{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  min-height:44px;padding:0 3px 0 7px;font-size:.72rem;line-height:1.13;
+ }
+ body.training .routeconsole>.coach-inline-note button{
+  margin:0;padding:0 7px;min-height:44px;font-size:.73rem;flex-shrink:0;
+ }
+ body.training .routeconsole .stride-cardio-clock{
+  grid-column:1/-1;font-size:clamp(36px,14dvh,65px);padding:0;line-height:1.04;
+ }
+ body.training .routeconsole>:is(#feel,.primary){
+  margin:0;width:100%;min-height:44px;padding:4px 6px;font-size:clamp(.77rem,1.8vw,1.03rem);line-height:1.12;
+ }
+ body.training .routeconsole>.stride-quick-actions button{
+  flex-direction:row;gap:3px;min-height:44px;font-size:clamp(9px,1.36vw,12px)!important;
+ }
+ body.training .routeconsole>.stride-quick-actions svg{width:15px!important;height:15px!important}
+ body.training .routeconsole .stride-target-grid{gap:4px}
+ body.training .routeconsole .stride-target-box{
+  flex-direction:row;gap:2px;padding:0 3px;border-radius:10px;
+ }
+ body.training .routeconsole .stride-target-box small{font-size:clamp(7px,1vw,10px)!important;white-space:normal;text-align:center}
+ body.training .routeconsole .stride-target-count{width:auto;gap:0;flex:0 1 auto}
+ body.training .routeconsole .stride-target-count button{width:clamp(25px,4vw,36px);min-height:44px}
+ body.training .routeconsole .stride-target-box strong{font-size:clamp(16px,2.7vw,27px);letter-spacing:-.4px}
+ body.training .routeconsole .routevalues{gap:4px}
+ body.training .routeconsole .routevalues label{
+  display:flex;align-items:center;gap:0;justify-content:stretch;flex-direction:column;margin:0;
+  font-size:.65rem;line-height:1.05;min-width:0;
+ }
+ body.training .routeconsole .stepper{width:100%;height:44px}
+ body.training .routeconsole .stepper button{min-height:44px;margin:0;padding:0;width:34px}
+ body.training .routeconsole .stepper input{height:44px;min-width:0;padding:2px;font-size:.92rem!important}
+ body.training .routeconsole>.stride-busy-return{font-size:.77rem;min-height:44px;padding:4px 5px}
+ body.training .routepause.stride-gym-pause{min-height:0;padding:4px 0;gap:6px 12px}
+ body.training .routepause .routenext{margin:0;padding:7px;min-height:0}
+ body.training .stride-pause-actions button{margin:0;min-height:44px;padding:4px}
+ body.training .routefinish{gap:4px;justify-content:center}
+ body.training .routefinish>div{font-size:clamp(25px,15dvh,70px)}
+ body.training .routefinish h2{font-size:clamp(23px,7dvh,38px)!important;margin:0}
+ body.training .routefinish p{margin:2px 0}
+ body.training .routefinish button{margin:2px 0;min-height:44px}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routework:not(.stride-video-work) .routevisual .stride-mannequin-frame{
+  height:var(--stride-fit-frame,clamp(62px,29dvh,105px))!important;
+ }
+ body.training .routeinstruction>:is(.coach-inline-note,.stride-busy-return){
+  margin:2px 0 0;padding:0 6px;min-height:44px;font-size:.72rem;line-height:1.13;
+ }
+ body.training .routeinstruction>.coach-inline-note{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+ }
+ body.training .routeinstruction>.coach-inline-note button{
+  margin:0;padding:0 7px;min-height:44px;font-size:.73rem;flex-shrink:0;
+ }
+ body.training .routeinstruction>.stride-busy-return{width:100%}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routeinstruction{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,1.15fr);
+  grid-template-areas:"category help" "title help";grid-auto-rows:auto;
+  align-items:center;gap:0 6px;
+ }
+ body.training .routeinstruction>small{grid-area:category}
+ body.training .routeinstruction>h2{grid-area:title;overflow-wrap:anywhere}
+ body.training .routeinstruction>.routehelp{grid-area:help;gap:4px}
+ body.training .routeinstruction .routehelp button{font-size:.72rem;padding:3px 4px;white-space:nowrap}
+ body.training .routeinstruction>:is(.coach-inline-note,.stride-busy-return){grid-column:1/-1}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routeinstruction:has(>.coach-inline-note):has(>.stride-busy-return)>.coach-inline-note{
+  grid-column:1;
+ }
+ body.training .routeinstruction:has(>.coach-inline-note):has(>.stride-busy-return)>.stride-busy-return{
+  grid-column:2;grid-row:3;
+ }
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .stride-video-work .stride-video-sheet{
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  gap:8px;align-items:start;padding:5px;margin:0;
+ }
+ body.training :is(.stride-video-media,.stride-video-actions){min-width:0}
+ body.training .stride-video-media h2{font-size:clamp(15px,2.4vw,24px)!important;line-height:1.04;margin:2px 0}
+ .stride-video-media p,.stride-video-safety{font-size:.76rem;line-height:1.15;margin:3px 0}
+ body.training .stride-video-media .stride-yt-frame{height:clamp(94px,32dvh,167px);min-height:0}
+ body.training .stride-video-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+ }
+ body.training .stride-video-actions>:is(button,.stride-yt-link){
+  display:grid;place-items:center;min-height:44px;margin:0;padding:4px;
+  font-size:clamp(.65rem,1.7vw,.92rem);line-height:1.16;text-align:center;
+ }
+ body.training .stride-video-actions>.stride-yt-hint{grid-column:1/-1;order:-1;margin:0!important}
+}

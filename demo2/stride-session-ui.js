@@ -83,39 +83,54 @@ function strideOpenRestGallery(button){
 }
 function strideBusyReturnOptions(a){
  const k=a?.plan?.[a.i];
- if(!k||a.partial||a.cardioTimer?.index===a.i||a.videoOpened?.[k]||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||!safeAvailable(k))return [];
- return a.plan.slice(a.i+1).filter(x=>Object.hasOwn(a.pendingSets||{},x)&&Object.hasOwn(a.occupiedAttemptAt||{},x)&&safeAvailable(x));
+ if(!k||a.partial||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||!safeAvailable(k))return [];
+ return [...new Set(a.plan.slice(a.i+1).filter(x=>x!==k&&Object.hasOwn(a.pendingSets||{},x)&&Object.hasOwn(a.occupiedAttemptAt||{},x)&&safeAvailable(x)))];
 }
 function strideBusyReturnMarkup(a){
- const keys=strideBusyReturnOptions(a);if(!keys.length)return '';
- const undo=keys.length===1&&strideCanUndoBusy(a,keys[0]);
- return '<button type="button" class="stride-busy-return" onclick="strideChooseBusyReturn()">'+(undo?'Annuler « Occupé »':'Machine libérée ? Reprendre')+'</button>';
+ if(!strideBusyReturnOptions(a).length)return '';
+ return '<button type="button" class="stride-busy-return" onclick="strideChooseBusyReturn()">Machine libérée</button>';
 }
 function strideCanUndoBusy(a,k){
  const u=a.busyUndo;
- return !!u&&u.k===k&&a.i===u.i&&a.logs.length===u.logs&&a.plan[a.i]===u.next&&a.plan.join('|')===u.order;
+ return !!u&&u.k===k&&a.i===u.i&&a.logs.length===u.logs&&a.plan[a.i]===u.next&&a.plan[a.i+1]===k&&a.plan.join('|')===u.order
+  &&!a.s&&!u.engaged&&!strideBusyTimerRunning(a)&&!a.videoOpened?.[u.next];
 }
 function strideChooseBusyReturn(){
  const a=d.active,keys=strideBusyReturnOptions(a);if(!keys.length)return;
- if(keys.length===1){strideReturnBusy(a,keys[0]);return}
- strideQuickModal('Quelle machine est libre ?','Les séries déjà faites restent enregistrées.',keys.map(k=>[strideExerciseTitle(k),'Reprendre maintenant',()=>strideReturnBusy(a,k)]));
-}
-function strideReturnBusy(a,k){
- if(d.active!==a||!strideBusyReturnOptions(a).includes(k)||document.getElementById('feel')?.value==='pain')return;
- const ix=a.plan.indexOf(k,a.i+1),current=a.plan[a.i],u=a.busyUndo;
- if(strideCanUndoBusy(a,k)){
-  a.plan.splice(a.i,2,k);a.plan.splice(u.j,0,current);
-  const n=a.skipEvents?.findLastIndex(x=>x.k===k&&x.reason==='occupied'&&x.date===u.date)??-1;if(n>=0)a.skipEvents.splice(n,1);
-  if(!u.wasDeferred)a.deferred=(a.deferred||[]).filter(x=>x!==k);
- }else{
-  a.plan[a.i]=k;a.plan[ix]=current;
+ const single=keys.length===1;
+ const choices=keys.map(k=>[single?'Garder l’exercice en cours':strideExerciseTitle(k),'La machine libérée reste dans la file, sans interrompre cet exercice.',()=>strideReturnBusy(a,k,false)]);
+ const u=a.busyUndo;
+ if(keys.includes(u?.k)&&strideCanUndoBusy(a,u.k)){
+  choices.push([single?'Annuler « Occupé » et revenir':'Revenir à '+strideExerciseTitle(u.k),'Seulement si tu n’as pas commencé l’exercice en cours.',()=>strideReturnBusy(a,u.k,true,u)]);
  }
- // Only the active exercise's series index moves; never replay or erase completed sets.
- if(a.s>0||strideCanUndoBusyCurrent(u,current,a))a.pendingSets[current]=a.s;
- delete a.occupiedAttemptAt[k];delete a.busyUndo;
- resumeDeferred(a);save();render();
+ strideQuickModal(single?'Machine libérée ?':'Quelle machine est libre ?',single?strideExerciseTitle(keys[0]):'Garde l’exercice en cours. Les séries et le chrono ne sont pas modifiés.',choices,true);
 }
-function strideCanUndoBusyCurrent(u,k,a){return u?.i===a.i&&u.next===k&&a.occupiedAttemptAt?.[k]!==undefined}
+function strideReturnBusy(a,k,returnNow=false,originalUndo=null){
+ if(d.active!==a||!strideBusyReturnOptions(a).includes(k)||document.getElementById('feel')?.value==='pain')return;
+ const u=a.busyUndo,undo=returnNow&&u===originalUndo&&strideCanUndoBusy(a,k);
+ if(undo){
+  a.plan.splice(u.i,2,k);a.plan.splice(u.j,0,u.next);
+  if(u.nextPending!==undefined){a.pendingSets??={};a.pendingSets[u.next]=u.nextPending;}
+  const n=a.skipEvents?.findLastIndex(x=>x.k===k&&x.reason==='occupied'&&x.date===u.date)??-1;
+  if(n>=0)a.skipEvents.splice(n,1);
+  if(!u.wasDeferred)a.deferred=(a.deferred||[]).filter(x=>x!==k);
+  resumeDeferred(a);
+ }
+ if(undo&&u.attemptBefore!==undefined)a.occupiedAttemptAt[k]=u.attemptBefore;
+ else delete a.occupiedAttemptAt[k];
+ if(u?.k===k)delete a.busyUndo;
+ save();
+ // Don't repaint a workout in progress: leave typed values, focus and timers alone.
+ if(undo)render();
+ else if(!strideBusyReturnOptions(a).length)document.querySelectorAll('.stride-busy-return').forEach(button=>button.remove());
+}
+function strideNoteBusyProgress(event){
+ const a=d.active,u=a?.busyUndo;
+ if(page!=='train'||!u||u.engaged||a.i!==u.i||a.plan[a.i]!==u.next||!app.contains(event.target)||!['kg','reps','feel'].includes(event.target.id))return;
+ u.engaged=true;save();
+}
+document.addEventListener('input',strideNoteBusyProgress);
+document.addEventListener('change',strideNoteBusyProgress);
 let strideWakeSentinel=null,strideWakeRequest=false,strideWakePage=true;
 function strideNeedsWake(){
  const a=d?.active,t=a?.cardioTimer,now=Date.now();

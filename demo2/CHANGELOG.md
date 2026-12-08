@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.52
+- Séance en paysage : chrono, réglages, actions et récupération tiennent à l’écran, sans faire défiler la page. Les vidéos guidées affichent le lecteur et leurs commandes côte à côte.
+- « Occupé » demande confirmation avant de reporter ; un deuxième signalement ne remplace jamais l’exercice sans choix. « Machine libérée » garde l’exercice en cours et conserve les séries, la saisie et le chrono.
+
 ## V0.44.51
 - Explorateur d’avatars : le curseur d’évolution passe sous les portraits, au-dessus du bouton de choix. Les filtres restent dans Options.
 

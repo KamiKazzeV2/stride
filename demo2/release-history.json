@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.51",
+  "currentVersion": "0.44.52",
   "entries": [
+    {
+      "version": "0.44.52",
+      "displayVersion": "0.44.52",
+      "summary": [
+        "Séance en paysage : chrono, réglages, actions et récupération tiennent à l’écran, sans faire défiler la page. Les vidéos guidées affichent le lecteur et leurs commandes côte à côte.",
+        "« Occupé » demande confirmation avant de reporter ; un deuxième signalement ne remplace jamais l’exercice sans choix. « Machine libérée » garde l’exercice en cours et conserve les séries, la saisie et le chrono."
+      ]
+    },
     {
       "version": "0.44.51",
       "displayVersion": "0.44.51",
