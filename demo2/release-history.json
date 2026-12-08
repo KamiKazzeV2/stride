@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.32",
+  "currentVersion": "0.44.33",
   "entries": [
+    {
+      "version": "0.44.33",
+      "displayVersion": "0.44.33",
+      "summary": [
+        "Accueil : numéro de version centré sous la devise et bouton ↻ rond sous le profil. Le bouton vérifie la version disponible, recharge la Démo et affiche un retour lisible, sans modifier les données locales.",
+        "Vidéos guidées : nouvelle option « Sur la télé », avec la recopie AirPlay sur iPhone ou l’ouverture de la vidéo dans YouTube pour utiliser son bouton Caster. Le suivi se valide toujours dans STRIDE."
+      ]
+    },
     {
       "version": "0.44.32",
       "displayVersion": "0.44.32",
