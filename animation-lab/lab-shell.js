@@ -39,7 +39,8 @@
   }
 
   nav.append(tabs);
-  const openObsidian = new URLSearchParams(location.search).get('avatar') === 'obsidienne-homme';
+  const avatarLink=new URLSearchParams(location.search).get('avatar');
+  const openObsidian=avatarLink==='obsidienne-homme'||avatarLink==='obsidienne-femme';
   activate(openObsidian ? 1 : 0);
 
   function activate(selected) {
@@ -122,7 +123,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.35', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.37', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -188,7 +189,7 @@
         const theme=doc.getElementById('theme');
         theme.value='obsidienne';
         theme.dispatchEvent(new Event('change'));
-        doc.getElementById('male')?.click();
+        doc.getElementById(avatarLink==='obsidienne-femme'?'female':'male')?.click();
         slider.value=new URLSearchParams(location.search).get('etat')==='100'?100:0;
         slider.dispatchEvent(new Event('input',{bubbles:true}));
       }

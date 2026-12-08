@@ -23,8 +23,12 @@
     grid.className='grid';
     gallery.after(grid);
     const obsidianMan='obsidienne-homme';
+    const obsidianWoman='obsidienne-femme';
+    const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v=1.37',root).href;
+    const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
+    const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
     const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
-    const art=(key,n,black=false)=>key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
+    const art=(key,n,black=false)=>key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
     const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
     for(const f of families) {
@@ -46,7 +50,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck()]:[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -74,7 +78,7 @@
           row.style.setProperty('--mono-border',f.border);
           const portrait=doc.createElement('div'); portrait.className='lab-mono-portrait';
           const layers=[['lab-mono-back',f.name+' '+suffix],['lab-mono-next','']];
-          if(key===obsidianMan)layers.push(['lab-mono-neck','']);
+          if(key===obsidianMan||key===obsidianWoman)layers.push(['lab-mono-neck','']);
           layers.push(['lab-mono-dragon','']);
           for(const [cls,alt] of layers){
             const im=doc.createElement('img'); im.className=cls; im.alt=alt;
@@ -93,7 +97,7 @@
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
-          const n=doc.createElement('small');n.textContent=key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
+          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'12 étapes · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
           cap.append(b,n);row.append(cap);grid.append(row);
           if(chosen)preload(key);
         }
@@ -129,6 +133,14 @@
           const eyeIndex=Math.max(0,level-7), ei=Math.floor(eyeIndex), ep=positions[ei], eq=positions[Math.min(4,ei+1)], ef=eyeIndex-ei;
           row.querySelector('.lab-obsidian-eye g').setAttribute('transform','translate('+(ep[0]+(eq[0]-ep[0])*ef)+' '+(ep[1]+(eq[1]-ep[1])*ef)+')');
           row.style.setProperty('--obsidian-eye-power',String(Math.pow(Math.max(0,(progress-60)/40),1.44)));
+        }else if(key===obsidianWoman){
+          // Keep the original Améthyste head, and fade its extended neck with it as one.
+          const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
+          const neck=row.querySelector('.lab-mono-neck');
+          if(!d.getAttribute('src'))d.src=femaleDragon();
+          if(!neck.getAttribute('src'))neck.src=femaleNeck();
+          row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
+          row.style.setProperty('--obsidian-dragon-opacity',String(enabled.checked?.90*rise:0));
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);
