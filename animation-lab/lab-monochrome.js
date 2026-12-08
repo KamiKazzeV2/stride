@@ -25,7 +25,7 @@
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
     const opalEdition=new Set(['opale-homme','opale-femme']);
-    const opalArt=(key,n)=>new URL(key+'/perle/f'+n+'.webp?v=1.41',root).href;
+    const opalArt=(key,n)=>new URL(key+'/perle/'+(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41'),root).href;
     const opalDragon=key=>key==='opale-homme'?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
     const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v='+(n>=9?'1.38':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
