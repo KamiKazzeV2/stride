@@ -180,17 +180,17 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   object-fit:fill;
   pointer-events:none;
   transform-origin:left top;
-  transform:translate(1%,1%) scale(.97);
+  transform:translate(var(--obsidian-dragon-x,1%),var(--obsidian-dragon-y,1%)) scale(var(--obsidian-dragon-scale,.97));
   mix-blend-mode:screen;
   filter:grayscale(1) contrast(1.11) brightness(.93);
-  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,transparent 0%,#000 var(--obsidian-dragon-veil,0%),#000 37%,#0008 41%,transparent 49%),linear-gradient(90deg,transparent var(--obsidian-reveal-from,-10%),#000 var(--obsidian-reveal-to,0%));
   -webkit-mask-image:var(--dragon-edges);
   mask-image:var(--dragon-edges);
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
 }
-.lab-mono-card[data-key="obsidienne-homme"] .lab-obsidian-arcs {
-  pointer-events:none;z-index:3;opacity:var(--obsidian-arcs,0);
+.lab-mono-card[data-key="obsidienne-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
+  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.30#graphite");
 }
 /* A solo preview can use the space of the second, hidden avatar. */
 html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-homme"]:nth-child(2):last-child {
