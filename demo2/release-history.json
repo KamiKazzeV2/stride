@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.28",
+  "currentVersion": "0.44.29",
   "entries": [
+    {
+      "version": "0.44.29",
+      "displayVersion": "0.44.29",
+      "summary": [
+        "Accueil : numéro de version visible sous le logo, avec un bouton Actualiser qui recharge la Démo sans effacer le profil ni le journal."
+      ]
+    },
     {
       "version": "0.44.28",
       "displayVersion": "0.44.28",
