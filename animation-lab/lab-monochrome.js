@@ -25,6 +25,7 @@
     const obsidianMan='obsidienne-homme';
     const art=(key,n)=>new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
+    const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
     for(const f of families) {
       const o=doc.createElement('option');
       o.value=f.key; o.textContent=f.name; select.append(o);
@@ -38,7 +39,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon()]:[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck()]:[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -65,7 +66,10 @@
           row.style.setProperty('--mono-accent',f.power);
           row.style.setProperty('--mono-border',f.border);
           const portrait=doc.createElement('div'); portrait.className='lab-mono-portrait';
-          for(const [cls,alt] of [['lab-mono-back',f.name+' '+suffix],['lab-mono-next',''],['lab-mono-dragon','']]){
+          const layers=[['lab-mono-back',f.name+' '+suffix],['lab-mono-next','']];
+          if(key===obsidianMan)layers.push(['lab-mono-neck','']);
+          layers.push(['lab-mono-dragon','']);
+          for(const [cls,alt] of layers){
             const im=doc.createElement('img'); im.className=cls; im.alt=alt;
             im.decoding='async'; im.loading=chosen?'eager':'lazy';
             if(!alt) im.setAttribute('aria-hidden','true');
@@ -94,17 +98,13 @@
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(fade);
         if(key===obsidianMan){
-          // Reveal one unbroken drawing, from the neck behind the shoulder out to the snout.
+          // The entire dragon stays in place. Fade the neck and head in together.
           const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
+          const neck=row.querySelector('.lab-mono-neck');
           if(!d.getAttribute('src'))d.src=originalDragon();
+          if(!neck.getAttribute('src'))neck.src=dragonNeck();
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
-          row.style.setProperty('--obsidian-dragon-x',(1+8*(1-rise))+'%');
-          row.style.setProperty('--obsidian-dragon-y',(1+14*(1-rise))+'%');
-          row.style.setProperty('--obsidian-dragon-scale',String(.97-.13*(1-rise)));
-          row.style.setProperty('--obsidian-reveal-from',(31-41*rise)+'%');
-          row.style.setProperty('--obsidian-reveal-to',(38-38*rise)+'%');
-          row.style.setProperty('--obsidian-dragon-veil',9*(1-rise)+'%');
-          d.style.opacity=String(enabled.checked?.92*rise:0);
+          row.style.setProperty('--obsidian-dragon-opacity',String(enabled.checked?.92*rise:0));
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);

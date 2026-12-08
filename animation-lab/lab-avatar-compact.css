@@ -180,14 +180,21 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   object-fit:fill;
   pointer-events:none;
   transform-origin:left top;
-  transform:translate(var(--obsidian-dragon-x,1%),var(--obsidian-dragon-y,1%)) scale(var(--obsidian-dragon-scale,.97));
+  transform:translate(1%,1%) scale(.97);
+  opacity:var(--obsidian-dragon-opacity,0);
   mix-blend-mode:screen;
   filter:grayscale(1) contrast(1.11) brightness(.93);
-  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,transparent 0%,#000 var(--obsidian-dragon-veil,0%),#000 37%,#0008 41%,transparent 49%),linear-gradient(90deg,transparent var(--obsidian-reveal-from,-10%),#000 var(--obsidian-reveal-to,0%));
+  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
   -webkit-mask-image:var(--dragon-edges);
   mask-image:var(--dragon-edges);
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
+}
+/* Neck artwork only covers the background gap, never the original face or dragon muzzle. */
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-neck {
+  z-index:2;pointer-events:none;opacity:var(--obsidian-dragon-opacity,0);
+  -webkit-mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
+  mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
 }
 .lab-mono-card[data-key="obsidienne-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
   filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.30#graphite");
