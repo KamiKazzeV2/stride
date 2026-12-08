@@ -63,7 +63,7 @@
       if(!badge){badge=doc.createElement('small');badge.className='lab-saphir-badge';badge.textContent='Dragon · Essai';row.querySelector('.caption').append(badge);}
       badge.hidden=!maleEnabled.checked;
       const t=Math.max(0,Math.min(1,(Number(slider.value)-80)/20));
-      if(!img&&maleEnabled.checked&&t>0){img=doc.createElement('img');img.className='lab-saphir-male-aura';img.alt='';img.src=art('male');portrait.append(img);}
+      if(!img&&maleEnabled.checked&&t>0){img=doc.createElement('img');img.className='lab-saphir-male-aura';img.alt='';img.src=art('male-emeraude-scale');portrait.append(img);}
       if(img)img.style.opacity=maleEnabled.checked?String(t*t*(3-2*t)):'0';
     }
     const redraw=()=>{sync();syncMale();};
