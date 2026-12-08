@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.35",
+  "currentVersion": "0.44.36",
   "entries": [
+    {
+      "version": "0.44.36",
+      "displayVersion": "0.44.36",
+      "summary": [
+        "Vidéos guidées : l’écran d’échauffement annonce à quelle étape la vidéo commence. Son titre et sa chaîne restent affichés à l’étape de lecture.",
+        "Chronos d’exercice : compte à rebours en grand et un seul bouton principal, qui propose de lancer le chrono puis de valider le temps réalisé."
+      ]
+    },
     {
       "version": "0.44.35",
       "displayVersion": "0.44.35",
