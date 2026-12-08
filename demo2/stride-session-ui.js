@@ -68,8 +68,12 @@ function strideInstallExerciseGallery(){
   strideOpenExerciseGallery(pictures.map(p=>({src:p.getAttribute('src')||p.src,alt:p.alt,label:p.closest('figure')?.querySelector('figcaption')?.firstChild?.textContent?.trim()})),start,img);
  };
 }
+function strideRestWithinExercise(a){
+ const current=a?.plan?.[a.i];
+ return Boolean(current&&a.logs?.at(-1)?.k===current);
+}
 function strideRestNextMarkup(a){
- const k=a.plan[a.i],same=a.logs.at(-1)?.k===k;
+ const k=a.plan[a.i],same=strideRestWithinExercise(a);
  const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=entry?.images?.[0],video=a.videoMeta?.[k];
  return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir le prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)"><img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true"></button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
@@ -86,8 +90,8 @@ function strideBusyReturnOptions(a){
  if(!k||a.partial||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||!safeAvailable(k))return [];
  return [...new Set(a.plan.slice(a.i+1).filter(x=>x!==k&&Object.hasOwn(a.pendingSets||{},x)&&Object.hasOwn(a.occupiedAttemptAt||{},x)&&safeAvailable(x)))];
 }
-function strideBusyReturnMarkup(a){
- if(!strideBusyReturnOptions(a).length)return '';
+function strideBusyReturnMarkup(a,inRecovery=false){
+ if((inRecovery&&strideRestWithinExercise(a))||!strideBusyReturnOptions(a).length)return '';
  return '<button type="button" class="stride-busy-return" onclick="strideChooseBusyReturn()">Machine libérée</button>';
 }
 function strideCanUndoBusy(a,k){

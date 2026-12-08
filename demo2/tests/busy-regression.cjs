@@ -27,6 +27,7 @@ const doc={
 const setup=()=>new vm.Script([
  section(inline,'function strideQuickModal(', 'function strideOccupiedCandidate('),
  section(inline,'function strideOccupiedCandidate(', 'function strideBusyAbandon('),
+ section(external,'function strideRestWithinExercise(', 'function strideRestNextMarkup('),
  section(external,'function strideBusyReturnOptions(', 'let strideWakeSentinel='),
  '({strideQuickOccupied,strideChooseBusyReturn,strideBusyReturnMarkup})'
 ].join('\n')).runInNewContext({
@@ -127,4 +128,15 @@ assert.equal(buttons().length,1);
 assert.deepEqual(active.plan,['bike','row']);
 assert.equal(active.logs.length,0);
 assert.equal(active.cardioTimer.end,360100);
-console.log('PASS Occupé : confirmation, deux reports, annulation sûre, saisie, séries et chronos.');
+// The recovery screen must not invite switching machines between sets.
+api=reset(['press','bike','row']);defer(api);
+active.logs.push({k:'bike'});active.s=1;active.rest=Date.now()+45000;
+assert.equal(api.strideBusyReturnMarkup(active,true),'');
+assert.match(api.strideBusyReturnMarkup(active),/Machine libérée/);
+active.logs.splice(-1,1,{k:'row'}); // Previous exercise is different.
+assert.match(api.strideBusyReturnMarkup(active,true),/Machine libérée/);
+active.s=2; // The next exercise may itself be deferred with sets remaining.
+assert.match(api.strideBusyReturnMarkup(active,true),/Machine libérée/);
+active.partial=true;
+assert.equal(api.strideBusyReturnMarkup(active,true),'');
+console.log('PASS Occupé : confirmation, reports, annulation sûre, séries, chronos et visibilité en récupération.');
