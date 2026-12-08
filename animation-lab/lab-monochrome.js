@@ -24,7 +24,7 @@
     gallery.after(grid);
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
-    const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v=1.37',root).href;
+    const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v='+(n>=9?'1.38':'1.37'),root).href;
     const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
     const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
     const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
