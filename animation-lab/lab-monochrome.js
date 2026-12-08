@@ -35,6 +35,12 @@
     enabled.type='checkbox'; enabled.checked=true;
     label.append(enabled,' Dragons Obsidienne et Opale');
     options.append(label);
+    const auraLabel=doc.createElement('label'), darkAura=doc.createElement('input');
+    auraLabel.className='avatar-show-stages';
+    darkAura.type='checkbox';darkAura.id='labObsidianDarkAura';
+    darkAura.checked=new URLSearchParams(location.search).get('aura')==='noire';
+    auraLabel.append(darkAura,' Aura noire · Obsidienne Homme (essai)');
+    options.append(auraLabel);
     const cache=new Set();
     function preload(key){
       if(cache.has(key)) return;
@@ -91,6 +97,7 @@
           if(chosen)preload(key);
         }
       }
+      auraLabel.hidden=!grid.querySelector('[data-key="obsidienne-homme"]');
       update();
     }
     function update(){
@@ -106,6 +113,10 @@
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(fade);
         if(key===obsidianMan){
+          row.classList.toggle('lab-obsidian-black-aura',darkAura.checked);
+          const caption=row.querySelector('.lab-mono-caption small');
+          const captionText=darkAura.checked?'12 étapes · Aura noire':'12 étapes · Essai charbon';
+          if(caption.textContent!==captionText)caption.textContent=captionText;
           // The entire dragon stays in place. Fade the neck and head in together.
           const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
           const neck=row.querySelector('.lab-mono-neck');
@@ -130,6 +141,7 @@
     select.addEventListener('change',rebuild);
     for(const id of ['all','male','female'])doc.getElementById(id)?.addEventListener('click',rebuild);
     enabled.addEventListener('change',update);
+    darkAura.addEventListener('change',update);
     rebuild();
   };
 })();

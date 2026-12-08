@@ -214,3 +214,7 @@ html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-k
 .lab-obsidian-eye-glow{fill:#abb1bf;filter:blur(1.4px);opacity:.69}
 .lab-obsidian-eye-rim{fill:#c5c6cb}
 .lab-obsidian-eye-core{fill:#edf0f3}
+
+.lab-mono-card[data-key="obsidienne-homme"].lab-obsidian-black-aura :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
+  filter:url("./monochrome/obsidienne-homme/aura-noire.svg?v=1.34#obsidian");
+}
