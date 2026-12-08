@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.46",
+  "currentVersion": "0.44.47",
   "entries": [
+    {
+      "version": "0.44.47",
+      "displayVersion": "0.44.47",
+      "summary": [
+        "Accueil : retour à la carte d’origine (texte, taille, cadrage et fondu de l’illustration). Seul le remplissage de couleur s’estompe en approchant du portrait."
+      ]
+    },
     {
       "version": "0.44.46",
       "displayVersion": "0.44.46",
