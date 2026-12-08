@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.45
+- Accueil : le portrait d’évolution prend plus de place, et le fond de progression est moins opaque. Le dragon et les effets restent visibles sans masquer le pourcentage.
+
 ## V0.44.44
 - Démo : mode paysage sur les pages, avec un affichage côte à côte pendant les exercices et la récupération.
 - Photos agrandies : fermeture toujours visible, balayage et boutons précédent/suivant, même en mode paysage.

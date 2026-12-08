@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.44",
+  "currentVersion": "0.44.45",
   "entries": [
+    {
+      "version": "0.44.45",
+      "displayVersion": "0.44.45",
+      "summary": [
+        "Accueil : le portrait d’évolution prend plus de place, et le fond de progression est moins opaque. Le dragon et les effets restent visibles sans masquer le pourcentage."
+      ]
+    },
     {
       "version": "0.44.44",
       "displayVersion": "0.44.44",

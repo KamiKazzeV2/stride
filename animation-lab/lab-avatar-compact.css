@@ -171,3 +171,31 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   mix-blend-mode:normal;
   filter:sepia(.14) brightness(1.12) contrast(.96);
 }
+
+/* Only Obsidienne Homme: retain the outline from the original Émeraude portrait. */
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(8,9,13,.44),rgba(8,9,13,.23) 57%,transparent 100%);
+}
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-portrait .lab-mono-dragon {
+  object-fit:fill;
+  pointer-events:none;
+  transform-origin:left top;
+  transform:translate(1%,1%) scale(.97);
+  mix-blend-mode:screen;
+  filter:grayscale(1) contrast(1.11) brightness(.93);
+  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+  -webkit-mask-image:var(--dragon-edges);
+  mask-image:var(--dragon-edges);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.lab-mono-card[data-key="obsidienne-homme"] .lab-obsidian-arcs {
+  pointer-events:none;z-index:3;opacity:var(--obsidian-arcs,0);
+}
+/* A solo preview can use the space of the second, hidden avatar. */
+html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-homme"]:nth-child(2):last-child {
+  grid-column:1 / -1;
+  width:100%;
+  max-width:410px;
+  justify-self:center;
+}

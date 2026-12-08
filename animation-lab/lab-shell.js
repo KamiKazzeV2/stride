@@ -39,7 +39,8 @@
   }
 
   nav.append(tabs);
-  activate(0);
+  const openObsidian = new URLSearchParams(location.search).get('avatar') === 'obsidienne-homme';
+  activate(openObsidian ? 1 : 0);
 
   function activate(selected) {
     for (const [index, module] of modules.entries()) {
@@ -121,7 +122,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.26', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.27', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -182,6 +183,14 @@
           toggle.textContent = narrowed ? 'Options •' : 'Options';
         };
         input?.addEventListener(id === 'theme' ? 'change' : 'click', update);
+      }
+      if(openObsidian){
+        const theme=doc.getElementById('theme');
+        theme.value='obsidienne';
+        theme.dispatchEvent(new Event('change'));
+        doc.getElementById('male')?.click();
+        slider.value=0;
+        slider.dispatchEvent(new Event('input',{bubbles:true}));
       }
     }, { once: true });
     doc.head.append(style);

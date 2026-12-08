@@ -22,7 +22,9 @@
     grid.id='labMonochromeGallery';
     grid.className='grid';
     gallery.after(grid);
-    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+revision,root).href;
+    const obsidianMan='obsidienne-homme';
+    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+(key===obsidianMan?'?v=1.27':revision),root).href;
+    const originalDragon=(peak)=>new URL(obsidianMan+'/emeraude-dragon-'+(peak?'100':'91')+'.webp?v=1.27',root).href;
     for(const f of families) {
       const o=doc.createElement('option');
       o.value=f.key; o.textContent=f.name; select.append(o);
@@ -36,7 +38,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),new URL(key+'/dragon.webp'+revision,root).href];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(false),originalDragon(true)]:[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -63,16 +65,21 @@
           row.style.setProperty('--mono-accent',f.power);
           row.style.setProperty('--mono-border',f.border);
           const portrait=doc.createElement('div'); portrait.className='lab-mono-portrait';
-          for(const [cls,alt] of [['lab-mono-back',f.name+' '+suffix],['lab-mono-next',''],['lab-mono-dragon','']]){
+          for(const [cls,alt] of [['lab-mono-back',f.name+' '+suffix],['lab-mono-next',''],['lab-mono-dragon',''],...(key===obsidianMan?[['lab-mono-dragon lab-mono-dragon-peak','']]:[])]){
             const im=doc.createElement('img'); im.className=cls; im.alt=alt;
             im.decoding='async'; im.loading=chosen?'eager':'lazy';
             if(!alt) im.setAttribute('aria-hidden','true');
             portrait.append(im);
           }
+          if(key===obsidianMan){
+            const arcs=doc.createElement('img');arcs.className='lab-obsidian-arcs';arcs.alt='';
+            arcs.setAttribute('aria-hidden','true');arcs.src=new URL(obsidianMan+'/power-arcs.svg?v=1.27',root).href;
+            portrait.append(arcs);
+          }
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
-          const n=doc.createElement('small');n.textContent='12 étapes · Essai';
+          const n=doc.createElement('small');n.textContent=key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
           cap.append(b,n);row.append(cap);grid.append(row);
           if(chosen)preload(key);
         }
@@ -91,8 +98,17 @@
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(fade);
-        if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
-        d.style.opacity=String(dragonFade);
+        if(key===obsidianMan){
+          // Use the two actual reference anchors; no generated dragon drawing.
+          row.style.setProperty('--obsidian-arcs',String(.84*Math.max(0,Math.min(1,(progress-48)/52))));
+          const peak=row.querySelector('.lab-mono-dragon-peak'),rise=Math.max(0,Math.min(1,level-9)),finish=Math.max(0,level-10);
+          if(dragonFade>0&&!d.getAttribute('src')){d.src=originalDragon(false);peak.src=originalDragon(true)}
+          d.style.opacity=String(enabled.checked?rise*(1-finish)*.72:0);
+          peak.style.opacity=String(enabled.checked?finish*.92:0);
+        }else{
+          if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
+          d.style.opacity=String(dragonFade);
+        }
         row.dataset.progress=String(progress);
       }
     }
