@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.37",
+  "currentVersion": "0.44.38",
   "entries": [
+    {
+      "version": "0.44.38",
+      "displayVersion": "0.44.38",
+      "summary": [
+        "Chronos : une validation à quelques secondes de la fin conserve le temps réel sans classer la séance comme partielle.",
+        "Séance écourtée : après un effort enregistré, le bilan peut faire avancer le programme sans transformer la séance partielle en séance complète. Cette option ne contourne pas les protections liées à la douleur et ne valide pas les essais à vide."
+      ]
+    },
     {
       "version": "0.44.37",
       "displayVersion": "0.44.37",
