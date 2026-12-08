@@ -4,14 +4,20 @@
     {key:'obsidienne',name:'Obsidienne',power:'#bfc6d1',bg:'#1c1e22',border:'#6e7788'},
     {key:'opale',name:'Opale',power:'#5f5561',bg:'#fffdf8',border:'#746b78'}
   ];
-  // Same twelve anchor positions as the Améthyste portraits: 0, 100/11, …, 100.
-  // Its images use a linear cross-fade; only the dragon uses smoothstep.
-  const dragonOpacity=p=>{const t=Math.max(0,Math.min(1,(p-80)/20));return t*t*(3-2*t);};
+  // Émeraude Homme has its dragon painted into the last two portraits.
+  // Match its first clearly visible anchor (10/11) and final full-power
+  // anchor rather than starting an independent fade at a fixed 80%.
+  const dragonOpacity=p=>{
+    const level=Math.max(0,Math.min(11,p*11/100));
+    if(level<=9)return 0;
+    if(level<=10)return .55*(level-9);
+    return .55+.45*(level-10);
+  };
   window.mountStrideMonochrome = (doc, gallery, slider, options) => {
     const source=doc.defaultView, select=doc.getElementById('theme');
     if(!source || !select || typeof source.draw!=='function')return;
     const root=new URL('./monochrome/',location.href);
-    const revision='?v=1.24';
+    const revision='?v=1.25';
     const grid=doc.createElement('div');
     grid.id='labMonochromeGallery';
     grid.className='grid';
@@ -80,6 +86,7 @@
       for(const row of grid.querySelectorAll('.lab-mono-card')){
         const key=row.dataset.key;
         const a=row.querySelector('.lab-mono-back'), b=row.querySelector('.lab-mono-next'), d=row.querySelector('.lab-mono-dragon');
+        row.style.setProperty('--mono-dragon-focus',String(dragonFade));
         const srcA=art(key,i), srcB=art(key,fade?j:i);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;

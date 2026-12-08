@@ -141,3 +141,18 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
 .lab-mono-card[data-key^="opale-"] .lab-mono-dragon {mix-blend-mode:multiply;filter:contrast(.65) brightness(1.12);}
 .lab-mono-caption {padding:5px;text-align:center;}
 .lab-mono-caption small {display:block;color:var(--mono-accent);font-size:.73rem;}
+
+/* Give the dragon a quiet pocket behind the head so it does not disappear
+   into the strongest arcs. Both the pocket and dragon follow one envelope. */
+.lab-mono-portrait::after {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  opacity:var(--mono-dragon-focus,0);
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(9,10,14,.68),rgba(9,10,14,.37) 57%,transparent 100%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(232,222,210,.67),rgba(232,222,210,.35) 58%,transparent 100%);
+}
+.lab-mono-portrait .lab-mono-dragon {
+  z-index:2; transform-origin:left top; transform:translate(1%,1%) scale(1.14);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {filter:contrast(.88) brightness(1.02);}
