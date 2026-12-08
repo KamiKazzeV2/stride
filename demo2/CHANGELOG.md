@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.31
+- Objectifs : les formulations courantes sont reconnues directement, sans téléchargement. « Me préparer pour le ski dans deux mois » propose préparation sportive, discipline Ski / snowboard et une date à confirmer. Si le texte reste flou, l’appli indique quoi préciser au lieu de choisir au hasard.
+- Maison : pour un objectif ski, le coach privilégie des vidéos de préparation ou des blocs ciblés jambes, gainage et équilibre compatibles avec le matériel, plutôt que de remplir toute la séance avec de la marche.
+
 ## V0.44.30
 - Maison : une vidéo longue de marche active ne passe plus automatiquement devant des circuits ou du cardio plus rythmés et adaptés à l’objectif. Les vidéos explicitement destinées à une autre tranche d’âge ne sont plus proposées par le coach.
 - Nouveau choix de rythme dans Maison : Selon mon objectif, Dynamique ou Doux. Les limites de niveau, de matériel et de sécurité sont conservées.

@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.30",
+  "currentVersion": "0.44.31",
   "entries": [
+    {
+      "version": "0.44.31",
+      "displayVersion": "0.44.31",
+      "summary": [
+        "Objectifs : les formulations courantes sont reconnues directement, sans téléchargement. « Me préparer pour le ski dans deux mois » propose préparation sportive, discipline Ski / snowboard et une date à confirmer. Si le texte reste flou, l’appli indique quoi préciser au lieu de choisir au hasard.",
+        "Maison : pour un objectif ski, le coach privilégie des vidéos de préparation ou des blocs ciblés jambes, gainage et équilibre compatibles avec le matériel, plutôt que de remplir toute la séance avec de la marche."
+      ]
+    },
     {
       "version": "0.44.30",
       "displayVersion": "0.44.30",
