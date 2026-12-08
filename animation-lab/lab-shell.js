@@ -123,7 +123,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.37', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.40', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -154,7 +154,7 @@
         options.hidden = !options.hidden;
         toggle.setAttribute('aria-expanded', String(!options.hidden));
       });
-      controls.prepend(bar, options);
+      controls.prepend(options, bar);
 
       const scroll = doc.createElement('div');
       scroll.className = 'avatar-gallery-scroll';
@@ -163,6 +163,7 @@
       scroll.tabIndex = 0;
       gallery.before(scroll);
       scroll.append(gallery);
+      scroll.after(controls);
       window.mountStrideDragonRoster?.(doc, gallery, slider, options);
       window.mountStrideAmethystePilot?.(doc, gallery, slider, options);
       window.mountStrideSaphirPilot?.(doc, gallery, slider, options);

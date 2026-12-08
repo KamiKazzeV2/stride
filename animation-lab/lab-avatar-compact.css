@@ -16,8 +16,9 @@ html.lab-avatar-compact {
 .lab-avatar-compact .control {
   position: static;
   flex: none;
-  padding: 0 0 4px;
+  padding: 4px 0 6px;
   border: 0;
+  border-top: 1px solid var(--mono-edge,#34453e);
   background: transparent;
   backdrop-filter: none;
 }

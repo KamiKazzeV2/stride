@@ -58,8 +58,8 @@ html {
 .lab-avatar-frame {
   display: block;
   width: 100%;
-  height: clamp(24rem, 76vh, 60rem);
-  height: clamp(24rem, 76dvh, 60rem);
+  height: clamp(22rem, 65vh, 52rem);
+  height: clamp(22rem, 65dvh, 52rem);
   min-width: 0;
   border: 1px solid var(--line, #34483e);
   border-radius: .9rem;

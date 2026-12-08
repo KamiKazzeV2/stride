@@ -25,6 +25,15 @@
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
     const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v='+(n>=9?'1.38':'1.37'),root).href;
+    // Preserve the approved anchors and subdivide only the three largest pose changes.
+    const femaleBridgeAfter=[8,9,10];
+    const femaleBridgeArt=n=>new URL(obsidianWoman+'/rework/entre-'+n+'.webp?v=1.40',root).href;
+    function femaleCrispArt(level){
+      const anchor=Math.round(level);
+      if(level<8)return femaleArt(anchor);
+      const half=Math.round(2*level)/2, earlier=Math.floor(half);
+      return half!==earlier&&femaleBridgeAfter.includes(earlier)?femaleBridgeArt(earlier):femaleArt(anchor);
+    }
     const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
     const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
     const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
@@ -50,7 +59,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck()]:[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck(),...femaleBridgeAfter.map(femaleBridgeArt)]:[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -97,7 +106,7 @@
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
-          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'12 étapes · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
+          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'15 poses · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
           cap.append(b,n);row.append(cap);grid.append(row);
           if(chosen)preload(key);
         }
@@ -116,7 +125,7 @@
         // The large final pose changes must never be shown as two overlapping bodies.
         // Keep the dragon's own opacity curve separate from the portrait.
         const crisp=key===obsidianWoman&&level>=7, portraitIndex=crisp?Math.round(level):i;
-        const srcA=art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
+        const srcA=crisp?femaleCrispArt(level):art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(crisp?0:fade);

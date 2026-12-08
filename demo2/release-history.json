@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.50",
+  "currentVersion": "0.44.51",
   "entries": [
+    {
+      "version": "0.44.51",
+      "displayVersion": "0.44.51",
+      "summary": [
+        "Explorateur d’avatars : le curseur d’évolution passe sous les portraits, au-dessus du bouton de choix. Les filtres restent dans Options."
+      ]
+    },
     {
       "version": "0.44.50",
       "displayVersion": "0.44.50",
