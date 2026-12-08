@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.36",
+  "currentVersion": "0.44.37",
   "entries": [
+    {
+      "version": "0.44.37",
+      "displayVersion": "0.44.37",
+      "summary": [
+        "Vidéos Junior : un court défi guidé adapté peut compléter le temps actif quand les vidéos compatibles ne remplissent pas la séance. L’accueil distingue durée vidéo et défi. Échauffement, retour au calme et limites Junior inchangés."
+      ]
+    },
     {
       "version": "0.44.36",
       "displayVersion": "0.44.36",
