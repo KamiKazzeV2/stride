@@ -23,7 +23,7 @@
     grid.className='grid';
     gallery.after(grid);
     const obsidianMan='obsidienne-homme';
-    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+(key===obsidianMan?'?v=1.27':revision),root).href;
+    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=(peak)=>new URL(obsidianMan+'/emeraude-dragon-'+(peak?'100':'91')+'.webp?v=1.27',root).href;
     for(const f of families) {
       const o=doc.createElement('option');
@@ -71,11 +71,6 @@
             if(!alt) im.setAttribute('aria-hidden','true');
             portrait.append(im);
           }
-          if(key===obsidianMan){
-            const arcs=doc.createElement('img');arcs.className='lab-obsidian-arcs';arcs.alt='';
-            arcs.setAttribute('aria-hidden','true');arcs.src=new URL(obsidianMan+'/power-arcs.svg?v=1.28',root).href;
-            portrait.append(arcs);
-          }
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
@@ -100,7 +95,6 @@
         b.style.opacity=String(fade);
         if(key===obsidianMan){
           // Use the two actual reference anchors; no generated dragon drawing.
-          row.style.setProperty('--obsidian-arcs',String(Math.pow(Math.max(0,Math.min(1,(progress-48)/52)),1.28)));
           const peak=row.querySelector('.lab-mono-dragon-peak'),rise=Math.max(0,Math.min(1,level-9)),finish=Math.max(0,level-10);
           if(dragonFade>0&&!d.getAttribute('src')){d.src=originalDragon(false);peak.src=originalDragon(true)}
           d.style.opacity=String(enabled.checked?rise*(1-finish)*.72:0);

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.47",
+  "currentVersion": "0.44.48",
   "entries": [
+    {
+      "version": "0.44.48",
+      "displayVersion": "0.44.48",
+      "summary": [
+        "Accueil : le remplissage décroît davantage dès le dernier zéro du 100 %, sans toucher au texte ni à l’image."
+      ]
+    },
     {
       "version": "0.44.47",
       "displayVersion": "0.44.47",

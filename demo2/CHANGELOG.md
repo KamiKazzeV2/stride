@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.48
+- Accueil : le remplissage décroît davantage dès le dernier zéro du 100 %, sans toucher au texte ni à l’image.
+
 ## V0.44.47
 - Accueil : retour à la carte d’origine (texte, taille, cadrage et fondu de l’illustration). Seul le remplissage de couleur s’estompe en approchant du portrait.
 
