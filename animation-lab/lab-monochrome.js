@@ -17,7 +17,7 @@
     const source=doc.defaultView, select=doc.getElementById('theme');
     if(!source || !select || typeof source.draw!=='function')return;
     const root=new URL('./monochrome/',location.href);
-    const revision='?v=1.25';
+    const revision='?v=1.26';
     const grid=doc.createElement('div');
     grid.id='labMonochromeGallery';
     grid.className='grid';

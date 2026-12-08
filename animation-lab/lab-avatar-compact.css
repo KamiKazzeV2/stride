@@ -156,3 +156,18 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   z-index:2; transform-origin:left top; transform:translate(1%,1%) scale(1.14);
 }
 .lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {filter:contrast(.88) brightness(1.02);}
+
+/* V1.26: the original small head is replaced by a connected dragon silhouette.
+   The edge is masked locally so the neck recedes behind the athlete. */
+.lab-mono-portrait .lab-mono-dragon {
+  transform:none;
+  mix-blend-mode:normal;
+  filter:brightness(.77) contrast(1.13);
+  --dragon-edge: linear-gradient(90deg, #000 0% 26%, #000e 30%, transparent 45%);
+  mask-image:var(--dragon-edge);
+  -webkit-mask-image:var(--dragon-edge);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {
+  mix-blend-mode:normal;
+  filter:sepia(.14) brightness(1.12) contrast(.96);
+}
