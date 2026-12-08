@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.38",
+  "currentVersion": "0.44.39",
   "entries": [
+    {
+      "version": "0.44.39",
+      "displayVersion": "0.44.39",
+      "summary": [
+        "Après une séance partielle, « C’est parti » propose de la reprendre ou de lancer la suivante si la durée reste la même. Une durée différente prépare la prochaine séance, sans effacer l’ancienne. La reprise reste accessible dans le Journal sans recompter l’étape."
+      ]
+    },
     {
       "version": "0.44.38",
       "displayVersion": "0.44.38",
