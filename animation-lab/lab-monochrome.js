@@ -25,12 +25,14 @@
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
     const opalEdition=new Set(['opale-homme','opale-femme']);
-    const opalArt=(key,n)=>new URL(key+'/perle/'+(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41'),root).href;
+    const opalArt=(key,n)=>new URL(key+'/perle/'+(key==='opale-femme'
+      ?'nacre-f'+n+'.webp?v=1.43'+(n<9?'&lumiere=blanche':'')
+      :(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41')),root).href;
     const opalDragon=key=>key==='opale-homme'?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
-    const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v='+(n>=9?'1.38':'1.37'),root).href;
+    const femaleArt=n=>new URL(obsidianWoman+'/rework/'+(n>=9?'impact-':'')+'f'+n+'.webp?v='+(n>=9?'1.43':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
     const femaleBridgeAfter=[8,9,10];
-    const femaleBridgeArt=n=>new URL(obsidianWoman+'/rework/entre-'+n+'.webp?v=1.40',root).href;
+    const femaleBridgeArt=n=>new URL(obsidianWoman+'/rework/impact-entre-'+n+'.webp?v=1.43',root).href;
     function femaleCrispArt(level){
       const anchor=Math.round(level);
       if(level<8)return femaleArt(anchor);
@@ -39,7 +41,7 @@
     }
     const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
     const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
-    const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
+    const darkArt=n=>new URL(obsidianMan+'/impact-f'+n+'.webp?v=1.43',root).href;
     const art=(key,n,black=false)=>opalEdition.has(key)?opalArt(key,n):key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
     const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
@@ -127,7 +129,7 @@
         if(key!==obsidianMan)row.style.setProperty('--mono-dragon-focus',String(dragonFade));
         // The large final pose changes must never be shown as two overlapping bodies.
         // Keep the dragon's own opacity curve separate from the portrait.
-        const crispFemale=key===obsidianWoman&&level>=7, crisp=crispFemale||opalEdition.has(key), portraitIndex=crisp?Math.round(level):i;
+        const crispFemale=key===obsidianWoman&&level>=7, crisp=crispFemale||(key===obsidianMan&&darkAura.checked&&level>=8)||opalEdition.has(key), portraitIndex=crisp?Math.round(level):i;
         const srcA=crispFemale?femaleCrispArt(level):art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;

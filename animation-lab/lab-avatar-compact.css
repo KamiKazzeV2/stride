@@ -278,7 +278,7 @@ html[data-lab-energy="opale"] #labMonochromeGallery > .lab-mono-card:nth-child(2
 }
 
 /* Only neutralize cool highlights in the early art, not skin or fabric shadows. */
-.lab-mono-card[data-key^="opale-"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.41"] {
+.lab-mono-card[data-key^="opale-"] :is(.lab-mono-back,.lab-mono-next):is([src$="?v=1.41"],[src$="&lumiere=blanche"]) {
   filter:url("./monochrome/lumiere-blanche.svg?v=1.42#white");
 }
 /* Keep the male portrait aligned with the three white-storm paintings.
