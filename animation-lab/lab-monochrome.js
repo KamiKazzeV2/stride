@@ -113,10 +113,13 @@
         const key=row.dataset.key;
         const a=row.querySelector('.lab-mono-back'), b=row.querySelector('.lab-mono-next'), d=row.querySelector('.lab-mono-dragon');
         if(key!==obsidianMan)row.style.setProperty('--mono-dragon-focus',String(dragonFade));
-        const srcA=art(key,i,darkAura.checked), srcB=art(key,fade?j:i,darkAura.checked);
+        // The large final pose changes must never be shown as two overlapping bodies.
+        // Keep the dragon's own opacity curve separate from the portrait.
+        const crisp=key===obsidianWoman&&level>=7, portraitIndex=crisp?Math.round(level):i;
+        const srcA=art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
-        b.style.opacity=String(fade);
+        b.style.opacity=String(crisp?0:fade);
         if(key===obsidianMan){
           const caption=row.querySelector('.lab-mono-caption small');
           const captionText=darkAura.checked?'12 étapes · Aura noire':'12 étapes · Aura charbon';
