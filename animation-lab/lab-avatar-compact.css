@@ -70,7 +70,7 @@ html.lab-avatar-compact {
 
 .lab-saphir-badge{margin-left:.3em}
 
-.lab-avatar-compact .portrait :is(.lab-emeraude-femme-aura,.lab-amethyste-homme-aura,.lab-quartz-homme-aura,.lab-quartz-femme-aura) {
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-aura,.lab-amethyste-homme-aura,.lab-quartz-homme-aura,.lab-quartz-femme-aura,.lab-or-aura) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -80,14 +80,14 @@ html.lab-avatar-compact {
   opacity: 0;
   z-index: 5;
 }
-.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses) {
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses,.lab-or-poses) {
   position: absolute;
   inset: 0;
   display: block;
   pointer-events: none;
   z-index: 4;
 }
-.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses) img {
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses,.lab-or-poses) img {
   position: absolute;
   inset: 0;
   width: 100%;
