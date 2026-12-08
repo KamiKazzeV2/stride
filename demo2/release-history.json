@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.41",
+  "currentVersion": "0.44.42",
   "entries": [
+    {
+      "version": "0.44.42",
+      "displayVersion": "0.44.42",
+      "summary": [
+        "Mon parcours : les séances à venir sont consultables avant le départ. Aperçu des exercices, séries, répétitions ou temps pour la durée choisie à l’accueil, sans lancer ni enregistrer une séance. Les séances éloignées restent indicatives."
+      ]
+    },
     {
       "version": "0.44.41",
       "displayVersion": "0.44.41",
