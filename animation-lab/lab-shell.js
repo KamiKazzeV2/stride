@@ -121,7 +121,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.19', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.20', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -169,6 +169,7 @@
       window.mountStrideQuartzHommePilot?.(doc, gallery, slider, options);
       window.mountStrideQuartzFemmePilot?.(doc, gallery, slider, options);
       window.mountStrideOrPilots?.(doc, gallery, slider, options);
+      window.mountStrideAmbrePilots?.(doc, gallery, slider, options);
       window.mountStrideRubisPilot?.(doc, gallery, slider, out, options);
       for (const id of ['all', 'male', 'female', 'theme']) {
         const input = doc.getElementById(id);
