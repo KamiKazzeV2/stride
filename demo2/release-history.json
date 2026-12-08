@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.27",
+  "currentVersion": "0.44.28",
   "entries": [
+    {
+      "version": "0.44.28",
+      "displayVersion": "0.44.28",
+      "summary": [
+        "Maison : en mode Vidéos guidées, « C’est parti » ne propose plus d’exercices illustrés en remplacement. Si aucune vidéo ne convient, l’appli l’indique sans modifier le mode.",
+        "L’échauffement et le retour au calme d’une séance vidéo affichent des consignes sans mannequin, avec le titre de la vidéo à venir."
+      ]
+    },
     {
       "version": "0.44.27",
       "displayVersion": "0.44.27",

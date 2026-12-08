@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.28
+- Maison : en mode Vidéos guidées, « C’est parti » ne propose plus d’exercices illustrés en remplacement. Si aucune vidéo ne convient, l’appli l’indique sans modifier le mode.
+- L’échauffement et le retour au calme d’une séance vidéo affichent des consignes sans mannequin, avec le titre de la vidéo à venir.
+
 ## V0.44.27
 - Maison : Mon programme affiche immédiatement le mode sélectionné et adapte l’aperçu des prochaines séances, même si une tentative a déjà été enregistrée. Les séances réalisées et le journal restent intacts.
 - Le coach indique pourquoi il revient aux exercices illustrés si aucune vidéo ne convient ou si la date de naissance manque.
