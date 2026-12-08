@@ -75,6 +75,14 @@
             if(!alt) im.setAttribute('aria-hidden','true');
             portrait.append(im);
           }
+          if(key===obsidianMan){
+            const eye=doc.createElementNS('http://www.w3.org/2000/svg','svg');
+            eye.classList.add('lab-obsidian-eye');
+            eye.setAttribute('viewBox','0 0 336 336');
+            eye.setAttribute('aria-hidden','true');
+            eye.innerHTML='<g><path class="lab-obsidian-eye-glow" d="M-6.1 1.9Q-3.1-2.25 6.35-2.1Q2.7.8-6.1 1.9Z"/><path class="lab-obsidian-eye-rim" d="M-6.1 1.9Q-3.1-2.25 6.35-2.1Q2.7.8-6.1 1.9Z"/><path class="lab-obsidian-eye-core" d="M-3.1.45Q.2-1.6 3.8-1.5Q1.5-.2-3.1.45Z"/></g>';
+            portrait.append(eye);
+          }
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
@@ -105,6 +113,11 @@
           if(!neck.getAttribute('src'))neck.src=dragonNeck();
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
           row.style.setProperty('--obsidian-dragon-opacity',String(enabled.checked?.92*rise:0));
+          // Pin the light within the only visible eye, following its marked position in each pose.
+          const positions=[[189.1,46.6],[189.1,46.1],[189.0,45.9],[189.1,45.5],[190.5,44.5]];
+          const eyeIndex=Math.max(0,level-7), ei=Math.floor(eyeIndex), ep=positions[ei], eq=positions[Math.min(4,ei+1)], ef=eyeIndex-ei;
+          row.querySelector('.lab-obsidian-eye g').setAttribute('transform','translate('+(ep[0]+(eq[0]-ep[0])*ef)+' '+(ep[1]+(eq[1]-ep[1])*ef)+')');
+          row.style.setProperty('--obsidian-eye-power',String(Math.pow(Math.max(0,(progress-60)/40),1.44)));
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);

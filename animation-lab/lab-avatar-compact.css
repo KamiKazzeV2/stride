@@ -197,7 +197,7 @@ html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
   mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
 }
 .lab-mono-card[data-key="obsidienne-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
-  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.32#graphite");
+  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.33#graphite");
 }
 /* A solo preview can use the space of the second, hidden avatar. */
 html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-homme"]:nth-child(2):last-child {
@@ -206,3 +206,11 @@ html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-k
   max-width:410px;
   justify-self:center;
 }
+
+.lab-mono-card[data-key="obsidienne-homme"] .lab-obsidian-eye {
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+  opacity:var(--obsidian-eye-power,0);
+}
+.lab-obsidian-eye-glow{fill:#abb1bf;filter:blur(1.4px);opacity:.69}
+.lab-obsidian-eye-rim{fill:#c5c6cb}
+.lab-obsidian-eye-core{fill:#edf0f3}
