@@ -39,8 +39,8 @@
     const auraLabel=doc.createElement('label'), darkAura=doc.createElement('input');
     auraLabel.className='avatar-show-stages';
     darkAura.type='checkbox';darkAura.id='labObsidianDarkAura';
-    darkAura.checked=new URLSearchParams(location.search).get('aura')==='noire';
-    auraLabel.append(darkAura,' Aura noire · Obsidienne Homme (essai)');
+    darkAura.checked=new URLSearchParams(location.search).get('aura')!=='charbon';
+    auraLabel.append(darkAura,' Aura noire · Obsidienne Homme');
     options.append(auraLabel);
     const cache=new Set();
     function preload(key){
@@ -115,7 +115,7 @@
         b.style.opacity=String(fade);
         if(key===obsidianMan){
           const caption=row.querySelector('.lab-mono-caption small');
-          const captionText=darkAura.checked?'12 étapes · Aura noire':'12 étapes · Essai charbon';
+          const captionText=darkAura.checked?'12 étapes · Aura noire':'12 étapes · Aura charbon';
           if(caption.textContent!==captionText)caption.textContent=captionText;
           // The entire dragon stays in place. Fade the neck and head in together.
           const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
