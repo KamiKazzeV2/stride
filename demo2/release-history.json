@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.40",
+  "currentVersion": "0.44.41",
   "entries": [
+    {
+      "version": "0.44.41",
+      "displayVersion": "0.44.41",
+      "summary": [
+        "Objectifs (adulte) : le coach reconnaît une demande explicite d’une seule séance d’essai. Après confirmation, cycle 1 semaine / 1 séance, renforcement et cardio en salle. Durée choisie à l’accueil, programme habituel conservé."
+      ]
+    },
     {
       "version": "0.44.40",
       "displayVersion": "0.44.40",

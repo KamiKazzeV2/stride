@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.41
+- Objectifs (adulte) : le coach reconnaît une demande explicite d’une seule séance d’essai. Après confirmation, cycle 1 semaine / 1 séance, renforcement et cardio en salle. Durée choisie à l’accueil, programme habituel conservé.
+
 ## V0.44.40
 - « C’est parti » lance directement sauf après une séance terminée partiellement à durée identique : choix entre refaire depuis le début et lancer la suivante. Une séance encore ouverte se reprend comme avant. Raccourcir un repos n’indique pas de séance partielle.
 
