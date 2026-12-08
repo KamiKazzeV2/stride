@@ -23,7 +23,8 @@
     grid.className='grid';
     gallery.after(grid);
     const obsidianMan='obsidienne-homme';
-    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
+    const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
+    const art=(key,n,black=false)=>key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
     const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
     for(const f of families) {
@@ -45,7 +46,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck()]:[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -108,12 +109,11 @@
         const key=row.dataset.key;
         const a=row.querySelector('.lab-mono-back'), b=row.querySelector('.lab-mono-next'), d=row.querySelector('.lab-mono-dragon');
         if(key!==obsidianMan)row.style.setProperty('--mono-dragon-focus',String(dragonFade));
-        const srcA=art(key,i), srcB=art(key,fade?j:i);
+        const srcA=art(key,i,darkAura.checked), srcB=art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(fade);
         if(key===obsidianMan){
-          row.classList.toggle('lab-obsidian-black-aura',darkAura.checked);
           const caption=row.querySelector('.lab-mono-caption small');
           const captionText=darkAura.checked?'12 étapes · Aura noire':'12 étapes · Essai charbon';
           if(caption.textContent!==captionText)caption.textContent=captionText;

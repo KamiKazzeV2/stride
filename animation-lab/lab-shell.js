@@ -122,7 +122,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.34', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.35', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -189,7 +189,7 @@
         theme.value='obsidienne';
         theme.dispatchEvent(new Event('change'));
         doc.getElementById('male')?.click();
-        slider.value=0;
+        slider.value=new URLSearchParams(location.search).get('etat')==='100'?100:0;
         slider.dispatchEvent(new Event('input',{bubbles:true}));
       }
     }, { once: true });
