@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.45",
+  "currentVersion": "0.44.46",
   "entries": [
+    {
+      "version": "0.44.46",
+      "displayVersion": "0.44.46",
+      "summary": [
+        "Accueil : cadrage d’origine rétabli. Le fondu est resserré sur le bord de l’illustration et le pourcentage reste dans la colonne de gauche, sans couvrir le dragon."
+      ]
+    },
     {
       "version": "0.44.45",
       "displayVersion": "0.44.45",
