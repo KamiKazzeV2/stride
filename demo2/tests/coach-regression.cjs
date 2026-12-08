@@ -55,6 +55,23 @@ ok(h.plannedSets(gl,'hip',now)===3,'good sessions progress');
 ok(h.plannedSets({...gl,completed:0},'hip',now)===3,'regular profile starts at three');
 h.set({...base,level:'beginner'});ok(h.plannedSets({...gl,completed:0},'hip',now)===2,'beginner starts at two');
 h.set({...base,history:[strengthLog('hip',5)]});ok(h.recentMuscles(now).has('glutes')&&h.weeklyCounts(now).glutes===1,'history exposure');
+// Same profile, program and day: longer time adds useful work without
+// changing repetition targets, and shorter recovery/equipment cases stay short.
+const durationProgram={...p,focus:'balanced',sports:'',completed:0};
+h.set({...base,history:[]});
+const durationPlans=[30,60,90,120].map(n=>({n,s:h.coachPrescription(n,durationProgram,now)}));
+ok(durationPlans.every(({n,s})=>s.valid&&s.remaining>=0&&s.remaining<=10),'duration targets in a fully equipped gym');
+ok(durationPlans[2].s.plan.length>durationPlans[1].s.plan.length,'90-minute variation adds complementary movements');
+ok(90-durationPlans[2].s.remaining-(60-durationPlans[1].s.remaining)>=25,'90 mins must not silently collapse to 60');
+for(const k of durationPlans[1].s.plan.filter(k=>durationPlans[2].s.details[k]&&durationPlans[1].s.details[k].reps)){
+ ok(durationPlans[1].s.details[k].reps===durationPlans[2].s.details[k].reps,'duration does not inflate reps: '+k);
+ ok(durationPlans[2].s.details[k].sets<=3,'normal set dose for an extended session: '+k);
+}
+h.set({...base,coachScreen:'review'});
+ok(!h.coachPrescription(120,durationProgram,now).valid,'long desired duration never bypasses safety');
+h.set({...base,movementRestrictions:['knee','push','pull','hinge','trunk','overhead']});
+const constrained=h.coachPrescription(120,durationProgram,now);
+ok(!constrained.valid||constrained.remaining>=8&&constrained.warnings.some(w=>w.includes('Séance plus courte')),'report inability to fill restricted slot');
 h.set(base);ok(h.weekKinds({...gl,frequency:3}).join(',')==='lowerA,upperA,lowerB','glute split');
 ok(h.weekKinds({...gl,focus:'upper',frequency:3}).join(',')==='upperA,lowerA,upperB','upper split');
 

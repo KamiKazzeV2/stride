@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.44.34",
+  "currentVersion": "0.44.35",
   "entries": [
+    {
+      "version": "0.44.35",
+      "displayVersion": "0.44.35",
+      "summary": [
+        "Séances : le créneau choisi dimensionne le programme à l’avance. Les créneaux longs privilégient les mouvements complémentaires et le cardio adapté, sans gonfler les répétitions ni dépasser les limites de volume.",
+        "Accueil : durée estimée avant « C’est parti », avec un message si le matériel, la récupération ou le volume limitent la séance.",
+        "Entraînement : le temps restant apparaît sous la barre et suit les séries, les repos, les exercices reportés et le cardio."
+      ]
+    },
     {
       "version": "0.44.34",
       "displayVersion": "0.44.34",
