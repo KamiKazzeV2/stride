@@ -237,3 +237,42 @@ html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-k
 html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-femme"]:nth-child(2):last-child {
   grid-column:1 / -1;width:100%;max-width:410px;justify-self:center;
 }
+
+/* Opale uses the established two dragon silhouettes, tinted like white opal.
+   Both layers retain the original mask geometry and one opacity envelope. */
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(17,23,37,.62),rgba(17,23,37,.30) 62%,transparent 100%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {
+  object-fit:fill;pointer-events:none;transform-origin:left top;
+  opacity:var(--opal-dragon-opacity,0);mix-blend-mode:screen;
+  filter:grayscale(1) sepia(.13) hue-rotate(174deg) contrast(1.13) brightness(.98);
+  -webkit-mask-image:var(--opal-edges);mask-image:var(--opal-edges);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.lab-mono-card[data-key="opale-homme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(2%,4%) scale(.75);
+  --opal-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+}
+.lab-mono-card[data-key="opale-femme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(1%,1%) scale(.98);
+  --opal-edges:linear-gradient(90deg,#000 0% 19%,#000d 23%,#0004 27%,transparent 32%),linear-gradient(180deg,#000 0% 27%,#000a 32%,transparent 38%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-neck {
+  z-index:2;pointer-events:none;
+  opacity:var(--opal-dragon-opacity,0);
+  filter:grayscale(1) sepia(.13) hue-rotate(174deg);
+}
+.lab-mono-card[data-key="opale-homme"] .lab-mono-neck {
+  transform-origin:left top;transform:translate(2%,4%) scale(.75);
+  -webkit-mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+  mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+}
+.lab-mono-card[data-key="opale-femme"] .lab-mono-neck {
+  transform-origin:left top;transform:translate(1%,1%) scale(.74);
+  --opal-neck-mask:linear-gradient(90deg,transparent 11%,#000a 22%,#000 29% 43%,#000a 48%,transparent 55%);
+  -webkit-mask-image:var(--opal-neck-mask);mask-image:var(--opal-neck-mask);
+}
+html[data-lab-energy="opale"] #labMonochromeGallery > .lab-mono-card:nth-child(2):last-child {
+  grid-column:1 / -1;width:100%;max-width:410px;justify-self:center;
+}

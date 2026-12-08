@@ -50,11 +50,16 @@
       const [end, imageEnd] = stops[i];
       const [start, imageStart] = stops[i && end > p ? i-1 : i];
       const amount = start === end ? 0 : (p-start)/(end-start);
+      // The late poses have different hair and face silhouettes. Show the closest
+      // complete painting instead of superimposing the two subjects.
+      const crisp = p >= 75;
+      const paint = crisp && amount >= .5 ? imageEnd : imageStart;
+      const overlay = crisp ? paint : imageEnd;
       const first = entry.querySelector('.first'), next = entry.querySelector('.second');
-      if(first.getAttribute('src')!==imageStart) first.src=imageStart;
-      if(next.getAttribute('src')!==imageEnd) next.src=imageEnd;
-      next.style.opacity=String(amount);
-      entry.dataset.pilotPhase = String(start);
+      if(first.getAttribute('src')!==paint) first.src=paint;
+      if(next.getAttribute('src')!==overlay) next.src=overlay;
+      next.style.opacity=String(crisp ? 0 : amount);
+      entry.dataset.pilotPhase = String(crisp && amount >= .5 ? end : start);
       entry.querySelector('.stage').textContent = source.stage(p);
       entry.querySelector('.meter i').style.width = p+'%';
     };

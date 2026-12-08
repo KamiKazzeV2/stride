@@ -24,6 +24,9 @@
     gallery.after(grid);
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
+    const opalEdition=new Set(['opale-homme','opale-femme']);
+    const opalArt=(key,n)=>new URL(key+'/perle/f'+n+'.webp?v=1.41',root).href;
+    const opalDragon=key=>key==='opale-homme'?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
     const femaleArt=n=>new URL(obsidianWoman+'/rework/f'+n+'.webp?v='+(n>=9?'1.38':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
     const femaleBridgeAfter=[8,9,10];
@@ -37,7 +40,7 @@
     const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
     const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
     const darkArt=n=>new URL(obsidianMan+'/noire-f'+n+'.webp?v=1.35',root).href;
-    const art=(key,n,black=false)=>key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
+    const art=(key,n,black=false)=>opalEdition.has(key)?opalArt(key,n):key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
     const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
     for(const f of families) {
@@ -59,7 +62,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck(),...femaleBridgeAfter.map(femaleBridgeArt)]:[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck(),...femaleBridgeAfter.map(femaleBridgeArt)]:opalEdition.has(key)?opalDragon(key):[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -87,7 +90,7 @@
           row.style.setProperty('--mono-border',f.border);
           const portrait=doc.createElement('div'); portrait.className='lab-mono-portrait';
           const layers=[['lab-mono-back',f.name+' '+suffix],['lab-mono-next','']];
-          if(key===obsidianMan||key===obsidianWoman)layers.push(['lab-mono-neck','']);
+          if(key===obsidianMan||key===obsidianWoman||opalEdition.has(key))layers.push(['lab-mono-neck','']);
           layers.push(['lab-mono-dragon','']);
           for(const [cls,alt] of layers){
             const im=doc.createElement('img'); im.className=cls; im.alt=alt;
@@ -106,7 +109,7 @@
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
-          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'15 poses · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':'12 étapes · Essai';
+          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'15 poses · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':opalEdition.has(key)?'12 poses · Énergie opale':'12 étapes · Essai';
           cap.append(b,n);row.append(cap);grid.append(row);
           if(chosen)preload(key);
         }
@@ -124,8 +127,8 @@
         if(key!==obsidianMan)row.style.setProperty('--mono-dragon-focus',String(dragonFade));
         // The large final pose changes must never be shown as two overlapping bodies.
         // Keep the dragon's own opacity curve separate from the portrait.
-        const crisp=key===obsidianWoman&&level>=7, portraitIndex=crisp?Math.round(level):i;
-        const srcA=crisp?femaleCrispArt(level):art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
+        const crispFemale=key===obsidianWoman&&level>=7, crisp=crispFemale||opalEdition.has(key), portraitIndex=crisp?Math.round(level):i;
+        const srcA=crispFemale?femaleCrispArt(level):art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(crisp?0:fade);
@@ -153,6 +156,14 @@
           if(!neck.getAttribute('src'))neck.src=femaleNeck();
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
           row.style.setProperty('--obsidian-dragon-opacity',String(enabled.checked?.90*rise:0));
+        }else if(opalEdition.has(key)){
+          // Existing male/female dragons, rising uniformly from behind the figure.
+          const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
+          const neck=row.querySelector('.lab-mono-neck'), [headSrc,neckSrc]=opalDragon(key);
+          if(!d.getAttribute('src'))d.src=headSrc;
+          if(!neck.getAttribute('src'))neck.src=neckSrc;
+          row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
+          row.style.setProperty('--opal-dragon-opacity',String(enabled.checked?.90*rise:0));
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);
