@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.33",
+  "currentVersion": "0.44.34",
   "entries": [
+    {
+      "version": "0.44.34",
+      "displayVersion": "0.44.34",
+      "summary": [
+        "Accueil : le message d’actualisation s’affiche au-dessus du numéro de version sans faire bouger ou défiler la page."
+      ]
+    },
     {
       "version": "0.44.33",
       "displayVersion": "0.44.33",

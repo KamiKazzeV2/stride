@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.34
+- Accueil : le message d’actualisation s’affiche au-dessus du numéro de version sans faire bouger ou défiler la page.
+
 ## V0.44.33
 - Accueil : numéro de version centré sous la devise et bouton ↻ rond sous le profil. Le bouton vérifie la version disponible, recharge la Démo et affiche un retour lisible, sans modifier les données locales.
 - Vidéos guidées : nouvelle option « Sur la télé », avec la recopie AirPlay sur iPhone ou l’ouverture de la vidéo dans YouTube pour utiliser son bouton Caster. Le suivi se valide toujours dans STRIDE.
