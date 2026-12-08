@@ -1,6 +1,16 @@
 {
-  "currentVersion": "0.44.43",
+  "currentVersion": "0.44.44",
   "entries": [
+    {
+      "version": "0.44.44",
+      "displayVersion": "0.44.44",
+      "summary": [
+        "Démo : mode paysage sur les pages, avec un affichage côte à côte pendant les exercices et la récupération.",
+        "Photos agrandies : fermeture toujours visible, balayage et boutons précédent/suivant, même en mode paysage.",
+        "Récupération : miniature agrandissable de l’exercice à venir. Les chronos actifs demandent le maintien de l’écran allumé si le navigateur l’autorise.",
+        "Machines : annulation d’un report « Occupé » ou reprise d’une machine libérée, sans perdre les séries réalisées. Le comportement « Toujours occupé » est inchangé."
+      ]
+    },
     {
       "version": "0.44.43",
       "displayVersion": "0.44.43",
