@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.49",
+  "currentVersion": "0.44.50",
   "entries": [
+    {
+      "version": "0.44.50",
+      "displayVersion": "0.44.50",
+      "summary": [
+        "Accueil : un seul portrait net par pourcentage, y compris entre deux étapes. La couleur, le pourcentage et les effets séparés continuent de progresser."
+      ]
+    },
     {
       "version": "0.44.49",
       "displayVersion": "0.44.49",
