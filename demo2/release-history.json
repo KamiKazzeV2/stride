@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.42",
+  "currentVersion": "0.44.43",
   "entries": [
+    {
+      "version": "0.44.43",
+      "displayVersion": "0.44.43",
+      "summary": [
+        "Fiche exercice : le carrousel ne chevauche plus les consignes sur petit écran. Retour visible en haut ; zoom et changement de vue conservés."
+      ]
+    },
     {
       "version": "0.44.42",
       "displayVersion": "0.44.42",

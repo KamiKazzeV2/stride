@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.43
+- Fiche exercice : le carrousel ne chevauche plus les consignes sur petit écran. Retour visible en haut ; zoom et changement de vue conservés.
+
 ## V0.44.42
 - Mon parcours : les séances à venir sont consultables avant le départ. Aperçu des exercices, séries, répétitions ou temps pour la durée choisie à l’accueil, sans lancer ni enregistrer une séance. Les séances éloignées restent indicatives.
 
