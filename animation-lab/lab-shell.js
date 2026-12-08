@@ -121,7 +121,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.12', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.14', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -164,6 +164,7 @@
       window.mountStrideDragonRoster?.(doc, gallery, slider, options);
       window.mountStrideAmethystePilot?.(doc, gallery, slider, options);
       window.mountStrideSaphirPilot?.(doc, gallery, slider, options);
+      window.mountStrideEmeraudeFemmePilot?.(doc, gallery, slider, options);
       window.mountStrideRubisPilot?.(doc, gallery, slider, out, options);
       for (const id of ['all', 'male', 'female', 'theme']) {
         const input = doc.getElementById(id);
