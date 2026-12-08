@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.26",
+  "currentVersion": "0.44.27",
   "entries": [
+    {
+      "version": "0.44.27",
+      "displayVersion": "0.44.27",
+      "summary": [
+        "Maison : Mon programme affiche immédiatement le mode sélectionné et adapte l’aperçu des prochaines séances, même si une tentative a déjà été enregistrée. Les séances réalisées et le journal restent intacts.",
+        "Le coach indique pourquoi il revient aux exercices illustrés si aucune vidéo ne convient ou si la date de naissance manque."
+      ]
+    },
     {
       "version": "0.44.26",
       "displayVersion": "0.44.26",
