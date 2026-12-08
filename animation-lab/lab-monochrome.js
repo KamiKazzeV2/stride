@@ -4,16 +4,19 @@
     {key:'obsidienne',name:'Obsidienne',power:'#bfc6d1',bg:'#1c1e22',border:'#6e7788'},
     {key:'opale',name:'Opale',power:'#5f5561',bg:'#fffdf8',border:'#746b78'}
   ];
-  const smooth=t=>t*t*(3-2*t);
+  // Same twelve anchor positions as the Améthyste portraits: 0, 100/11, …, 100.
+  // Its images use a linear cross-fade; only the dragon uses smoothstep.
+  const dragonOpacity=p=>{const t=Math.max(0,Math.min(1,(p-80)/20));return t*t*(3-2*t);};
   window.mountStrideMonochrome = (doc, gallery, slider, options) => {
     const source=doc.defaultView, select=doc.getElementById('theme');
     if(!source || !select || typeof source.draw!=='function')return;
     const root=new URL('./monochrome/',location.href);
+    const revision='?v=1.24';
     const grid=doc.createElement('div');
     grid.id='labMonochromeGallery';
     grid.className='grid';
     gallery.after(grid);
-    const art=(key,n)=>new URL(key+'/f'+n+'.webp',root).href;
+    const art=(key,n)=>new URL(key+'/f'+n+'.webp'+revision,root).href;
     for(const f of families) {
       const o=doc.createElement('option');
       o.value=f.key; o.textContent=f.name; select.append(o);
@@ -27,7 +30,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),new URL(key+'/dragon.webp',root).href];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),new URL(key+'/dragon.webp'+revision,root).href];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -73,7 +76,7 @@
     function update(){
       const progress=Math.max(0,Math.min(100,Number(slider.value)||0));
       const level=progress*11/100, i=Math.floor(level), j=Math.min(11,i+1);
-      const fade=smooth(level-i), dragonFade=enabled.checked?smooth(Math.max(0,(progress-80)/20)):0;
+      const fade=level-i, dragonFade=enabled.checked?dragonOpacity(progress):0;
       for(const row of grid.querySelectorAll('.lab-mono-card')){
         const key=row.dataset.key;
         const a=row.querySelector('.lab-mono-back'), b=row.querySelector('.lab-mono-next'), d=row.querySelector('.lab-mono-dragon');
@@ -81,7 +84,7 @@
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
         b.style.opacity=String(fade);
-        if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp',root).href;
+        if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
         d.style.opacity=String(dragonFade);
         row.dataset.progress=String(progress);
       }
