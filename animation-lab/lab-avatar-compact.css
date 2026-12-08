@@ -94,3 +94,14 @@ html.lab-avatar-compact {
   height: 100%;
   object-fit: cover;
 }
+
+/* Keep the Ambre silhouette and the original dragon artwork. Its dark
+   backdrop should not cover the sparks below the jaw. */
+.lab-avatar-compact .card[data-key="orange_male"] .portrait {
+  isolation: isolate;
+}
+.lab-avatar-compact .card[data-key="orange_male"] .portrait .lab-ambre-aura {
+  mix-blend-mode: screen;
+  transform: translate(2.5%, 3%);
+  filter: sepia(.22) saturate(1.18);
+}
