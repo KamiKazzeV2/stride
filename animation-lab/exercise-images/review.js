@@ -1,4 +1,4 @@
-import {bindReviewGestures} from './review-gestures.js?v=1.85';
+import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
@@ -108,8 +108,11 @@ export function mount(panel){
   const key=reviewKey(x.id,v),prev=reviews[key];
   if(!saveEntry(key,status,note??prev?.note??''))return;
   undo={key,prev,avatar:avatar.value,id:x.id};feedback.hidden=false;
-  q('[data-part=feedback]').textContent=statuses[status]+' · '+x.name;
-  const rest=rows.filter(row=>row.id!==x.id&&asset(row.id)&&state(row.id)==='ready');
+  feedback.dataset.action=status;
+  const eligible=rows.filter(row=>row.id!==x.id&&asset(row.id));
+  const pending=eligible.filter(row=>state(row.id)==='ready');
+  const rest=pending.length?pending:!['','present','ready'].includes(filter.value)?eligible:[];
+  q('[data-part=feedback]').textContent=(status==='ok'?'✓ ':status==='bad'?'✕ ':'✎ ')+statuses[status]+' · '+x.name;
   const current=catalogue.indexOf(x),next=rest.find(row=>catalogue.indexOf(row)>current)||rest[0];
   pose='left';refresh(next?.id||x.id);
 
@@ -118,7 +121,7 @@ export function mount(panel){
   if(!undo)return;
   const {key,prev,id,avatar:person}=undo;
   if(!saveEntry(key,prev?.status||'ready',prev?.note||''))return;
-  undo=null;feedback.hidden=true;avatar.value=person;pose='left';if(!rows.some(x=>x.id===id)){filter.value='';search.value='';}refresh(id);
+  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='left';if(!rows.some(x=>x.id===id)){filter.value='';search.value='';}refresh(id);
  };
  function fixDialog(x,v){
   if(panel.querySelector('.img-fix-comment'))return;
@@ -135,7 +138,7 @@ export function mount(panel){
   detail.replaceChildren();
   if(!x){detail.textContent='Aucun exercice ne correspond à ces filtres.';return;}
   const heading=document.createElement('h3');heading.textContent=x.name;heading.title=x.name;
-  const progress=document.createElement('small');progress.className='muted';progress.textContent=statuses[state(x.id)]||statuses.ready;
+  const progress=document.createElement('small');progress.className='muted';progress.dataset.action=state(x.id);progress.textContent=statuses[state(x.id)]||statuses.ready;
   const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,progress);detail.append(header);
   const v=asset(x.id);
   if(v){
@@ -151,9 +154,11 @@ export function mount(panel){
    if(v.note||x.images?.length){const b=document.createElement('button');b.type='button';b.textContent='Référence';b.onclick=()=>referenceDialog(x,v);toggles.append(b);}
    const act=kind=>kind==='fix'?fixDialog(x,v):vote(x,v,kind);
    const shortcuts=document.createElement('div');shortcuts.className='img-review-votes';
-   const play=bindReviewGestures(frame,{flip:()=>{pose=pose==='left'?'right':'left';selectPose()},vote:act});
+   const play=bindReviewGestures(frame,{flip:()=>{pose=pose==='left'?'right':'left';selectPose()},vote:act,preview:(kind,committed)=>{
+    for(const b of shortcuts.children){b.dataset.preview=String(b.dataset.action===kind);b.dataset.confirming=String(b.dataset.action===kind&&committed);}
+   }});
    for(const [key,label,icon] of [['bad','Incorrect','✕'],['fix','À reprendre','✎'],['ok','Validé','✓']]){
-    const b=document.createElement('button');b.type='button';b.dataset.action=key;b.textContent=icon+' '+label;b.onclick=()=>play(key);shortcuts.append(b);
+    const b=document.createElement('button');b.type='button';b.dataset.action=key;b.setAttribute('aria-pressed',String(state(x.id)===key));b.textContent=icon+' '+label;b.onclick=()=>play(key);shortcuts.append(b);
    }
    selectPose();stage.append(frame);detail.append(toggles,stage,shortcuts);
   }else{
@@ -162,13 +167,15 @@ export function mount(panel){
   }
  }
  function referenceDialog(x,v){
-  const dlg=document.createElement('dialog');dlg.className='img-fix-dialog';
-  const t=document.createElement('h3');t.textContent='Référence · '+x.name;dlg.append(t);
+  const dlg=document.createElement('dialog');dlg.className='img-fix-dialog img-reference-dialog';dlg.setAttribute('aria-labelledby','image-ref-title');
+  const top=document.createElement('div');top.className='img-review-heading img-reference-header';
+  const t=document.createElement('h3');t.id='image-ref-title';t.textContent='Référence · '+x.name;
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.title='Fermer';close.setAttribute('aria-label','Fermer la référence');close.onclick=()=>dlg.close();
+  top.append(t,close);dlg.append(top);
   const note=v&&(reviews[reviewKey(x.id,v)]?.note||v.note);
   if(note){const text=document.createElement('p');text.textContent=note;dlg.append(text);}
   const refs=document.createElement('div');refs.className='img-review-ref';
   for(const source of x.images||[]){if(!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
-  const close=document.createElement('button');close.type='button';close.textContent='Fermer';close.onclick=()=>dlg.close();dlg.append(close);
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
  for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});

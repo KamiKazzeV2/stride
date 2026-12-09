@@ -180,3 +180,12 @@ html.lab-image-deck{height:100%;overflow:hidden;overscroll-behavior:none}
  #labExerciseImages .img-review-feedback{height:26px}
 }
 @media(prefers-reduced-motion:reduce){#labExerciseImages .img-review-stage .img-review-frame{transition:none!important}}
+
+#labExerciseImages [data-action=ok]{--vote-color:#a1efb7;--vote-tint:#1d3b2a}
+#labExerciseImages [data-action=bad]{--vote-color:#ffacb4;--vote-tint:#47232c}
+#labExerciseImages [data-action=fix]{--vote-color:#fbd88a;--vote-tint:#493718}
+#labExerciseImages .img-review-votes button:is([aria-pressed=true],[data-preview=true]),#labExerciseImages .img-review-feedback[data-action]{background:var(--vote-tint);color:var(--vote-color);box-shadow:inset 0 0 0 1px var(--vote-color)}
+#labExerciseImages .img-review-votes button[data-confirming=true]{background:var(--vote-color);color:#15231d;box-shadow:none;font-weight:800}
+#labExerciseImages .img-review-feedback[data-action]{padding-inline:7px!important}
+#labExerciseImages .img-reference-header{position:sticky;top:0;padding:0 0 5px;background:#17231c;z-index:2;min-height:44px}
+#labExerciseImages .img-reference-header button{min-width:44px;min-height:44px;font-size:1.75rem;line-height:1;padding:2px 6px}
