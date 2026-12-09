@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.55">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.56">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -24,7 +24,7 @@ const d={theme:'green',powerCharacter:'male'};
 const preview=document.querySelector('#previewCard');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 @@CARD_SOURCE@@
-let progress=100, fade='cross';
+let progress=100, fade='cutout';
 const edgeSample=document.createElement('canvas');
 edgeSample.width=12;edgeSample.height=35;
 const edgeContext=edgeSample.getContext('2d',{willReadFrequently:true});
@@ -39,7 +39,7 @@ function syncBackdrop(){
     bg.className='lab-card-backdrop';
     bg.setAttribute('aria-hidden','true');
     card.insertBefore(bg,art);
-    art.addEventListener('load',syncBackdrop);
+    art.addEventListener('load',syncEffects);
   }
   if(fade!=='backdrop'||!edgeContext||!art.complete||!art.naturalWidth)return;
   if(edgePalette.get(art)===art.currentSrc)return;
@@ -69,10 +69,87 @@ function syncBackdrop(){
     edgePalette.set(art,art.currentSrc);
   }catch{bg.style.removeProperty('--lab-edge-colors');}
 }
+const matteCanvas=document.createElement('canvas');
+const matteContext=matteCanvas.getContext('2d',{willReadFrequently:true});
+const mattes=new Map();
+const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+function syncCutout(){
+  if(fade!=='cutout'||!matteContext)return;
+  const art=preview.querySelector('.powerart'),src=art.currentSrc;
+  if(!art.complete||!art.naturalWidth||!src||art.getAttribute('src')===null){
+    art.style.removeProperty('--art-cutout');return;
+  }
+  let matte=mattes.get(src);
+  if(!matte){
+    try{
+      const scale=168/Math.max(art.naturalWidth,art.naturalHeight);
+      const w=matteCanvas.width=Math.max(10,Math.round(art.naturalWidth*scale));
+      const h=matteCanvas.height=Math.max(10,Math.round(art.naturalHeight*scale));
+      matteContext.drawImage(art,0,0,w,h);
+      const dat=matteContext.getImageData(0,0,w,h).data;
+      const out=matteContext.createImageData(w,h);
+      const band=Math.ceil(w*.46),features=new Float32Array(w*h);
+      const lum=(r,g,b)=>.213*r+.715*g+.072*b;
+      for(let y=0;y<h;y++){
+        const colours=[];
+        for(let dy=-3;dy<=3;dy++){
+          const yy=Math.max(0,Math.min(h-1,y+dy));
+          for(let x=0;x<w*.15;x+=2){
+            const j=4*(yy*w+x);
+            if(dat[j+3]<128)continue;
+            const r=dat[j],g=dat[j+1],b=dat[j+2];
+            colours.push([r,g,b,lum(r,g,b)]);
+          }
+        }
+        colours.sort((a,b)=>a[3]-b[3]);
+        const [r,g,b,v]=colours[Math.floor(colours.length*.30)]||[0,0,0,0];
+        for(let x=0;x<band;x++){
+          const j=4*(y*w+x);
+          const light=lum(dat[j],dat[j+1],dat[j+2]);
+          const diff=Math.max(Math.abs(light-v),.73*Math.abs(dat[j]-r),.73*Math.abs(dat[j+1]-g),.73*Math.abs(dat[j+2]-b));
+          features[y*w+x]=smooth(11,38,diff);
+        }
+      }
+      for(let y=0;y<h;y++){
+        let edgeDetail=0;
+        for(let dy=-6;dy<=6;dy++){
+          const yy=Math.max(0,Math.min(h-1,y+dy));
+          for(let x=0;x<5;x++)edgeDetail+=features[yy*w+x]/65;
+        }
+        // Artwork sometimes already touches its own canvas edge. Feather
+        // just that margin so the cutout cannot reveal a straight hard crop.
+        const edgeWidth=Math.max(3,w*(.035+.16*edgeDetail));
+        for(let x=0;x<w;x++){
+          const j=4*(y*w+x);
+          if(x>=band){out.data[j+3]=255;continue;}
+          let near=0;
+          for(let dy=-2;dy<=2;dy++){
+            const yy=Math.max(0,Math.min(h-1,y+dy));
+            for(let dx=-2;dx<=2;dx++){
+              const xx=Math.max(0,Math.min(band-1,x+dx));
+              near=Math.max(near,features[yy*w+xx]*(1-.10*(Math.abs(dx)+Math.abs(dy))));
+            }
+          }
+          // Preserve the complete subject in the centre/right and keep dark
+          // outlines adjacent to highlights at the uncovered left edge.
+          const hold=smooth(.14,.43,x/(w-1));
+          const edge=smooth(0,edgeWidth,x);
+          out.data[j+3]=Math.round(255*Math.max(hold,near)*edge);
+        }
+      }
+      matteContext.putImageData(out,0,0);
+      matte='url("'+matteCanvas.toDataURL('image/png')+'")';
+      if(mattes.size>=48)mattes.delete(mattes.keys().next().value);
+      mattes.set(src,matte);
+    }catch{art.style.removeProperty('--art-cutout');return;}
+  }
+  art.style.setProperty('--art-cutout',matte);
+}
+function syncEffects(){syncBackdrop();syncCutout();}
 function drawPreview(){
   applyProfileTheme();
   preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);
-  syncBackdrop();
+  syncEffects();
 }
 function reportCard(){
   const rect=preview.firstElementChild?.getBoundingClientRect();
@@ -85,17 +162,17 @@ addEventListener('message',({origin,source,data})=>{
   const changed=theme!==d.theme||character!==d.powerCharacter;
   Object.assign(d,{theme,powerCharacter:character});
   progress=percent;
-  fade=['original','soft','backdrop','cross'].includes(data.fade)?data.fade:'cross';
+  fade=['original','soft','backdrop','cross','cutout'].includes(data.fade)?data.fade:'cutout';
   if(changed)drawPreview();
   else {
     drawPower(progress);
-    syncBackdrop();
+    syncEffects();
     preview.querySelector('.powersub').textContent=Math.round(progress*15/100)+' / 15 séances';
   }
   reportCard();
 });
 drawPreview();
 new ResizeObserver(reportCard).observe(preview.firstElementChild);
-addEventListener('resize',()=>{syncBackdrop();reportCard()});
+addEventListener('resize',()=>{syncEffects();reportCard()});
 reportCard();
 </script></body></html>

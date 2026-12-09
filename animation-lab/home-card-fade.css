@@ -31,7 +31,7 @@
 /* Cross-fade at the actual left edge of the artwork, which changes on
    compact phones. Keep the colour behind the picture, fading it out
    while the picture fades in. No copy, filter or resizing of the art. */
-.routehome .stridepower[data-fade="cross"] {
+.routehome .stridepower:is([data-fade="cross"],[data-fade="cutout"]) {
   --art-start: max(38%, calc(100% - 100cqh));
   --meter-feather:linear-gradient(90deg,
     #000 0% calc(var(--art-start) - 18cqh),
@@ -47,11 +47,19 @@
     rgb(0 0 0 / 25%) 7cqh,rgb(0 0 0 / 55%) 11cqh,
     rgb(0 0 0 / 81%) 15cqh,rgb(0 0 0 / 96%) 19cqh,#000 22cqh);
 }
-.routehome .stridepower[data-fade="cross"] .powerfill {
+.routehome .stridepower:is([data-fade="cross"],[data-fade="cutout"]) .powerfill {
   -webkit-mask-image:var(--meter-feather);
   mask-image:var(--meter-feather);
 }
 .routehome .stridepower[data-fade="cross"] .powerart {
   -webkit-mask-image:var(--portrait-feather);
   mask-image:var(--portrait-feather);
+}
+
+/* The actual illustration remains in front of the progress colour.
+   The mask follows colour/contrast at its left edge, not a straight wipe. */
+.routehome .stridepower[data-fade="cutout"] .poweredge {z-index:-2}
+.routehome .stridepower[data-fade="cutout"] .powerart {
+  -webkit-mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
+  mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
 }
