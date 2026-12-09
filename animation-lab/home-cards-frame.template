@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-version" content="@@VERSION@@">
+<meta name="theme-color" content="#101413">
+<title>Aperçu de la carte STRIDE</title>
+<base href="../demo2/">
+@@STYLES@@
+@@LINKS@@
+<style>
+  /* Simulate the home viewport while displaying just the actual card. */
+  html,body { background:transparent!important; }
+  body { margin:0 auto!important;padding:4px 18px 0!important; }
+  #app { flex:none!important;height:max(230px,calc(100dvh - 91px));overflow:hidden!important; }
+</style>
+@@SCRIPTS@@
+</head><body data-page="home">
+<div id="app"><div id="previewCard" class="routehome"></div></div>
+<script>
+'use strict';
+const d={theme:'green',powerCharacter:'male'};
+const preview=document.querySelector('#previewCard');
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+@@CARD_SOURCE@@
+let progress=100;
+function drawPreview(){
+  applyProfileTheme();
+  preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);
+}
+function reportCard(){
+  const rect=preview.firstElementChild?.getBoundingClientRect();
+  if(rect?.height)parent.postMessage({type:'stride-lab-card-measured',height:Math.ceil(rect.bottom)+4,version:'@@VERSION@@'},location.origin);
+}
+addEventListener('message',({origin,source,data})=>{
+  if(origin!==location.origin||source!==parent||data?.type!=='stride-lab-card-set')return;
+  const {theme,character,percent}=data;
+  if(!Object.hasOwn(stridePaletteNames,theme)||!['male','female'].includes(character)||!Number.isInteger(percent)||percent<0||percent>100)return;
+  const changed=theme!==d.theme||character!==d.powerCharacter;
+  Object.assign(d,{theme,powerCharacter:character});
+  progress=percent;
+  if(changed)drawPreview();
+  else {
+    drawPower(progress);
+    preview.querySelector('.powersub').textContent=Math.round(progress*15/100)+' / 15 séances';
+  }
+  reportCard();
+});
+drawPreview();
+new ResizeObserver(reportCard).observe(preview.firstElementChild);
+addEventListener('resize',reportCard);
+reportCard();
+</script></body></html>

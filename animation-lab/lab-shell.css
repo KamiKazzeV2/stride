@@ -68,3 +68,33 @@ html {
 @media (max-width: 350px) {
   .lab-module-tabs .lab-module-tab { font-size: .85rem; }
 }
+
+.lab-module-tabs:has(#lab-tab-cartes) {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.lab-card-hint {margin:.3rem 0 .75rem;line-height:1.35}
+.lab-card-select,.lab-card-progress,.lab-card-shortcuts,.lab-card-nav,#lab-card-percent {
+  width:min(100%,393px);
+  margin-inline:auto;
+}
+.lab-card-select {display:grid;gap:.3rem;font-size:.88rem}
+.lab-card-select select {min-height:44px;font-size:16px}
+.lab-card-window {
+  height:198px;
+  width:min(100vw,393px);
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  overflow:hidden;
+  margin:.45rem 0;
+}
+.lab-card-frame {border:0;width:100%;display:block;pointer-events:none}
+.lab-card-progress {display:flex;justify-content:space-between;font-size:.9rem}
+#lab-card-value {font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+#lab-card-percent {display:block;min-height:44px;accent-color:var(--accent)}
+.lab-card-shortcuts,.lab-card-nav {display:grid;gap:.4rem;margin-bottom:.6rem}
+.lab-card-shortcuts {grid-template-columns:repeat(4,minmax(0,1fr))}
+.lab-card-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+.lab-card-shortcuts button,.lab-card-nav button {min-height:44px;padding:.45rem .25rem}
+.lab-card-shortcuts button[aria-pressed="true"] {border-color:var(--accent);color:var(--accent)}
+body:has(#lab-tab-cartes[aria-selected="true"]) #labInstallHelp {display:none}

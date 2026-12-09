@@ -9,6 +9,7 @@
   const modules = [
     { key: 'animations', label: 'Animations', panel: 'labAnimations' },
     { key: 'avatars', label: 'Évolution des avatars', panel: 'labAvatars', mount: mountAvatars },
+    { key: 'cartes', label: 'Cartes d’accueil', panel: 'labHomeCards', mount: mountHomeCards },
   ].map(module => ({ ...module, element: document.getElementById(module.panel) }));
   if (modules.some(module => !module.element)) return;
 
@@ -41,7 +42,8 @@
   nav.append(tabs);
   const avatarLink=new URLSearchParams(location.search).get('avatar');
   const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
-  activate(openAvatar ? 1 : 0);
+  const openCards = new URLSearchParams(location.search).get('atelier') === 'cartes';
+  activate(modules.findIndex(module => module.key === (openCards ? 'cartes' : openAvatar ? 'avatars' : 'animations')));
 
   function activate(selected) {
     for (const [index, module] of modules.entries()) {
@@ -70,6 +72,80 @@
     // Enter/Space activate the focused native button; arrow keys only move focus.
     for (const [i, module] of modules.entries()) module.button.tabIndex = i === next ? 0 : -1;
     modules[next].button.focus();
+  }
+
+  function mountHomeCards(panel) {
+    panel.innerHTML = `<div class="lab-avatar-intro"><h2>Cartes d’accueil</h2><small id="lab-card-version"></small></div>
+      <p class="muted lab-card-hint">Le vrai rendu de « Ton parcours », sans créer de profil ni faire de séance.</p>
+      <label class="lab-card-select">Personnage<select id="lab-card-character"></select></label>
+      <div class="lab-card-window" aria-busy="true">
+        <iframe title="Carte Ton parcours de STRIDE" class="lab-card-frame" tabindex="-1"></iframe>
+      </div>
+      <p class="lab-avatar-notice" id="lab-card-status" role="status" hidden></p>
+      <label class="lab-card-progress" for="lab-card-percent"><span>Transformation</span><output id="lab-card-value" for="lab-card-percent">100 %</output></label>
+      <input id="lab-card-percent" type="range" min="0" max="100" step="1" value="100">
+      <div class="lab-card-shortcuts" aria-label="Étapes de la transformation">
+        <button type="button" data-percent="0">0 %</button><button type="button" data-percent="40">40 %</button>
+        <button type="button" data-percent="80">80 %</button><button type="button" data-percent="100">100 %</button>
+      </div>
+      <div class="lab-card-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>`;
+    const q = selector => panel.querySelector(selector);
+    const select = q('select'), frame = q('iframe'), viewport = q('.lab-card-window'),
+      slider = q('input'), output = q('output'), status = q('#lab-card-status');
+    const themes = [
+      ['green','Émeraude'],['purple','Améthyste'],['blue','Saphir'],['pink','Quartz rose'],['yellow','Or'],
+      ['orange','Ambre'],['red','Rubis'],['obsidienne','Obsidienne'],['opale','Opale'],['spectrolite','Spectrolite'],
+    ];
+    for (const [theme,name] of themes) {
+      select.add(new Option(name+' · Homme', theme+'/male'));
+      select.add(new Option(name+' · Femme', theme+'/female'));
+    }
+    let ready = false;
+    const setFrameHeight = () => {
+      const narrow = matchMedia('(max-width: 600px)').matches;
+      frame.style.height = (narrow ? Math.min(852, Math.max(360, innerHeight)) : 852) + 'px';
+    };
+    const sync = () => {
+      const [theme,character] = select.value.split('/');
+      const percent = Number(slider.value);
+      output.value = percent + ' %';
+      slider.setAttribute('aria-valuetext', output.value);
+      for (const b of panel.querySelectorAll('[data-percent]')) b.setAttribute('aria-pressed',String(Number(b.dataset.percent)===percent));
+      if (ready) frame.contentWindow.postMessage({type:'stride-lab-card-set',theme,character,percent}, location.origin);
+    };
+    addEventListener('message', ({origin,source,data}) => {
+      if (origin!==location.origin || source!==frame.contentWindow || data?.type!=='stride-lab-card-measured') return;
+      if (!Number.isInteger(data.height) || data.height<60 || data.height>270) return;
+      const first = !ready;
+      ready = true;
+      status.hidden = true;
+      viewport.setAttribute('aria-busy','false');
+      viewport.style.height = data.height+'px';
+      q('#lab-card-version').textContent = 'Démo V'+data.version;
+      if (first) sync();
+    });
+    frame.addEventListener('load', () => {
+      if (!ready) setTimeout(() => {
+        if (ready) return;
+        viewport.setAttribute('aria-busy','false');
+        status.textContent = 'L’aperçu n’a pas chargé. Réessaie avec Actualiser.';
+        status.hidden = false;
+      }, 3500);
+    });
+    select.addEventListener('change', sync);
+    slider.addEventListener('input', sync);
+    for (const button of panel.querySelectorAll('[data-percent]')) button.addEventListener('click', () => {
+      slider.value = button.dataset.percent;
+      sync();
+    });
+    for (const button of panel.querySelectorAll('[data-step]')) button.addEventListener('click', () => {
+      select.selectedIndex = (select.selectedIndex + Number(button.dataset.step) + select.length) % select.length;
+      sync();
+    });
+    addEventListener('resize', setFrameHeight);
+    setFrameHeight();
+    sync();
+    frame.src = './home-cards-frame.html';
   }
 
   function mountAvatars(panel) {
