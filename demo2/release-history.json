@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.56",
+  "currentVersion": "1.0.0",
   "entries": [
+    {
+      "version": "1.0.0",
+      "displayVersion": "1.0.0",
+      "summary": [
+        "Le coach Objectifs reconnaît davantage de préparations sportives et de formulations, distingue les priorités des objectifs exclus et demande confirmation avant d’enregistrer. Les garde-fous santé et Junior restent actifs.",
+        "La Démo reste l’environnement de test, séparé des profils, des séances et du catalogue de salles de la version officielle."
+      ]
+    },
     {
       "version": "0.44.56",
       "displayVersion": "0.44.56",
