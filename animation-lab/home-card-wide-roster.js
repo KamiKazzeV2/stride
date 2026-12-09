@@ -17,5 +17,11 @@ window.strideLabWideRoster=Object.freeze({
   }),
   'blue/female':Object.freeze({
     prefix:'saphir-femme-large-',round:true,dragonAt:80
+  }),
+  'pink/male':Object.freeze({
+    prefix:'quartz-homme-large-',round:true,dragonAt:80,bakedDragon:true
+  }),
+  'pink/female':Object.freeze({
+    prefix:'quartz-femme-large-',round:true,dragonAt:80,bakedDragon:true
   })
 });
