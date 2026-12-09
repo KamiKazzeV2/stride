@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.59">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.60">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -187,10 +187,12 @@ function syncFlashes(){
   if(previous)return;
   // Continue the light that touches the source edge, not its rectangular background.
   card.insertAdjacentHTML('beforeend',`<svg class="lab-emerald-flashes" viewBox="0 0 420 424" aria-hidden="true">
-    <defs><linearGradient id="lab-flash" gradientUnits="userSpaceOnUse" x1="-32" y1="0" x2="11" y2="0">
-      <stop stop-color="#57fb8c" stop-opacity="0"/><stop offset=".69" stop-color="#83ffa6" stop-opacity=".8"/><stop offset="1" stop-color="#eaffdc"/>
+    <defs><linearGradient id="lab-flash" gradientUnits="userSpaceOnUse" x1="-76" y1="0" x2="11" y2="0">
+      <stop stop-color="#57fb8c" stop-opacity="0"/><stop offset=".78" stop-color="#83ffa6" stop-opacity=".8"/><stop offset="1" stop-color="#eaffdc"/>
     </linearGradient></defs>
     <g fill="none" stroke="url(#lab-flash)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-76 169 L-57 155 -45 157 -28 140 -14 145 0 128 11 133 M-52 108 L-38 118 -27 111 -18 120 -9 112 6 115 M-43 186 L-30 177 -18 179 -7 166 4 169 16 160" stroke-width="8" opacity=".21"/>
+      <path d="M-76 169 L-57 155 -45 157 -28 140 -14 145 0 128 11 133 M-52 108 L-38 118 -27 111 -18 120 -9 112 6 115 M-43 186 L-30 177 -18 179 -7 166 4 169 16 160" stroke-width="2.1" opacity=".71"/>
       <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="8" opacity=".23"/>
       <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="2.4" opacity=".78"/>
     </g></svg>`);
