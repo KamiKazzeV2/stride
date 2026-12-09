@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:assistdip':{file:'emerald-assistdip-r3.webp',rev:3,width:1536,height:1024,note:"Deux barres parallèles et coussin mobile au milieu, appui des genoux aux deux phases."},
+ 'emerald-h:sledpush':{file:'emerald-sledpush-r2.webp',rev:2,width:1774,height:887,note:"Une main par poignée et aucun pied sur la base du traîneau."},
+ 'emerald-h:dbrow':{file:'emerald-dbrow-r1.webp',rev:1,width:1774,height:887,note:"Main et genou stables sur le banc, tirage de l’haltère vers les côtes."},
+ 'emerald-h:backext':{file:'emerald-backext-r1.webp',rev:1,width:1774,height:887,note:"Les pieds restent calés et le torse remonte de la hanche."},
  'emerald-h:assistpull':{file:'emerald-assistpull-r1.webp',rev:1,width:1536,height:1024,note:"Plateau en appui sous les genoux, barre fixe."},
  'emerald-h:pec':{file:'emerald-pec-r1.webp',rev:1,width:1774,height:887,note:"Vue de face, mains sur les mêmes poignées."},
  'emerald-h:rear':{file:'emerald-rear-r1.webp',rev:1,width:1774,height:887,note:"Poitrine au coussin, ouverture des bras avec appuis stables."},
@@ -33,7 +37,6 @@ const variants={
  'emerald-h:row':{file:'emerald-row-r1.webp',rev:1,width:1774,height:887,note:"Version avec appui poitrine et tour à l’avant, distincte du Low Row."},
  'emerald-h:bike':{file:'emerald-bike-r3.webp',rev:3,note:'Vélo assis : deux positions opposées du pédalage, pas une animation.'},
  'emerald-h:wallpress':{file:'emerald-wallpress-r1.webp',rev:1,width:900,height:1200,note:'Développé wall ball sans lancer : le ballon reste tenu dans les deux positions.'},
- 'emerald-h:assistdip':{file:'emerald-dips-r1.webp',rev:1,note:'Essai de style 3D sur la machine du Guide. Deux prises peu séparées de profil.',labels:['Position haute','Position basse']},
  'emerald-h:press':{file:'emerald-chest-r3.webp',rev:3,note:'R3 : regard dans l’axe, plaques et goupille montent ensemble à la poussée.'},
  'emerald-h:legext':{file:'emerald-legext-r2.webp',rev:2,note:'R2 : les pieds restent dégagés du cadre et le rouleau accompagne les tibias.'},
  'amethyst-f:press':{file:'amethyst-chest-r1.webp',rev:1,note:'Essai de déclinaison : regard corrigé, pile de poids à reprendre.'},
