@@ -1,6 +1,14 @@
 {
-  "currentVersion": "0.44.53",
+  "currentVersion": "0.44.54",
   "entries": [
+    {
+      "version": "0.44.54",
+      "displayVersion": "0.44.54",
+      "summary": [
+        "Les 18 avatars validés et leurs dragons sont disponibles dans l’explorateur de la Démo et sur la carte de progression. Une seule pose nette est affichée par pourcentage.",
+        "Obsidienne et Opale ajoutent un vrai thème noir et un vrai thème blanc. Le profil, les séances et la progression restent inchangés."
+      ]
+    },
     {
       "version": "0.44.53",
       "displayVersion": "0.44.53",
