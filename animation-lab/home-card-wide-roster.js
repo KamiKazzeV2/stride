@@ -53,5 +53,11 @@ window.strideLabWideRoster=Object.freeze({
   }),
   'opale/female':Object.freeze({
     prefix:'opale-femme-large-',round:true,dragonAt:80,bakedDragon:true
+  }),
+  'spectrolite/male':Object.freeze({
+    prefix:'spectrolite-homme-large-',round:true,dragonAt:80,bakedDragon:true
+  }),
+  'spectrolite/female':Object.freeze({
+    prefix:'spectrolite-femme-large-',round:true,dragonAt:80,bakedDragon:true
   })
 });
