@@ -10,6 +10,7 @@
     { key: 'animations', label: 'Animations', panel: 'labAnimations' },
     { key: 'avatars', label: 'Évolution des avatars', panel: 'labAvatars', mount: mountAvatars },
     { key: 'cartes', label: 'Cartes d’accueil', panel: 'labHomeCards', mount: mountHomeCards },
+    { key: 'images', label: 'Images d’exercices', panel: 'labExerciseImages', mount: mountExerciseImages },
   ].map(module => ({ ...module, element: document.getElementById(module.panel) }));
   if (modules.some(module => !module.element)) return;
 
@@ -42,8 +43,8 @@
   nav.append(tabs);
   const avatarLink=new URLSearchParams(location.search).get('avatar');
   const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
-  const openCards = new URLSearchParams(location.search).get('atelier') === 'cartes';
-  activate(modules.findIndex(module => module.key === (openCards ? 'cartes' : openAvatar ? 'avatars' : 'animations')));
+  const atelier = new URLSearchParams(location.search).get('atelier');
+  activate(modules.findIndex(module => module.key === (atelier === 'images' || atelier === 'cartes' ? atelier : openAvatar ? 'avatars' : 'animations')));
 
   function activate(selected) {
     for (const [index, module] of modules.entries()) {
@@ -72,6 +73,12 @@
     // Enter/Space activate the focused native button; arrow keys only move focus.
     for (const [i, module] of modules.entries()) module.button.tabIndex = i === next ? 0 : -1;
     modules[next].button.focus();
+  }
+
+  function mountExerciseImages(panel) {
+    import('./exercise-images/review.js?v=1.82').then(module => module.mount(panel)).catch(() => {
+      panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
+    });
   }
 
   function mountHomeCards(panel) {
