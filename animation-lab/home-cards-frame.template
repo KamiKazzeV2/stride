@@ -9,7 +9,7 @@
 @@STYLES@@
 @@LINKS@@
 <link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.64">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.65"></script>
+<script src="../animation-lab/home-card-wide-roster.js?v=1.66"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
