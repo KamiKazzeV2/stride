@@ -11,7 +11,7 @@ src,dst=a.source.resolve(),a.output.resolve()
 if src==dst or src in dst.parents or dst.exists():
     p.error('Choose a new, separate output directory')
 demo_version=(src/'VERSION').read_text().strip()
-version=demo_version
+version=(Path(__file__).with_name("stride-official-version.txt")).read_text().strip()
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
 shutil.copytree(src,dst,ignore=shutil.ignore_patterns('tests','avatars-validation.html'))
@@ -31,7 +31,13 @@ const key=strideStorageKey"""+s[end:]
         "||{'ON AIR Pessac':{absent:[]}}":"||{}",
         "gymAPI('demo_gyms?":"gymAPI('stride_v1_gyms?",
         "gymAPI('demo_equipment?":"gymAPI('stride_v1_equipment?",
-        "await gymAPI('rpc/stride_absence_catalogue').catch(()=>null)":"null",
+        "await gymAPI('rpc/stride_absence_catalogue').catch(()=>null)":"await gymAPI('rpc/stride_v1_catalogue_reviews').catch(()=>null)",
+        "Catalogue commun en lecture. Les modifications restent sur cet appareil. Tes réglages et performances restent personnels.":"Les salles et les équipements publiés sont communs. Ton profil, tes séances et tes performances restent personnels.",
+        "Catalogue commun à jour · modifications sur cet appareil":"Catalogue commun à jour",
+        "Tous les équipements sont présumés disponibles. Le catalogue commun est consultable ici. Tes modifications restent sur cet appareil. Les exercices dépendants sont automatiquement exclus.":"Par défaut, les équipements sont présumés disponibles. Une présence peut être confirmée ; il faut deux signalements pour confirmer une absence dans le catalogue.",
+        "onchange=\"inventoryStatus(":"onchange=\"strideOfficialInventoryStatus(",
+        "+btn('Ajouter une salle',\"document.getElementById('dashsettings').remove();addGym()\")":"+btn('Ajouter une salle',\"document.getElementById('dashsettings').remove();addGym()\")+strideOfficialShareControls()",
+        " strideApplyReportedAbsence(facilities,votes);":" stridePreserveConfirmedAbsence(facilities,rows);\n strideApplyReportedAbsence(facilities,votes);",
         'STRIDE Démo':'STRIDE',
         'Démo actualisée.':'STRIDE actualisé.',
         'stride-demo-last-refresh':'stride-officiel-last-refresh',
@@ -46,26 +52,30 @@ edit('sw.js',lambda s:re.sub(r"const C='[^']+'","const C='stride-officiel-shell-
     .replace("stride-demo-illustrations-v7-1","stride-officiel-illustrations-v7-1")
     .replace("stride-demo-avatars-v1","stride-officiel-avatars-v1"))
 edit('stride-offline-media.js',lambda s:s.replace('stride-demo-illustrations-v7-1','stride-officiel-illustrations-v7-1').replace('la Démo en ligne','STRIDE en ligne'))
-# Never point an official client at the Demo reporting endpoint, even if a future
-# Demo release enables voting. Shared reporting has not been opened in V1.
-edit('stride-gym-reports.js', lambda s:s.replace('rpc/stride_report_equipment_absent','rpc/stride_v1_report_equipment_absent'))
+# Official-only contributions; the Demo keeps its own code and catalogue.
+shutil.copyfile(Path(__file__).with_name('stride-official-catalogue.js'),dst/'stride-gym-reports.js')
 def manifest(s):
     x=json.loads(s)
     x.update(name='STRIDE',short_name='STRIDE',id='./',description='Un pas de plus, à chaque séance.')
     return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 edit('manifest.webmanifest',manifest)
 (dst/'VERSION').write_text(version+'\n')
-release_notes=['Première version officielle de STRIDE, avec un stockage de profils, de programmes et de séances indépendant de la Démo.',
+first_release_notes=['Première version officielle de STRIDE, avec un stockage de profils, de programmes et de séances indépendant de la Démo.',
                'Programmes guidés à la salle et à la maison ; reprise de séance et suivi dans le journal.',
                'Vingt avatars et dix thèmes, dont Spectrolite, avec évolution liée à la progression.',
                'Objectifs : le coach comprend mieux les préparations sportives et les priorités écrites librement, avant confirmation.']
+release_notes=['Catalogue officiel commun : partage de salles et confirmation des équipements par invitation individuelle.',
+               'Le premier signalement d’absence indique « À vérifier » ; deux contributeurs différents confirment l’absence.',
+               'Aucune salle de la Démo ni aucune information de profil n’est publiée.']
 def changelog(s):
     s=re.sub(r'^## V'+re.escape(version)+r'\n.*?(?=^## |\Z)','',s,count=1,flags=re.M|re.S)
-    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+version+'\n'+''.join('- '+x+'\n' for x in release_notes)+'\n## Historique de la Démo',1)
+    s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)
+    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+version+'\n'+''.join('- '+x+'\n' for x in release_notes)+'\n## V1.0.0\n'+''.join('- '+x+'\n' for x in first_release_notes)+'\n## Historique de la Démo',1)
 edit('CHANGELOG.md',changelog)
 def history(s):
     x=json.loads(s);x['currentVersion']=version
-    x['entries']=[r for r in x['entries'] if r['version']!=version]
+    x['entries']=[r for r in x['entries'] if r['version'] not in (version,'1.0.0')]
+    x['entries'].insert(0,{'version':'1.0.0','displayVersion':'1.0.0','summary':first_release_notes})
     x['entries'].insert(0,{'version':version,'displayVersion':version,'summary':release_notes})
     return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 edit('release-history.json',history)
