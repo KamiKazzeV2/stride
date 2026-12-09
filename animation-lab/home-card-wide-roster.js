@@ -4,13 +4,13 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'emeraude-homme-large-',final:'emeraude-homme-carte-large-v1.webp'
   }),
   'green/female':Object.freeze({
-    prefix:'emeraude-femme-large-',round:true,dragonAt:80
+    prefix:'emeraude-femme-large-cadre-',round:true,dragonAt:80,bakedDragon:true
   }),
   'purple/male':Object.freeze({
     prefix:'amethyste-homme-large-',dragonAt:80
   }),
   'purple/female':Object.freeze({
-    prefix:'amethyste-femme-large-',round:true,dragonAt:80
+    prefix:'amethyste-femme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'blue/male':Object.freeze({
     prefix:'saphir-homme-large-',round:true,dragonAt:80,bakedDragon:true
@@ -19,19 +19,19 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'saphir-femme-large-',round:true,dragonAt:80
   }),
   'pink/male':Object.freeze({
-    prefix:'quartz-homme-large-',round:true,dragonAt:80,bakedDragon:true
+    prefix:'quartz-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true
   }),
   'pink/female':Object.freeze({
     prefix:'quartz-femme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'yellow/male':Object.freeze({
-    prefix:'or-homme-large-',round:true,dragonAt:80,bakedDragon:true
+    prefix:'or-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true
   }),
   'yellow/female':Object.freeze({
     prefix:'or-femme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'orange/male':Object.freeze({
-    prefix:'ambre-homme-large-',round:true,dragonAt:80,bakedDragon:true
+    prefix:'ambre-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true
   }),
   'orange/female':Object.freeze({
     prefix:'ambre-femme-large-',revisedPrefix:'ambre-femme-large-bras-',revisedFrom:4,round:true,dragonAt:80,bakedDragon:true
