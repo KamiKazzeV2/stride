@@ -90,3 +90,21 @@
  --edge:linear-gradient(90deg,transparent 11%,#000a 22%,#000 29% 42%,#0009 47%,transparent 53%);
  -webkit-mask-image:var(--edge);mask-image:var(--edge);
 }
+
+/* Frame the portrait and its dragon together without changing home layout height. */
+.routehome .stridepower {container-type:size}
+.routehome .stridepower .powerart,
+.routehome .stridepower > .stride-roster-overlay,
+.routehome .stridepower .stride-power-aura{
+  inset:0 0 0 auto;
+  width:min(62cqw,100cqh);height:100%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 22%);
+  mask-image:linear-gradient(to right,transparent,#000 22%);
+}
+.routehome .stridepower .powerart{
+  object-fit:contain;object-position:right bottom;
+}
+.routehome .stridepower > .stride-roster-overlay > .stride-roster-square,
+.routehome .stridepower .stride-power-aura img{
+  inset:auto 0 0 auto;width:100%;height:auto;transform:none;
+}
