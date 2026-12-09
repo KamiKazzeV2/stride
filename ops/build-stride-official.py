@@ -95,14 +95,24 @@ release_notes=['Catalogue officiel commun : partage de salles et confirmation de
                'Le premier signalement d’absence indique « À vérifier » ; un deuxième signalement confirme l’absence, y compris par la même personne lors d’une autre séance.',
                'Aucune salle de la Démo ni aucune information de profil n’est publiée.',
                'Accueil plus épuré : la version, le bouton Actualiser et son message se trouvent dans À propos.']
+opening_notes=first_release_notes+release_notes
+shared_history=json.loads((src/'release-history.json').read_text())
+current_notes=opening_notes if version=='1.0.0' else next(row['summary'] for row in shared_history['entries'] if row['version']==version)
+if version=='1.0.3':
+    current_notes+=next((row['summary'] for row in shared_history['entries'] if row['version']=='1.0.2'),[])
 def changelog(s):
+    if version!='1.0.0':
+        s=re.sub(r'^## V'+re.escape(version)+r'\n.*?(?=^## |\Z)','',s,count=1,flags=re.M|re.S)
     s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)
-    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+label+'\n'+''.join('- '+x+'\n' for x in first_release_notes+release_notes)+'\n## Historique de la Démo',1)
+    first='' if version=='1.0.0' else '\n## V1.0\n'+''.join('- '+x+'\n' for x in opening_notes)
+    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+label+'\n'+''.join('- '+x+'\n' for x in current_notes)+first+'\n## Historique de la Démo',1)
 edit('CHANGELOG.md',changelog)
 def history(s):
     x=json.loads(s);x['currentVersion']=version
     x['entries']=[r for r in x['entries'] if r['version'] not in (version,'1.0.0')]
-    x['entries'].insert(0,{'version':version,'displayVersion':label,'summary':first_release_notes+release_notes})
+    if version!='1.0.0':
+        x['entries'].insert(next((i for i,r in enumerate(x['entries']) if r['version'].startswith('0.')),len(x['entries'])),{'version':'1.0.0','displayVersion':'1.0','summary':opening_notes})
+    x['entries'].insert(0,{'version':version,'displayVersion':label,'summary':current_notes})
     return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 edit('release-history.json',history)
 if a.icon:

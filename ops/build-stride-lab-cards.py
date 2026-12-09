@@ -27,3 +27,16 @@ markers = dict(VERSION=version, STYLES=styles, LINKS=links, SCRIPTS=scripts,
 out = re.sub(r'@@([A-Z_]+)@@', lambda m: markers[m[1]], template)
 (lab / 'home-cards-frame.html').write_text(out)
 (lab / 'home-cards-frame.template').unlink()
+
+# The shared app art is a release snapshot of the approved Lab, not a
+# reference to the changing preview. Build it alongside the Lab from Git.
+if (demo / 'stride-home-card-roster.js').is_file():
+    import os
+    import subprocess
+    repo = Path(__file__).resolve().parents[1]
+    approved = os.getenv('STRIDE_LOCAL_APPROVED_ART_REF', '7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5')
+    git = ['git', '-C', str(repo)]
+    if subprocess.run(git + ['cat-file', '-e', f'{approved}^{{commit}}'], capture_output=True).returncode:
+        subprocess.run(git + ['fetch', '--no-tags', '--depth=1', 'origin', approved], check=True)
+    subprocess.run(['node', str(repo / 'ops/build-stride-home-card-art.cjs'),
+                    str(repo), str(demo.resolve().parent), approved], check=True)
