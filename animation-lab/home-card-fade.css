@@ -104,3 +104,11 @@
 .routehome .stridepower[data-wide-art="ready"] :is(.powertag,.powersub,.powerstage) {
   text-shadow:0 1px 5px #06120b,0 1px 10px #06120b;
 }
+
+/* Sweep across the visible fill, not across the whole card. At 100% the
+   original glyph anchors still apply, with the illustration above the fill. */
+.routehome .stridepower[data-fade="cutout"][data-wide-meter] .powerfill {
+  --from:calc(var(--meter-fade-from,29%) * var(--lab-meter-progress,0));
+  --to:calc(var(--meter-fade-to,45%) * var(--lab-meter-progress,0));
+}
+.routehome .stridepower[data-wide-meter] .poweredge {display:none}

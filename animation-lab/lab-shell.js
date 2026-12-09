@@ -155,7 +155,7 @@
     addEventListener('resize', setFrameHeight);
     setFrameHeight();
     sync();
-    frame.src = './home-cards-frame.html?lab=1.63';
+    frame.src = './home-cards-frame.html?lab=1.64';
   }
 
   function mountAvatars(panel) {
