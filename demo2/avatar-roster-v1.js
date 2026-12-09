@@ -10,6 +10,11 @@ window.strideAvatarRoster=(()=>{
  const whiteM=m+'opale-homme/perle',whiteF=m+'opale-femme/perle',blueF='saphir-pilot';
  const male=[webp(blackM+'/emeraude-dragon-100'),webp(blackM+'/dragon-neck')];
  const female=[webp(blackF+'/amethyste-dragon'),webp(blackF+'/amethyste-neck')];
+ function prism(sex){
+  const dir=m+'spectrolite-'+sex;
+  const still=i=>(i<=5?'repos-':i===11&&sex==='femme'?'focus-':i>=9?'ultime-':'')+'f'+i;
+  return {frames:stages(dir,still),type:'spectral-'+sex,dragon:['dragon.svg','collier.svg'].map(x=>base+dir+'/'+x)};
+ }
  const byAvatar={
   green:{female:effects('emeraude-femme-pilot')},
   purple:{male:effects('amethyste-homme-pilot'),female:{type:'amethyst',dragon:[webp('amethyste-aura-v2')]}},
@@ -26,6 +31,7 @@ window.strideAvatarRoster=(()=>{
    male:{frames:stages(whiteM,i=>(i>=9?'blanc-':'')+'f'+i),type:'opal-male',dragon:male},
    female:{frames:stages(whiteF,i=>'nacre-f'+i),type:'opal-female',dragon:female},
   },
+  spectrolite:{male:prism('homme'),female:prism('femme')},
  };
  const kind=(t,c)=>byAvatar[t]?.[c]||{};
  function frames(t,c,legacy){
@@ -60,9 +66,13 @@ window.strideAvatarRoster=(()=>{
   const a=[];
   if(dragon){
    const mono=type.startsWith('obsidian-')||type.startsWith('opal-');
-   const start=mono?77:80, rise=ease((p-start)/(100-start));
+   const spectral=type.startsWith('spectral-');
+   const start=(mono||spectral)?77:80, rise=ease((p-start)/(100-start));
    if(type==='sapphire-female'){
     if(p>80&&p<100)a.push({src:dragon[0],mode:'sapphire-clean',opacity:ease((p-80)/10)},{src:dragon[1],mode:'sapphire-lit',opacity:rise});
+   }else if(spectral&&rise){
+    a.push({mode:type+'-focus',opacity:rise});
+    a.push({src:dragon[1],mode:type+'-neck',opacity:.97*rise},{src:dragon[0],mode:type+'-dragon',opacity:.97*rise});
    }else if(mono&&rise){
     const opacity=rise*(type==='obsidian-male'?.92:.9);
     a.push({src:dragon[1],mode:type+'-neck',opacity},{src:dragon[0],mode:type+'-dragon',opacity});
@@ -74,6 +84,11 @@ window.strideAvatarRoster=(()=>{
    const at=Math.max(0,p*11/100-7),i=Math.floor(at),j=Math.min(4,i+1),f=at-i;
    const x=spots[i][0]+(spots[j][0]-spots[i][0])*f,y=spots[i][1]+(spots[j][1]-spots[i][1])*f;
    a.push({mode:'obsidian-eye',opacity:power,x,y});
+  }
+  if(t==='spectrolite'&&p>88){
+   const positions=c==='male'?[[168.3,44.1],[169.7,44.7]]:[[165.2,53.0],[165.8,51.7]];
+   const [x,y]=positions[Math.round(p*11/100)===11?1:0];
+   a.push({mode:c==='female'?'spectral-eye-femme':'spectral-eye-homme',opacity:ease((p-88)/12),x,y});
   }
   return a;
  }

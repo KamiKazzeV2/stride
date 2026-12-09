@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V0.44.55
+- Spectrolite Homme et Femme rejoignent les 18 autres avatars : cheveux et tenue multicolores dès le départ, bras relâchés, poings levés vers 40 %, yeux blancs et dragons irisés à pleine puissance.
+- Le thème Spectrolite habille la Démo : commandes et cartes colorées, dégradé sur les actions principales et la progression. Les profils et les programmes sont conservés.
+
 ## V0.44.54
 - Les 18 avatars validés et leurs dragons sont disponibles dans l’explorateur de la Démo et sur la carte de progression. Une seule pose nette est affichée par pourcentage.
 - Obsidienne et Opale ajoutent un vrai thème noir et un vrai thème blanc. Le profil, les séances et la progression restent inchangés.
