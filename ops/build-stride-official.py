@@ -13,7 +13,7 @@ if src==dst or src in dst.parents or dst.exists():
     p.error('Choose a new, separate output directory')
 demo_version=(src/'VERSION').read_text().strip()
 version=(Path(__file__).with_name("stride-official-version.txt")).read_text().strip()
-cache_revision="catalogue-5"
+cache_revision="catalogue-5-accueil-1"
 label="1.0" if version=="1.0.0" else version
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
@@ -40,8 +40,40 @@ const key=strideStorageKey"""+s[end:]
         "try{localStorage.removeItem('stride-youtube-api-key')}catch(e){}":'',
         'Actualiser la démo':'Actualiser STRIDE',
     }.items(): s=s.replace(old,new)
-    assert s.count('esc(strideBuildVersion())')==2
-    return s.replace('esc(strideBuildVersion())','esc('+json.dumps(label)+')')
+    # The Demo always exposes release controls at home. In the official build
+    # they belong only to About, including the refresh result.
+    s,n=re.subn(r'<div class="stride-home-build"><small id="strideHomeRefreshStatus".*?</small></div>', '',s,count=1)
+    assert n==1, 'Expected one Demo version badge'
+    s,n=re.subn(r'<button type="button" class="stride-home-refresh".*?</button>', '',s,count=1)
+    assert n==1, 'Expected one Demo refresh button'
+    s=s.replace('const refreshMessage=strideHomeRefreshMessage();','')
+    s=s.replace("getElementById('strideHomeRefreshStatus')","getElementById('strideAboutRefreshStatus')")
+    start=s.index('function routeAbout(){')
+    end=s.index('function routeBackup(){',start)
+    about="""function routeAbout(){
+ const other=document.getElementById('strideAbout');if(other?.open)return;
+ const dlg=document.createElement('dialog');dlg.id='strideAbout';
+ dlg.innerHTML='<h2>À propos de STRIDE</h2><p>Version V'+esc(OFFICIAL_LABEL)+'</p><p>Les données personnelles sont conservées sur cet appareil. Le catalogue des salles est partagé.</p>'+btn('Fermer',"this.closest('dialog').close()",true);
+ const close=dlg.querySelector('button');
+ window.strideMountReleaseHistory?.(dlg);
+ const update=document.createElement('button');update.type='button';update.textContent='Actualiser';update.onclick=()=>strideRefreshDemo(update);
+ const status=document.createElement('p');status.id='strideAboutRefreshStatus';status.setAttribute('role','status');
+ status.textContent=strideHomeRefreshMessage();status.hidden=!status.textContent;
+ close.before(update,status);
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+ document.body.append(dlg);dlg.showModal();
+}
+"""
+    s=s[:start]+about.replace('OFFICIAL_LABEL',json.dumps(label))+s[end:]
+    marker="bootProfile();syncGyms();if('serviceWorker'in navigator)"
+    assert s.count(marker)==1, 'Startup hook missing'
+    reopen="""bootProfile();syncGyms();
+try{
+ const refresh=JSON.parse(sessionStorage.getItem('stride-officiel-last-refresh')||'null');
+ if(refresh&&refresh.token===new URL(location.href).searchParams.get('v'))setTimeout(routeAbout,0);
+}catch{}
+if('serviceWorker'in navigator)"""
+    return s.replace(marker,reopen)
 edit('index.html',index)
 edit('sw.js',lambda s:re.sub(r"const C='[^']+'","const C='stride-officiel-shell-v"+version+'-'+cache_revision+"'",s,count=1)
     .replace("startsWith('coach-demo2-')","startsWith('stride-officiel-shell-')")
@@ -61,7 +93,8 @@ first_release_notes=['Première version officielle de STRIDE, avec un stockage d
                'Objectifs : le coach comprend mieux les préparations sportives et les priorités écrites librement, avant confirmation.']
 release_notes=['Catalogue officiel commun : partage de salles et confirmation des équipements sans compte ni code.',
                'Le premier signalement d’absence indique « À vérifier » ; un deuxième signalement confirme l’absence, y compris par la même personne lors d’une autre séance.',
-               'Aucune salle de la Démo ni aucune information de profil n’est publiée.']
+               'Aucune salle de la Démo ni aucune information de profil n’est publiée.',
+               'Accueil plus épuré : la version, le bouton Actualiser et son message se trouvent dans À propos.']
 def changelog(s):
     s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)
     return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+label+'\n'+''.join('- '+x+'\n' for x in first_release_notes+release_notes)+'\n## Historique de la Démo',1)

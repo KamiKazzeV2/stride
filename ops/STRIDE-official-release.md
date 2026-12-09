@@ -10,3 +10,5 @@
 
 - GitHub Pages génère le même comportement pour les deux éditions via `ops/stride_catalogue_build.py` et le même client catalogue. Seuls les points d’accès et l’identifiant local changent ; le déploiement s’arrête si les deux variantes divergent.
 - Le SQL Démo se génère avec `python3 ops/build-stride-demo-catalogue.py --sql`. Il applique la même règle à `demo_gyms` et `demo_equipment` et isole les signalements dans un schéma privé dédié. Rien n’est copié entre les deux environnements.
+
+- Convention d’affichage : la Démo conserve le numéro, Actualiser et son état à l’accueil ; l’officielle les affiche uniquement dans « À propos ». Le script de publication applique la convention à chaque nouvelle version.
