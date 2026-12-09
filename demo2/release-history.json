@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.1",
+  "currentVersion": "1.0.2",
   "entries": [
+    {
+      "version": "1.0.2",
+      "displayVersion": "1.0.2",
+      "summary": [
+        "Vidéos guidées : le coach alterne les vidéos principales compatibles entre les séances, privilégie celles qui n’ont pas été proposées récemment et ne répète une vidéo faute d’alternative que si elle convient toujours. Mon parcours applique la même rotation dans ses aperçus. Les séances déjà lancées, l’historique et les réglages sont conservés."
+      ]
+    },
     {
       "version": "1.0.1",
       "displayVersion": "1.0.1",
