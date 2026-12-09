@@ -30,7 +30,7 @@
     const extraDragon=key=>opalEdition.has(key)||spectral(key);
     const spectralArt=(key,n)=>{
       const fierce=key==='spectrolite-femme'&&n===11;
-      return new URL(key+'/'+(fierce?'rage-':n>=9?'ultime-':'')+'f'+n+'.webp?v='+(fierce?'1.47':n>=9?'1.46':'1.45'),root).href;
+      return new URL(key+'/'+(fierce?'focus-':n>=9?'ultime-':'')+'f'+n+'.webp?v='+(fierce?'1.48':n>=9?'1.46':'1.45'),root).href;
     };
     const opalArt=(key,n)=>new URL(key+'/perle/'+(key==='opale-femme'
       ?'nacre-f'+n+'.webp?v=1.43'+(n<9?'&lumiere=blanche':'')
