@@ -83,3 +83,9 @@
   -webkit-mask-image:var(--under-art-feather);
   mask-image:var(--under-art-feather);
 }
+
+.routehome .stridepower .lab-emerald-flashes {
+  position:absolute;inset:0 0 0 auto;
+  width:min(62cqw,100cqh);height:100%;
+  overflow:visible;pointer-events:none;z-index:-1;
+}

@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.58">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.59">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -79,7 +79,9 @@ function syncCutout(){
   if(!art.complete||!art.naturalWidth||!src||art.getAttribute('src')===null){
     art.style.removeProperty('--art-cutout');return;
   }
-  let matte=mattes.get(src);
+  const emerald=d.theme==='green'&&d.powerCharacter==='male'&&progress===100;
+  const key=emerald?'emerald-finale:'+src:src;
+  let matte=mattes.get(key);
   if(!matte){
     try{
       const scale=168/Math.max(art.naturalWidth,art.naturalHeight);
@@ -134,13 +136,22 @@ function syncCutout(){
           // outlines adjacent to highlights at the uncovered left edge.
           const hold=smooth(.14,.43,x/(w-1));
           const edge=smooth(0,edgeWidth,x);
-          out.data[j+3]=Math.round(255*Math.max(hold,near)*edge);
+          let alpha=Math.max(hold,near)*edge;
+          if(emerald){
+            const u=x/(w-1),v=y/(h-1);
+            // The muzzle touches the left edge in the original. Do not treat
+            // the bright nose and adjacent dark contours as backdrop.
+            const muzzle=(1-smooth(.11,.29,u))*smooth(.08,.135,v)*(1-smooth(.235,.31,v));
+            const rim=smooth(.08,.32,near)*smooth(0,2.1,x);
+            alpha=Math.max(alpha,muzzle*Math.max(.47,rim),rim*(.82-.36*smooth(.37,.60,v)));
+          }
+          out.data[j+3]=Math.round(255*alpha);
         }
       }
       matteContext.putImageData(out,0,0);
       matte='url("'+matteCanvas.toDataURL('image/png')+'")';
       if(mattes.size>=48)mattes.delete(mattes.keys().next().value);
-      mattes.set(src,matte);
+      mattes.set(key,matte);
     }catch{art.style.removeProperty('--art-cutout');return;}
   }
   art.style.setProperty('--art-cutout',matte);
@@ -168,7 +179,23 @@ function syncMeterAnchors(){
   card.style.setProperty('--meter-fade-from',start.toFixed(2)+'px');
   card.style.setProperty('--meter-fade-to',end.toFixed(2)+'px');
 }
-function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();}
+function syncFlashes(){
+  const card=preview.firstElementChild;
+  const enabled=fade==='cutout'&&d.theme==='green'&&d.powerCharacter==='male'&&progress===100;
+  const previous=card.querySelector('.lab-emerald-flashes');
+  if(!enabled){previous?.remove();return;}
+  if(previous)return;
+  // Continue the light that touches the source edge, not its rectangular background.
+  card.insertAdjacentHTML('beforeend',`<svg class="lab-emerald-flashes" viewBox="0 0 420 424" aria-hidden="true">
+    <defs><linearGradient id="lab-flash" gradientUnits="userSpaceOnUse" x1="-32" y1="0" x2="11" y2="0">
+      <stop stop-color="#57fb8c" stop-opacity="0"/><stop offset=".69" stop-color="#83ffa6" stop-opacity=".8"/><stop offset="1" stop-color="#eaffdc"/>
+    </linearGradient></defs>
+    <g fill="none" stroke="url(#lab-flash)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="8" opacity=".23"/>
+      <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="2.4" opacity=".78"/>
+    </g></svg>`);
+}
+function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();syncFlashes();}
 function drawPreview(){
   applyProfileTheme();
   preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);
