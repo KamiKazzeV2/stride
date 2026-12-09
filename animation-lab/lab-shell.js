@@ -44,7 +44,8 @@
   const avatarLink=new URLSearchParams(location.search).get('avatar');
   const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
   const atelier = new URLSearchParams(location.search).get('atelier');
-  activate(modules.findIndex(module => module.key === (atelier === 'images' || atelier === 'cartes' ? atelier : openAvatar ? 'avatars' : 'animations')));
+  const initialWorkshop = modules.some(module => module.key === atelier) ? atelier : openAvatar ? 'avatars' : 'images';
+  activate(modules.findIndex(module => module.key === initialWorkshop));
 
   function activate(selected) {
     for (const [index, module] of modules.entries()) {
@@ -76,7 +77,7 @@
   }
 
   function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.82').then(module => module.mount(panel)).catch(() => {
+    import('./exercise-images/review.js?v=1.83').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
     });
   }

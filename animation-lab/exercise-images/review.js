@@ -14,7 +14,7 @@ export function mount(panel){
  let reviews={};
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=x}catch{}
  panel.innerHTML=`
- <div class="lab-avatar-intro"><h2>Images d’exercices</h2><small>Lab V1.82</small></div>
+ <div class="lab-avatar-intro"><h2>Images d’exercices</h2><small>Lab V1.83</small></div>
  <p class="muted">Les poses du Guide avec les personnages STRIDE. ${catalogue.length} mouvements et variantes du Lab, issus de ${references} fiches. Les animations se valident séparément.</p>
  <div class="img-review-tools">
  <label>Personnage<select data-pick="avatar"></select></label>
