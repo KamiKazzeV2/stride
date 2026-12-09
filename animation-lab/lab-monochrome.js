@@ -28,11 +28,14 @@
     const opalEdition=new Set(['opale-homme','opale-femme']);
     const spectral=key=>key.startsWith('spectrolite-');
     const extraDragon=key=>opalEdition.has(key)||spectral(key);
-    const spectralArt=(key,n)=>new URL(key+'/'+(n>=9?'ultime-':'')+'f'+n+'.webp?v='+(n>=9?'1.46':'1.45'),root).href;
+    const spectralArt=(key,n)=>{
+      const fierce=key==='spectrolite-femme'&&n===11;
+      return new URL(key+'/'+(fierce?'rage-':n>=9?'ultime-':'')+'f'+n+'.webp?v='+(fierce?'1.47':n>=9?'1.46':'1.45'),root).href;
+    };
     const opalArt=(key,n)=>new URL(key+'/perle/'+(key==='opale-femme'
       ?'nacre-f'+n+'.webp?v=1.43'+(n<9?'&lumiere=blanche':'')
       :(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41')),root).href;
-    const spectralDragon=key=>spectral(key)?['dragon.svg','collier.svg'].map(part=>new URL(key+'/'+part+'?v=1.46',root).href):
+    const spectralDragon=key=>spectral(key)?['dragon.svg','collier.svg'].map(part=>new URL(key+'/'+part+'?v='+(key==='spectrolite-femme'&&part==='dragon.svg'?'1.47':'1.46'),root).href):
       key.endsWith('-homme')?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
     const femaleArt=n=>new URL(obsidianWoman+'/rework/'+(n>=9?'impact-':'')+'f'+n+'.webp?v='+(n>=9?'1.43':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
