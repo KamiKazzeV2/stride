@@ -9,6 +9,7 @@
 @@STYLES@@
 @@LINKS@@
 <link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.62">
+<script src="../animation-lab/home-card-wide-roster.js?v=1.63"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -197,29 +198,37 @@ function syncFlashes(){
       <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="2.4" opacity=".78"/>
     </g></svg>`);
 }
-const emeraudeWideDecoded=new Map();
-let warmingEmerald=false;
-const wideAsset=frame=>'../animation-lab/assets/'+(frame===11?'emeraude-homme-carte-large-v1.webp':'emeraude-homme-large-'+String(frame).padStart(2,'0')+'.webp');
-function loadWideFrame(frame){
-  if(emeraudeWideDecoded.has(frame))return emeraudeWideDecoded.get(frame);
+const decodedWide=new Map();
+const warmedWide=new Set();
+const wideAsset=(set,frame)=>'../animation-lab/assets/'+(frame===11&&set.final?set.final:set.prefix+String(frame).padStart(2,'0')+'.webp');
+function loadWideFrame(set,frame){
+  const url=wideAsset(set,frame);
+  if(decodedWide.has(url)){
+    const hit=decodedWide.get(url);decodedWide.delete(url);decodedWide.set(url,hit);return hit;
+  }
   const art=new Image();art.className='lab-wide-art';art.alt='';art.decoding='async';
-  art.src=wideAsset(frame);
-  const decoded=art.decode().then(()=>art,()=>{emeraudeWideDecoded.delete(frame);return null});
-  emeraudeWideDecoded.set(frame,decoded);
+  art.src=url;
+  const decoded=art.decode().then(()=>art,()=>{decodedWide.delete(url);return null});
+  decodedWide.set(url,decoded);
+  while(decodedWide.size>24)decodedWide.delete(decodedWide.keys().next().value);
   return decoded;
 }
 function syncWideArt(){
   const card=preview.firstElementChild;
-  const enabled=wide&&d.theme==='green'&&d.powerCharacter==='male';
+  const id=d.theme+'/'+d.powerCharacter, roster=window.strideLabWideRoster;
+  const set=roster&&Object.hasOwn(roster,id)?roster[id]:null;
+  const enabled=wide&&!!set;
   const visible=card.querySelector('.lab-wide-art');
   if(!enabled){
     delete card.dataset.wideArt;delete card.dataset.wideRequested;delete card.dataset.wideFrame;
     visible?.remove();return;
   }
-  const frame=Math.floor(11*progress/100),key=String(frame);
+  const level=11*progress/100;
+  const ceiling=Number.isFinite(set.dragonAt)&&progress<set.dragonAt?8:10;
+  const frame=progress===100?11:Math.min(ceiling,set.round?Math.round(level):Math.floor(level)),key=String(frame);
   if(card.dataset.wideRequested===key)return;
   card.dataset.wideRequested=key;
-  loadWideFrame(frame).then(art=>{
+  loadWideFrame(set,frame).then(art=>{
     if(!card.isConnected||card.dataset.wideRequested!==key)return;
     if(!art){delete card.dataset.wideRequested;return;}
     const current=card.querySelector('.lab-wide-art');
@@ -228,11 +237,12 @@ function syncWideArt(){
     card.dataset.wideArt='ready';card.dataset.wideFrame=key;
     syncFlashes();
   });
-  if(!warmingEmerald){
-    warmingEmerald=true;
+  if(!warmedWide.has(id)){
+    warmedWide.add(id);
     const queue=[frame+1,frame-1,0,4,8,11,1,2,3,5,6,7,9,10].filter(i=>i>=0&&i<=11);
-    const warm=()=>{const next=queue.shift();if(next===undefined)return;loadWideFrame(next).finally(()=>setTimeout(warm,65));};
-    (window.requestIdleCallback||setTimeout)(warm);
+    const warm=()=>{const next=queue.shift();if(next===undefined)return;
+      if(!card.isConnected||!wide){warmedWide.delete(id);return;}loadWideFrame(set,next).finally(()=>setTimeout(warm,65));};
+    if(window.requestIdleCallback)window.requestIdleCallback(warm);else setTimeout(warm,30);
   }
 }
 function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();syncWideArt();syncFlashes();}

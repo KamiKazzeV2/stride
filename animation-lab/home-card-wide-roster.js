@@ -1,0 +1,9 @@
+/* Only complete, checked sets appear in this registry. Kept apart from app profiles. */
+window.strideLabWideRoster=Object.freeze({
+  'green/male':Object.freeze({
+    prefix:'emeraude-homme-large-',final:'emeraude-homme-carte-large-v1.webp'
+  }),
+  'green/female':Object.freeze({
+    prefix:'emeraude-femme-large-',round:true,dragonAt:80
+  })
+});

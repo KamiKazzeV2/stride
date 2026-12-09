@@ -101,7 +101,10 @@
       select.add(new Option(name+' · Homme', theme+'/male'));
       select.add(new Option(name+' · Femme', theme+'/female'));
     }
-    if(new URLSearchParams(location.search).get("format")==="large") fade.value="wide";
+    const query=new URLSearchParams(location.search);
+    const chosen=query.get("perso");
+    if(chosen&&Array.from(select.options).some(option=>option.value===chosen))select.value=chosen;
+    if(query.get("format")==="large") fade.value="wide";
     let ready = false;
     const setFrameHeight = () => {
       const narrow = matchMedia('(max-width: 600px)').matches;
@@ -111,7 +114,7 @@
       const [theme,character] = select.value.split('/');
       const percent = Number(slider.value);
       const wideOption=fade.querySelector('[value="wide"]');
-      const available=theme==='green'&&character==='male';
+      const available=Object.hasOwn(window.strideLabWideRoster||{},select.value);
       wideOption.disabled=!available;
       if(!available&&fade.value==='wide')fade.value='cutout';
       output.value = percent + ' %';
@@ -152,7 +155,7 @@
     addEventListener('resize', setFrameHeight);
     setFrameHeight();
     sync();
-    frame.src = './home-cards-frame.html?lab=1.62';
+    frame.src = './home-cards-frame.html?lab=1.63';
   }
 
   function mountAvatars(panel) {
