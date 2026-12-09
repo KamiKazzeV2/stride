@@ -63,3 +63,20 @@
   -webkit-mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
   mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
 }
+
+/* With a true transparent contour, the back layer can continue farther
+   into the artwork without painting over its opaque pixels. */
+.routehome .stridepower[data-fade="cutout"] .powerfill {
+  --under-art-feather:linear-gradient(90deg,
+    #000 0% calc(var(--art-start) - 38cqh),
+    rgb(0 0 0 / 89%) calc(var(--art-start) - 26cqh),
+    rgb(0 0 0 / 73%) calc(var(--art-start) - 13cqh),
+    rgb(0 0 0 / 62%) var(--art-start),
+    rgb(0 0 0 / 53%) calc(var(--art-start) + 10cqh),
+    rgb(0 0 0 / 40%) calc(var(--art-start) + 20cqh),
+    rgb(0 0 0 / 24%) calc(var(--art-start) + 32cqh),
+    rgb(0 0 0 / 9%) calc(var(--art-start) + 46cqh),
+    transparent calc(var(--art-start) + 62cqh));
+  -webkit-mask-image:var(--under-art-feather);
+  mask-image:var(--under-art-feather);
+}
