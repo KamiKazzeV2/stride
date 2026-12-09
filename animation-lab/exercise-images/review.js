@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:assistpull':{file:'emerald-assistpull-r1.webp',rev:1,width:1536,height:1024,note:"Plateau en appui sous les genoux, barre fixe."},
+ 'emerald-h:pec':{file:'emerald-pec-r1.webp',rev:1,width:1774,height:887,note:"Vue de face, mains sur les mêmes poignées."},
+ 'emerald-h:rear':{file:'emerald-rear-r1.webp',rev:1,width:1774,height:887,note:"Poitrine au coussin, ouverture des bras avec appuis stables."},
  'emerald-h:kbgoblet':{file:'emerald-kbgoblet-r1.webp',rev:1,width:1536,height:1024,note:"Même kettlebell contre le buste, deux mains et appuis fixes."},
  'emerald-h:dbshoulder':{file:'emerald-dbshoulder-r1.webp',rev:1,width:1536,height:1024,note:"Dos au dossier, mêmes appuis et poids séparés jusqu’en haut."},
  'emerald-h:kbdead':{file:'emerald-kbdead-r2.webp',rev:2,width:1086,height:1448,note:"Charnière de hanches et regard dans l’axe ; même kettlebell près des pieds."},
