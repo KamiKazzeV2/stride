@@ -8,8 +8,8 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.64">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.67"></script>
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.68">
+<script src="../animation-lab/home-card-wide-roster.js?v=1.68"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -222,6 +222,7 @@ function syncWideArt(){
   const id=d.theme+'/'+d.powerCharacter, roster=window.strideLabWideRoster;
   const set=roster&&Object.hasOwn(roster,id)?roster[id]:null;
   const enabled=wide&&!!set;
+  card.toggleAttribute('data-wide-baked-dragon',enabled&&set.bakedDragon===true);
   const visible=card.querySelector('.lab-wide-art');
   if(!enabled){
     delete card.dataset.wideArt;delete card.dataset.wideRequested;delete card.dataset.wideFrame;

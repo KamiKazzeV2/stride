@@ -13,7 +13,7 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'amethyste-femme-large-',round:true,dragonAt:80
   }),
   'blue/male':Object.freeze({
-    prefix:'saphir-homme-large-',round:true,dragonAt:80
+    prefix:'saphir-homme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'blue/female':Object.freeze({
     prefix:'saphir-femme-large-',round:true,dragonAt:80

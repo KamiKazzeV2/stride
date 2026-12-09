@@ -94,6 +94,10 @@
    used on the 100% Émeraude sample once it has decoded. */
 .routehome .stridepower .lab-wide-art {display:none}
 .routehome .stridepower[data-wide-art="ready"] .powerart {visibility:hidden}
+/* This wide series already contains its dragon. Leave the legacy overlay
+   visible in all comparison modes and until the wide art has decoded. */
+.routehome .stridepower[data-wide-art="ready"][data-wide-baked-dragon] .stride-roster-overlay {visibility:hidden}
+
 .routehome .stridepower[data-wide-art="ready"] .lab-wide-art {
   display:block;position:absolute;inset:auto 0 0 auto;
   width:min(82cqw,150cqh);height:100%;
