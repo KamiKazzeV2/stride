@@ -89,3 +89,18 @@
   width:min(62cqw,100cqh);height:100%;
   overflow:visible;pointer-events:none;z-index:-1;
 }
+
+/* Optional landscape image. Separate from the progression fill and only
+   used on the 100% Émeraude sample once it has decoded. */
+.routehome .stridepower .lab-wide-art {display:none}
+.routehome .stridepower[data-wide-art="ready"] .powerart {visibility:hidden}
+.routehome .stridepower[data-wide-art="ready"] .lab-wide-art {
+  display:block;position:absolute;inset:auto 0 0 auto;
+  width:min(82cqw,150cqh);height:100%;
+  object-fit:contain;object-position:right bottom;z-index:-1;
+  --wide-edge:linear-gradient(90deg,transparent 1%,#0004 10%,#000d 20%,#000 29%);
+  -webkit-mask-image:var(--wide-edge);mask-image:var(--wide-edge);
+}
+.routehome .stridepower[data-wide-art="ready"] :is(.powertag,.powersub,.powerstage) {
+  text-shadow:0 1px 5px #06120b,0 1px 10px #06120b;
+}

@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.60">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.61">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -24,7 +24,7 @@ const d={theme:'green',powerCharacter:'male'};
 const preview=document.querySelector('#previewCard');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 @@CARD_SOURCE@@
-let progress=100, fade='cutout';
+let progress=100, fade='cutout', wide=false;
 const edgeSample=document.createElement('canvas');
 edgeSample.width=12;edgeSample.height=35;
 const edgeContext=edgeSample.getContext('2d',{willReadFrequently:true});
@@ -181,7 +181,7 @@ function syncMeterAnchors(){
 }
 function syncFlashes(){
   const card=preview.firstElementChild;
-  const enabled=fade==='cutout'&&d.theme==='green'&&d.powerCharacter==='male'&&progress===100;
+  const enabled=!preview.firstElementChild.hasAttribute('data-wide-art')&&fade==='cutout'&&d.theme==='green'&&d.powerCharacter==='male'&&progress===100;
   const previous=card.querySelector('.lab-emerald-flashes');
   if(!enabled){previous?.remove();return;}
   if(previous)return;
@@ -197,7 +197,20 @@ function syncFlashes(){
       <path d="M-31 245 L-19 260 -22 272 -8 277 2 290 12 300 M-14 239 L-8 255 -11 266 -8 277 M-24 304 L-14 312 -13 321 0 327 9 341" stroke-width="2.4" opacity=".78"/>
     </g></svg>`);
 }
-function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();syncFlashes();}
+function syncWideArt(){
+  const card=preview.firstElementChild;
+  const enabled=wide&&progress===100&&d.theme==='green'&&d.powerCharacter==='male';
+  let art=card.querySelector('.lab-wide-art');
+  if(!enabled){delete card.dataset.wideArt;art?.remove();return;}
+  if(art){if(art.complete&&art.naturalWidth)card.dataset.wideArt='ready';return;}
+  art=document.createElement('img');
+  art.className='lab-wide-art';art.alt='';art.decoding='async';
+  art.addEventListener('load',syncEffects,{once:true});
+  art.src='../animation-lab/assets/emeraude-homme-carte-large-v1.webp';
+  card.insertBefore(art,card.querySelector('.powerart'));
+  if(art.complete&&art.naturalWidth)card.dataset.wideArt='ready';
+}
+function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();syncWideArt();syncFlashes();}
 function drawPreview(){
   applyProfileTheme();
   preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);
@@ -214,6 +227,7 @@ addEventListener('message',({origin,source,data})=>{
   const changed=theme!==d.theme||character!==d.powerCharacter;
   Object.assign(d,{theme,powerCharacter:character});
   progress=percent;
+  wide=data.fade==='wide';
   fade=['original','soft','backdrop','cross','cutout'].includes(data.fade)?data.fade:'cutout';
   if(changed)drawPreview();
   else {

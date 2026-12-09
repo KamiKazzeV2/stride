@@ -88,7 +88,7 @@
         <button type="button" data-percent="0">0 %</button><button type="button" data-percent="40">40 %</button>
         <button type="button" data-percent="80">80 %</button><button type="button" data-percent="100">100 %</button>
       </div>
-      <label class="lab-card-fade">Jonction avec l’image <select id="lab-card-fade"><option value="cutout">Contour transparent</option><option value="cross">Fondu croisé</option><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
+      <label class="lab-card-fade">Jonction avec l’image <select id="lab-card-fade"><option value="cutout">Contour transparent</option><option value="wide">Format large</option><option value="cross">Fondu croisé</option><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
       <div class="lab-card-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>`;
     const q = selector => panel.querySelector(selector);
     const select = q('#lab-card-character'), frame = q('iframe'), viewport = q('.lab-card-window'),
@@ -101,6 +101,7 @@
       select.add(new Option(name+' · Homme', theme+'/male'));
       select.add(new Option(name+' · Femme', theme+'/female'));
     }
+    if(new URLSearchParams(location.search).get("format")==="large") fade.value="wide";
     let ready = false;
     const setFrameHeight = () => {
       const narrow = matchMedia('(max-width: 600px)').matches;
@@ -109,6 +110,10 @@
     const sync = () => {
       const [theme,character] = select.value.split('/');
       const percent = Number(slider.value);
+      const wideOption=fade.querySelector('[value="wide"]');
+      const available=theme==='green'&&character==='male';
+      wideOption.disabled=!available;
+      if(!available&&fade.value==='wide')fade.value='cutout';
       output.value = percent + ' %';
       slider.setAttribute('aria-valuetext', output.value);
       for (const b of panel.querySelectorAll('[data-percent]')) b.setAttribute('aria-pressed',String(Number(b.dataset.percent)===percent));
@@ -147,7 +152,7 @@
     addEventListener('resize', setFrameHeight);
     setFrameHeight();
     sync();
-    frame.src = './home-cards-frame.html?lab=1.60';
+    frame.src = './home-cards-frame.html?lab=1.61';
   }
 
   function mountAvatars(panel) {
