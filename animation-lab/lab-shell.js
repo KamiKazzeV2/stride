@@ -40,7 +40,7 @@
 
   nav.append(tabs);
   const avatarLink=new URLSearchParams(location.search).get('avatar');
-  const openAvatar=/^(?:(?:obsidienne|opale)-(?:homme|femme)|rubis-homme)$/.test(avatarLink||'');
+  const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
   activate(openAvatar ? 1 : 0);
 
   function activate(selected) {
@@ -123,7 +123,7 @@
     const rows = [...controls.querySelectorAll('.buttons')];
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('./lab-avatar-compact.css?v=1.44', location.href).href;
+    style.href = new URL('./lab-avatar-compact.css?v=1.45', location.href).href;
     style.addEventListener('load', () => {
       doc.documentElement.classList.add('lab-avatar-compact');
       controls.dataset.compact = 'true';
@@ -190,7 +190,7 @@
         const theme=doc.getElementById('theme');
         theme.value=avatarLink==='rubis-homme'?'red':avatarLink.split('-')[0];
         theme.dispatchEvent(new Event('change'));
-        doc.getElementById(avatarLink.endsWith('-femme')?'female':'male')?.click();
+        doc.getElementById(avatarLink==='spectrolite'?'all':avatarLink.endsWith('-femme')?'female':'male')?.click();
         slider.value=new URLSearchParams(location.search).get('etat')==='100'?100:0;
         slider.dispatchEvent(new Event('input',{bubbles:true}));
       }

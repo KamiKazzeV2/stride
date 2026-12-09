@@ -2,7 +2,8 @@
   'use strict';
   const families=[
     {key:'obsidienne',name:'Obsidienne',power:'#bfc6d1',bg:'#1c1e22',border:'#6e7788'},
-    {key:'opale',name:'Opale',power:'#5f5561',bg:'#fffdf8',border:'#746b78'}
+    {key:'opale',name:'Opale',power:'#5f5561',bg:'#fffdf8',border:'#746b78'},
+    {key:'spectrolite',name:'Spectrolite',power:'#93dff7',bg:'#141b2a',border:'#675290'}
   ];
   // Émeraude Homme has its dragon painted into the last two portraits.
   // Match its first clearly visible anchor (10/11) and final full-power
@@ -25,10 +26,14 @@
     const obsidianMan='obsidienne-homme';
     const obsidianWoman='obsidienne-femme';
     const opalEdition=new Set(['opale-homme','opale-femme']);
+    const spectral=key=>key.startsWith('spectrolite-');
+    const extraDragon=key=>opalEdition.has(key)||spectral(key);
+    const spectralArt=(key,n)=>new URL(key+'/f'+n+'.webp?v=1.45',root).href;
     const opalArt=(key,n)=>new URL(key+'/perle/'+(key==='opale-femme'
       ?'nacre-f'+n+'.webp?v=1.43'+(n<9?'&lumiere=blanche':'')
       :(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41')),root).href;
-    const opalDragon=key=>key==='opale-homme'?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
+    const spectralDragon=key=>spectral(key)?['dragon.svg','collier.svg'].map(part=>new URL(key+'/'+part+'?v=1.45',root).href):
+      key.endsWith('-homme')?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
     const femaleArt=n=>new URL(obsidianWoman+'/rework/'+(n>=9?'impact-':'')+'f'+n+'.webp?v='+(n>=9?'1.43':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
     const femaleBridgeAfter=[8,9,10];
@@ -42,7 +47,7 @@
     const femaleDragon=()=>new URL(obsidianWoman+'/rework/amethyste-dragon.webp?v=1.37',root).href;
     const femaleNeck=()=>new URL(obsidianWoman+'/rework/amethyste-neck.webp?v=1.37',root).href;
     const darkArt=n=>new URL(obsidianMan+'/impact-f'+n+'.webp?v=1.43',root).href;
-    const art=(key,n,black=false)=>opalEdition.has(key)?opalArt(key,n):key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
+    const art=(key,n,black=false)=>spectral(key)?spectralArt(key,n):opalEdition.has(key)?opalArt(key,n):key===obsidianWoman?femaleArt(n):key===obsidianMan&&n>=8&&black?darkArt(n):new URL(key+'/f'+n+'.webp'+(key===obsidianMan&&n>=8?'?v=1.29':key===obsidianMan?'?v=1.27':revision),root).href;
     const originalDragon=()=>new URL(obsidianMan+'/emeraude-dragon-100.webp?v=1.27',root).href;
     const dragonNeck=()=>new URL(obsidianMan+'/dragon-neck.webp?v=1.31',root).href;
     for(const f of families) {
@@ -52,7 +57,7 @@
     const label=doc.createElement('label'), enabled=doc.createElement('input');
     label.className='avatar-show-stages';
     enabled.type='checkbox'; enabled.checked=true;
-    label.append(enabled,' Dragons Obsidienne et Opale');
+    label.append(enabled,' Dragons Obsidienne, Opale et Spectrolite');
     options.append(label);
     const auraLabel=doc.createElement('label'), darkAura=doc.createElement('input');
     auraLabel.className='avatar-show-stages';
@@ -64,7 +69,7 @@
     function preload(key){
       if(cache.has(key)) return;
       cache.add(key);
-      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck(),...femaleBridgeAfter.map(femaleBridgeArt)]:opalEdition.has(key)?opalDragon(key):[new URL(key+'/dragon.webp'+revision,root).href])];
+      const urls=[...Array.from({length:12},(_,i)=>art(key,i)),...(key===obsidianMan?[originalDragon(),dragonNeck(),...[8,9,10,11].map(darkArt)]:key===obsidianWoman?[femaleDragon(),femaleNeck(),...femaleBridgeAfter.map(femaleBridgeArt)]:extraDragon(key)?spectralDragon(key):[new URL(key+'/dragon.webp'+revision,root).href])];
       for(const src of urls) new source.Image().src=src;
     }
     function rebuild(){
@@ -92,7 +97,7 @@
           row.style.setProperty('--mono-border',f.border);
           const portrait=doc.createElement('div'); portrait.className='lab-mono-portrait';
           const layers=[['lab-mono-back',f.name+' '+suffix],['lab-mono-next','']];
-          if(key===obsidianMan||key===obsidianWoman||opalEdition.has(key))layers.push(['lab-mono-neck','']);
+          if(key===obsidianMan||key===obsidianWoman||extraDragon(key))layers.push(['lab-mono-neck','']);
           layers.push(['lab-mono-dragon','']);
           for(const [cls,alt] of layers){
             const im=doc.createElement('img'); im.className=cls; im.alt=alt;
@@ -111,7 +116,7 @@
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
-          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'15 poses · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':opalEdition.has(key)?'12 poses · Énergie opale':'12 étapes · Essai';
+          const n=doc.createElement('small');n.textContent=key===obsidianWoman?'15 poses · Aura noire':key===obsidianMan?'12 étapes · Nouvel essai':opalEdition.has(key)?'12 poses · Énergie opale':spectral(key)?'12 poses · Énergie spectrale':'12 étapes · Essai';
           cap.append(b,n);row.append(cap);grid.append(row);
           if(chosen)preload(key);
         }
@@ -129,7 +134,7 @@
         if(key!==obsidianMan)row.style.setProperty('--mono-dragon-focus',String(dragonFade));
         // The large final pose changes must never be shown as two overlapping bodies.
         // Keep the dragon's own opacity curve separate from the portrait.
-        const crispFemale=key===obsidianWoman&&level>=7, crisp=crispFemale||(key===obsidianMan&&darkAura.checked&&level>=8)||opalEdition.has(key), portraitIndex=crisp?Math.round(level):i;
+        const crispFemale=key===obsidianWoman&&level>=7, crisp=crispFemale||(key===obsidianMan&&darkAura.checked&&level>=8)||extraDragon(key), portraitIndex=crisp?Math.round(level):i;
         const srcA=crispFemale?femaleCrispArt(level):art(key,portraitIndex,darkAura.checked), srcB=crisp?srcA:art(key,fade?j:i,darkAura.checked);
         if(a.src!==srcA)a.src=srcA;
         if(b.src!==srcB)b.src=srcB;
@@ -158,10 +163,10 @@
           if(!neck.getAttribute('src'))neck.src=femaleNeck();
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
           row.style.setProperty('--obsidian-dragon-opacity',String(enabled.checked?.90*rise:0));
-        }else if(opalEdition.has(key)){
+        }else if(extraDragon(key)){
           // Existing male/female dragons, rising uniformly from behind the figure.
           const t=Math.max(0,Math.min(1,(progress-77)/23)), rise=t*t*(3-2*t);
-          const neck=row.querySelector('.lab-mono-neck'), [headSrc,neckSrc]=opalDragon(key);
+          const neck=row.querySelector('.lab-mono-neck'), [headSrc,neckSrc]=spectralDragon(key);
           if(!d.getAttribute('src'))d.src=headSrc;
           if(!neck.getAttribute('src'))neck.src=neckSrc;
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
