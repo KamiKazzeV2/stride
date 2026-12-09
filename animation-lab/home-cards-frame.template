@@ -9,7 +9,7 @@
 @@STYLES@@
 @@LINKS@@
 <link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.64">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.63"></script>
+<script src="../animation-lab/home-card-wide-roster.js?v=1.65"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -159,7 +159,7 @@ function syncCutout(){
 }
 function syncMeterAnchors(){
   const card=preview.firstElementChild, label=card.querySelector('.powerpct');
-  const useWideMeter=wide&&d.theme==='green';
+  const useWideMeter=wide&&Object.hasOwn(window.strideLabWideRoster||{},d.theme+'/'+d.powerCharacter);
   card.toggleAttribute('data-wide-meter',useWideMeter);
   if(useWideMeter) card.style.setProperty('--lab-meter-progress',String(progress/100));
   else card.style.removeProperty('--lab-meter-progress');

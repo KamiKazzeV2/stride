@@ -5,5 +5,11 @@ window.strideLabWideRoster=Object.freeze({
   }),
   'green/female':Object.freeze({
     prefix:'emeraude-femme-large-',round:true,dragonAt:80
+  }),
+  'purple/male':Object.freeze({
+    prefix:'amethyste-homme-large-',dragonAt:80
+  }),
+  'purple/female':Object.freeze({
+    prefix:'amethyste-femme-large-',round:true,dragonAt:80
   })
 });
