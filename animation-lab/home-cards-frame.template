@@ -9,7 +9,7 @@
 @@STYLES@@
 @@LINKS@@
 <link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.79">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.79"></script>
+<script src="../animation-lab/home-card-wide-roster.js?v=1.80"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -211,6 +211,8 @@ function loadWideFrame(set,frame){
     const hit=decodedWide.get(url);decodedWide.delete(url);decodedWide.set(url,hit);return hit;
   }
   const art=new Image();art.className='lab-wide-art';art.alt='';art.decoding='async';
+  // Some final images already frame the avatar closer; do not zoom twice.
+  if(frame===11&&set.framedFinal===true)art.style.transform='none';
   art.src=url;
   const decoded=art.decode().then(()=>art,()=>{decodedWide.delete(url);return null});
   decodedWide.set(url,decoded);

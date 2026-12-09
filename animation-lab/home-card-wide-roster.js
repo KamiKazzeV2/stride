@@ -19,10 +19,10 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'saphir-femme-large-',round:true,dragonAt:80
   }),
   'pink/male':Object.freeze({
-    prefix:'quartz-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.25,x:64,y:16})
+    prefix:'quartz-homme-large-cadre-',final:'quartz-homme-large-rapproche-11.webp',framedFinal:true,round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.36,x:67,y:29})
   }),
   'pink/female':Object.freeze({
-    prefix:'quartz-femme-large-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.10,x:63,y:24})
+    prefix:'quartz-femme-large-',final:'quartz-femme-large-rapproche-11.webp',framedFinal:true,round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.20,x:70,y:42})
   }),
   'yellow/male':Object.freeze({
     prefix:'or-homme-large-cadre-',frameOverrides:Object.freeze({10:'or-homme-large-poings-10.webp',11:'or-homme-large-poings-11.webp'}),round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.33,x:59,y:11})
