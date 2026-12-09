@@ -36,10 +36,10 @@ function strideApplyReportedAbsence(facilities,rows){
  if(!Array.isArray(rows))return;
  for(const row of rows){
   const g=facilities.get(row?.gym),key=row?.equipment_key;
-  if(g&&!g.archived&&typeof key==='string'&&row.status==='review'&&!g.absent.includes(key))(g.reportReview??=[]).push(key);
+  if(g&&!g.archived&&typeof key==='string'&&row.status==='review')(g.reportReview??=[]).push(key);
  }
 }
-function strideContributionDialog(action,gym,key,reopen){
+function strideContributionDialog(action,gym,key,reopen,workoutToken){
  document.getElementById('strideCatalogueDialog')?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideCatalogueDialog';
  const title={gym:'Partager cette salle',present:'Confirmer un équipement présent',absent:'Signaler une absence'}[action];
@@ -47,7 +47,7 @@ function strideContributionDialog(action,gym,key,reopen){
  const descriptions={
   gym:'Ce nom de salle sera visible par tous sur STRIDE officielle. Aucun inventaire local ni donnée de ton profil ne sera envoyé. Ne publie pas de salle de test ni d’adresse personnelle.',
   present:'Confirme uniquement un équipement que tu as vu dans cette salle.',
-  absent:'Le premier signalement affiche « À vérifier ». Il en faut un deuxième depuis une autre installation de STRIDE pour confirmer l’absence.'
+  absent:'Le premier signalement met la machine « À vérifier ». Si elle est encore introuvable lors d’une autre séance, signale-la de la même façon.'
  };
  dlg.innerHTML='<h2>'+title+'</h2>'+(gym?'<p><b>'+esc(strideGymLabel(gym))+'</b>'+(name?' · '+esc(name):'')+'</p>':'')+'<p>'+descriptions[action]+'</p><form><p role="status"></p><button class="primary" type="submit">'+(action==='gym'?'Publier au catalogue':'Envoyer')+'</button><button type="button" data-close>Fermer</button></form>';
  const f=dlg.querySelector('form'),state=dlg.querySelector('[role=status]'),submit=f.querySelector('[type=submit]');
@@ -60,7 +60,8 @@ function strideContributionDialog(action,gym,key,reopen){
   state.textContent='Envoi…';
   try{
    const installation=await strideCatalogueInstallation();
-   const result=await strideCatalogueRequest(action,gym,key,installation);
+   const request=action==='absent'&&workoutToken?'absent:'+workoutToken:action;
+   const result=await strideCatalogueRequest(request,gym,key,installation);
    if(action==='gym'?(typeof result!=='string'||!result.includes(' — ')):!({present:['present','absent'],absent:['review','absent']}[action]||[]).includes(result))throw new Error('Résultat inattendu');
    if(action==='gym'&&result!==gym){
     // Use the canonical remote entry going forward; keep historical venue IDs intact.
@@ -73,7 +74,7 @@ function strideContributionDialog(action,gym,key,reopen){
    await syncGyms();
    changed=true;
    if(!dlg.isConnected)return;
-   state.textContent=action==='gym'?'Salle publiée au catalogue officiel.':result==='present'?'Équipement enregistré comme présent.':result==='review'?'À vérifier : la machine reste au catalogue.':result==='absent'?'Absence confirmée dans le catalogue.':'Signalement enregistré.';
+   state.textContent=action==='gym'?'Salle publiée au catalogue officiel.':result==='present'?'Équipement enregistré comme présent.':result==='review'?'À vérifier. Ta séance a été adaptée.':result==='absent'?'Absence confirmée dans le catalogue.':'Signalement enregistré.';
    submit.remove();
   }catch(err){
    if(!dlg.isConnected)return;
@@ -82,8 +83,13 @@ function strideContributionDialog(action,gym,key,reopen){
  };
  document.body.appendChild(dlg);dlg.showModal();
 }
-function strideReportAbsenceDialog(gym,equipment){
- if(gyms[gym]?.shared&&!gyms[gym]?.archived)strideContributionDialog('absent',gym,equipment);
+function strideReportAbsenceDialog(gym,equipment,workout){
+ if(!gyms[gym]?.shared||gyms[gym]?.archived)return;
+ if(workout&&!/^[a-f0-9]{32}$/.test(workout.catalogueVisit||'')){
+  workout.catalogueVisit=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(d.active===workout)save();
+ }
+ strideContributionDialog('absent',gym,equipment,undefined,workout?.catalogueVisit);
 }
 function strideOfficialShareControls(){
  const gym=gymName(),hasGym=gym!==strideHome&&Object.hasOwn(gyms,gym)&&!gyms[gym]?.archived;
@@ -91,8 +97,8 @@ function strideOfficialShareControls(){
  return publish;
 }
 function strideOfficialInventoryStatus(key,status){
- inventoryStatus(key,status);
  const gym=gymName();
- if(!['present','absent'].includes(status)||!gyms[gym]?.shared||gyms[gym]?.archived||!strideSharedReportsReady)return;
- strideContributionDialog(status,gym,key,gymInventory);
+ if(!['present','absent'].includes(status)||!gyms[gym]?.shared||gyms[gym]?.archived||!strideSharedReportsReady){inventoryStatus(key,status);return;}
+ if(status==='present')inventoryStatus(key,status);
+ strideContributionDialog(status,gym,key,gymInventory,d.active?.catalogueVisit);
 }

@@ -12,7 +12,7 @@ if src==dst or src in dst.parents or dst.exists():
     p.error('Choose a new, separate output directory')
 demo_version=(src/'VERSION').read_text().strip()
 version=(Path(__file__).with_name("stride-official-version.txt")).read_text().strip()
-cache_revision="catalogue-3"
+cache_revision="catalogue-4"
 label="1.0" if version=="1.0.0" else version
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
@@ -40,6 +40,8 @@ const key=strideStorageKey"""+s[end:]
         "onchange=\"inventoryStatus(":"onchange=\"strideOfficialInventoryStatus(",
         "+btn('Ajouter une salle',\"document.getElementById('dashsettings').remove();addGym()\")":"+btn('Ajouter une salle',\"document.getElementById('dashsettings').remove();addGym()\")+strideOfficialShareControls()",
         " strideApplyReportedAbsence(facilities,votes);":" stridePreserveConfirmedAbsence(facilities,rows);\n strideApplyReportedAbsence(facilities,votes);",
+        "strideReportAbsenceDialog(gym,equipment);":"strideReportAbsenceDialog(gym,equipment,a);",
+        "(g.reportReview?.includes(k)&&!g.absent.includes(k)?' · À vérifier':'')":"(g.reportReview?.includes(k)?' · À vérifier':'')",
         'STRIDE Démo':'STRIDE',
         'Démo actualisée.':'STRIDE actualisé.',
         'stride-demo-last-refresh':'stride-officiel-last-refresh',
@@ -68,7 +70,7 @@ first_release_notes=['Première version officielle de STRIDE, avec un stockage d
                'Vingt avatars et dix thèmes, dont Spectrolite, avec évolution liée à la progression.',
                'Objectifs : le coach comprend mieux les préparations sportives et les priorités écrites librement, avant confirmation.']
 release_notes=['Catalogue officiel commun : partage de salles et confirmation des équipements sans compte ni code.',
-               'Le premier signalement d’absence indique « À vérifier » ; deux installations différentes confirment l’absence.',
+               'Le premier signalement d’absence indique « À vérifier » ; un deuxième signalement confirme l’absence, y compris par la même personne lors d’une autre séance.',
                'Aucune salle de la Démo ni aucune information de profil n’est publiée.']
 def changelog(s):
     s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)

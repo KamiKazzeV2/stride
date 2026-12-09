@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS stride_catalogue_private.activity (
  at timestamptz NOT NULL DEFAULT now(),
  PRIMARY KEY(reporter,gym,equipment,action)
 );
+ALTER TABLE stride_catalogue_private.activity ADD COLUMN IF NOT EXISTS verified_again_at timestamptz;
+ALTER TABLE stride_catalogue_private.activity ADD COLUMN IF NOT EXISTS workout_token text;
 ALTER TABLE stride_catalogue_private.contributors ENABLE ROW LEVEL SECURITY;
 ALTER TABLE stride_catalogue_private.activity ENABLE ROW LEVEL SECURITY;
 CREATE INDEX IF NOT EXISTS stride_catalogue_activity_equipment ON stride_catalogue_private.activity(gym,equipment,action);
@@ -159,6 +161,8 @@ DECLARE
  v_gym text;
  v_key text;
  v_equipment text:=coalesce(p_equipment,'');
+ v_workout text:=CASE WHEN p_action ~ '^absent:[a-f0-9]{32}$' THEN pg_catalog.split_part(p_action,':',2) END;
+ v_action text:=CASE WHEN v_workout IS NOT NULL THEN 'absent' ELSE p_action END;
 BEGIN
  IF p_code IS NULL OR p_code !~ '^[a-f0-9]{48}$' THEN RAISE EXCEPTION 'Invalid installation' USING ERRCODE='42501'; END IF;
  SELECT id INTO v_uid FROM stride_catalogue_private.contributors
@@ -179,7 +183,7 @@ BEGIN
   RETURN 'ok';
  END IF;
  IF v_uid IS NULL THEN RAISE EXCEPTION 'Inactive installation' USING ERRCODE='42501'; END IF;
- IF p_action IS NULL OR p_action NOT IN ('gym','present','absent') OR p_gym IS NULL OR pg_catalog.length(p_gym)>100
+ IF v_action IS NULL OR v_action NOT IN ('gym','present','absent') OR p_gym IS NULL OR pg_catalog.length(p_gym)>100
  OR p_gym !~ '^[[:alpha:][:digit:] .&’/-]{2,60} — [[:alpha:][:digit:] .&’/-]{2,60}( — [[:alpha:][:digit:] .&’/-]{1,60})?$'
  OR pg_catalog.split_part(p_gym,' — ',1) !~ '[[:alpha:]]' OR pg_catalog.split_part(p_gym,' — ',2) !~ '[[:alpha:]]'
  OR stride_catalogue_private.canonical(pg_catalog.split_part(p_gym,' — ',1))='maison'
@@ -200,7 +204,7 @@ BEGIN
  END IF;
  IF v_gym IS NULL OR NOT EXISTS(SELECT 1 FROM stride_catalogue_private.equipment WHERE key=v_equipment) THEN
   RAISE EXCEPTION 'Unknown gym or equipment' USING ERRCODE='22023'; END IF;
- IF NOT EXISTS(SELECT 1 FROM stride_catalogue_private.activity WHERE reporter=v_uid AND gym=v_gym AND equipment=v_equipment AND action=p_action)
+ IF NOT EXISTS(SELECT 1 FROM stride_catalogue_private.activity WHERE reporter=v_uid AND gym=v_gym AND equipment=v_equipment AND action=v_action)
   AND ((SELECT count(*) FROM stride_catalogue_private.activity WHERE reporter=v_uid AND action<>'gym' AND at>now()-interval '1 day')>=40
  OR (SELECT count(*) FROM stride_catalogue_private.activity WHERE action<>'gym' AND at>now()-interval '1 hour')>=300)
  THEN RAISE EXCEPTION 'Daily report limit' USING ERRCODE='P0001'; END IF;
@@ -212,8 +216,18 @@ BEGIN
   INSERT INTO public.stride_v1_equipment(gym,exercise,status) VALUES(v_gym,v_equipment,'present') ON CONFLICT DO NOTHING;
   RETURN 'present';
  END IF;
- INSERT INTO stride_catalogue_private.activity(reporter,gym,equipment,action) VALUES(v_uid,v_gym,v_equipment,p_action) ON CONFLICT DO NOTHING;
- IF (SELECT count(*) FROM stride_catalogue_private.activity r JOIN stride_catalogue_private.contributors c ON c.id=r.reporter WHERE r.gym=v_gym AND r.equipment=v_equipment AND r.action='absent' AND NOT c.revoked AND r.at>now()-interval '90 days')>=2 THEN
+ -- An explicit report from a later workout can count a second time.
+ -- Resending in the same workout never counts twice.
+ IF v_workout IS NOT NULL THEN
+  UPDATE stride_catalogue_private.activity SET verified_again_at=now()
+   WHERE reporter=v_uid AND gym=v_gym AND equipment=v_equipment AND action='absent'
+    AND at>now()-interval '90 days' AND verified_again_at IS NULL
+    AND workout_token IS DISTINCT FROM v_workout;
+ END IF;
+ INSERT INTO stride_catalogue_private.activity(reporter,gym,equipment,action,workout_token) VALUES(v_uid,v_gym,v_equipment,'absent',v_workout)
+  ON CONFLICT(reporter,gym,equipment,action) DO UPDATE SET at=now(),verified_again_at=NULL,workout_token=excluded.workout_token
+  WHERE stride_catalogue_private.activity.at<=now()-interval '90 days';
+ IF (SELECT coalesce(sum(CASE WHEN r.verified_again_at IS NULL THEN 1 ELSE 2 END),0) FROM stride_catalogue_private.activity r JOIN stride_catalogue_private.contributors c ON c.id=r.reporter WHERE r.gym=v_gym AND r.equipment=v_equipment AND r.action='absent' AND NOT c.revoked AND r.at>now()-interval '90 days')>=2 THEN
   INSERT INTO public.stride_v1_equipment(gym,exercise,status) VALUES(v_gym,v_equipment,'absent')
    ON CONFLICT(gym,exercise) DO UPDATE SET status='absent';
   RETURN 'absent';
