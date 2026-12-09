@@ -12,6 +12,8 @@ if src==dst or src in dst.parents or dst.exists():
     p.error('Choose a new, separate output directory')
 demo_version=(src/'VERSION').read_text().strip()
 version=(Path(__file__).with_name("stride-official-version.txt")).read_text().strip()
+cache_revision="catalogue-2"
+label="1.0" if version=="1.0.0" else version
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
 shutil.copytree(src,dst,ignore=shutil.ignore_patterns('tests','avatars-validation.html'))
@@ -45,9 +47,10 @@ const key=strideStorageKey"""+s[end:]
         "try{localStorage.removeItem('stride-youtube-api-key')}catch(e){}":'',
         'Actualiser la démo':'Actualiser STRIDE',
     }.items(): s=s.replace(old,new)
-    return s
+    assert s.count('esc(strideBuildVersion())')==2
+    return s.replace('esc(strideBuildVersion())','esc('+json.dumps(label)+')')
 edit('index.html',index)
-edit('sw.js',lambda s:re.sub(r"const C='[^']+'","const C='stride-officiel-shell-v"+version+"'",s,count=1)
+edit('sw.js',lambda s:re.sub(r"const C='[^']+'","const C='stride-officiel-shell-v"+version+'-'+cache_revision+"'",s,count=1)
     .replace("startsWith('coach-demo2-')","startsWith('stride-officiel-shell-')")
     .replace("stride-demo-illustrations-v7-1","stride-officiel-illustrations-v7-1")
     .replace("stride-demo-avatars-v1","stride-officiel-avatars-v1"))
@@ -68,15 +71,13 @@ release_notes=['Catalogue officiel commun : partage de salles et confirmation de
                'Le premier signalement d’absence indique « À vérifier » ; deux contributeurs différents confirment l’absence.',
                'Aucune salle de la Démo ni aucune information de profil n’est publiée.']
 def changelog(s):
-    s=re.sub(r'^## V'+re.escape(version)+r'\n.*?(?=^## |\Z)','',s,count=1,flags=re.M|re.S)
     s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)
-    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+version+'\n'+''.join('- '+x+'\n' for x in release_notes)+'\n## V1.0.0\n'+''.join('- '+x+'\n' for x in first_release_notes)+'\n## Historique de la Démo',1)
+    return s.replace('# STRIDE Démo — Notes de version','# STRIDE — Notes de version\n\n## V'+label+'\n'+''.join('- '+x+'\n' for x in first_release_notes+release_notes)+'\n## Historique de la Démo',1)
 edit('CHANGELOG.md',changelog)
 def history(s):
     x=json.loads(s);x['currentVersion']=version
     x['entries']=[r for r in x['entries'] if r['version'] not in (version,'1.0.0')]
-    x['entries'].insert(0,{'version':'1.0.0','displayVersion':'1.0.0','summary':first_release_notes})
-    x['entries'].insert(0,{'version':version,'displayVersion':version,'summary':release_notes})
+    x['entries'].insert(0,{'version':version,'displayVersion':label,'summary':first_release_notes+release_notes})
     return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 edit('release-history.json',history)
 if a.icon:
