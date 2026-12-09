@@ -116,6 +116,14 @@
             eye.innerHTML='<g><path class="lab-obsidian-eye-glow" d="M-6.1 1.9Q-3.1-2.25 6.35-2.1Q2.7.8-6.1 1.9Z"/><path class="lab-obsidian-eye-rim" d="M-6.1 1.9Q-3.1-2.25 6.35-2.1Q2.7.8-6.1 1.9Z"/><path class="lab-obsidian-eye-core" d="M-3.1.45Q.2-1.6 3.8-1.5Q1.5-.2-3.1.45Z"/></g>';
             portrait.append(eye);
           }
+          if(spectral(key)){
+            const eye=doc.createElementNS('http://www.w3.org/2000/svg','svg');
+            eye.classList.add('lab-spectral-eye');
+            eye.setAttribute('viewBox','0 0 336 336');
+            eye.setAttribute('aria-hidden','true');
+            eye.innerHTML='<g><path class="lab-spectral-eye-glow" d="M-5 1.6Q-1.6-2.9 4.8-2.2Q2.6.7-5 1.6Z"/><path class="lab-spectral-eye-core" d="M-4.4 1.35Q-1.3-2.5 4.23-1.95Q2.4.38-4.4 1.35Z"/><ellipse class="lab-spectral-eye-pupil" cx=".8" cy="1.1" rx="2.1" ry="1.34"/></g>';
+            portrait.append(eye);
+          }
           row.append(portrait);
           const cap=doc.createElement('div');cap.className='lab-mono-caption';
           const b=doc.createElement('b');b.textContent=name;
@@ -174,6 +182,14 @@
           if(!neck.getAttribute('src'))neck.src=neckSrc;
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
           row.style.setProperty('--opal-dragon-opacity',String(enabled.checked?(spectral(key) ? .97 : .90)*rise:0));
+          if(spectral(key)){
+            // Coordinates match the two actual late drawings, not an interpolated face.
+            const positions=key==='spectrolite-homme'?[[168.3,44.1],[169.7,44.7]]:[[165.2,53.0],[165.8,51.7]];
+            const [x,y]=positions[portraitIndex===11?1:0];
+            row.querySelector('.lab-spectral-eye g').setAttribute('transform','translate('+x+' '+y+')');
+            const t=Math.max(0,Math.min(1,(progress-88)/12));
+            row.style.setProperty('--spectral-eye-power',String(t*t*(3-2*t)));
+          }
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);

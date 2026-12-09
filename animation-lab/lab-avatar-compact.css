@@ -336,3 +336,11 @@ html[data-lab-energy="spectrolite"] #labMonochromeGallery > .lab-mono-card:nth-c
 .lab-mono-card[data-key="spectrolite-femme"] .lab-mono-portrait::after {
   background:radial-gradient(ellipse 29% 35% at 11% 18%,rgba(4,8,19,.88),rgba(7,10,20,.50) 60%,transparent 100%);
 }
+.lab-spectral-eye{
+ position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+ opacity:var(--spectral-eye-power,0);
+}
+.lab-spectral-eye-glow{fill:#fff6ff;filter:blur(.9px);opacity:.69}
+.lab-spectral-eye-core{fill:#fff}
+.lab-spectral-eye-pupil{display:none;fill:#fff}
+[data-key="spectrolite-femme"] .lab-spectral-eye-pupil{display:inline}
