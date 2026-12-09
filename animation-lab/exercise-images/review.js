@@ -3,6 +3,14 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:kbgoblet':{file:'emerald-kbgoblet-r1.webp',rev:1,width:1536,height:1024,note:"Même kettlebell contre le buste, deux mains et appuis fixes."},
+ 'emerald-h:dbshoulder':{file:'emerald-dbshoulder-r1.webp',rev:1,width:1536,height:1024,note:"Dos au dossier, mêmes appuis et poids séparés jusqu’en haut."},
+ 'emerald-h:kbdead':{file:'emerald-kbdead-r2.webp',rev:2,width:1086,height:1448,note:"Charnière de hanches et regard dans l’axe ; même kettlebell près des pieds."},
+ 'emerald-h:strideHinge':{file:'emerald-strideHinge-r1.webp',rev:1,width:1774,height:887,note:"Hanches vers l’arrière, pieds stables, dos et nuque dans l’axe."},
+ 'emerald-h:strideMarch':{file:'emerald-strideMarch-r1.webp',rev:1,width:1536,height:1024,note:"Bras et genou opposés à chaque appui, pas de saut."},
+ 'emerald-h:strideWarm-1':{file:'emerald-strideMarch-r1.webp',rev:1,width:1536,height:1024,note:"Même marche sur place que la fiche de référence ; avis indépendant."},
+ 'emerald-h:strideCool-1':{file:'emerald-strideMarch-r1.webp',rev:1,width:1536,height:1024,note:"Même marche sur place que la fiche de référence ; avis indépendant."},
+ 'emerald-h:strideCoord-1':{file:'emerald-strideMarch-r1.webp',rev:1,width:1536,height:1024,note:"Même marche sur place que la fiche de référence ; avis indépendant."},
  'emerald-h:strideCircuit-1':{file:'emerald-strideSquat-r1.webp',rev:1,width:1774,height:887,note:"Même squat sans charge, contrôlé séparément dans son circuit."},
  'emerald-h:strideCorePlay-1':{file:'emerald-glutebridge-r1.webp',rev:1,width:2172,height:724,note:"Même pont fessier, avec son propre avis dans le circuit."},
  'emerald-h:cablebartri':{file:'emerald-tri-r1.webp',rev:1,width:1536,height:1024,note:"Version avec le bon accessoire : barre droite sur la poulie haute."},
