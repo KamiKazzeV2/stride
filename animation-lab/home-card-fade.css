@@ -27,3 +27,31 @@
   -webkit-mask-image:var(--lab-backdrop-feather);
   mask-image:var(--lab-backdrop-feather);
 }
+
+/* Cross-fade at the actual left edge of the artwork, which changes on
+   compact phones. Keep the colour behind the picture, fading it out
+   while the picture fades in. No copy, filter or resizing of the art. */
+.routehome .stridepower[data-fade="cross"] {
+  --art-start: max(38%, calc(100% - 100cqh));
+  --meter-feather:linear-gradient(90deg,
+    #000 0% calc(var(--art-start) - 18cqh),
+    rgb(0 0 0 / 94%) calc(var(--art-start) - 9cqh),
+    rgb(0 0 0 / 79%) var(--art-start),
+    rgb(0 0 0 / 63%) calc(var(--art-start) + 5cqh),
+    rgb(0 0 0 / 43%) calc(var(--art-start) + 10cqh),
+    rgb(0 0 0 / 22%) calc(var(--art-start) + 15cqh),
+    rgb(0 0 0 / 6%) calc(var(--art-start) + 20cqh),
+    transparent calc(var(--art-start) + 25cqh));
+  --portrait-feather:linear-gradient(90deg,
+    transparent 0%,rgb(0 0 0 / 5%) 3cqh,
+    rgb(0 0 0 / 25%) 7cqh,rgb(0 0 0 / 55%) 11cqh,
+    rgb(0 0 0 / 81%) 15cqh,rgb(0 0 0 / 96%) 19cqh,#000 22cqh);
+}
+.routehome .stridepower[data-fade="cross"] .powerfill {
+  -webkit-mask-image:var(--meter-feather);
+  mask-image:var(--meter-feather);
+}
+.routehome .stridepower[data-fade="cross"] .powerart {
+  -webkit-mask-image:var(--portrait-feather);
+  mask-image:var(--portrait-feather);
+}

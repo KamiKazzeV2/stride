@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.54">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.55">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -24,7 +24,7 @@ const d={theme:'green',powerCharacter:'male'};
 const preview=document.querySelector('#previewCard');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 @@CARD_SOURCE@@
-let progress=100, fade='backdrop';
+let progress=100, fade='cross';
 const edgeSample=document.createElement('canvas');
 edgeSample.width=12;edgeSample.height=35;
 const edgeContext=edgeSample.getContext('2d',{willReadFrequently:true});
@@ -85,7 +85,7 @@ addEventListener('message',({origin,source,data})=>{
   const changed=theme!==d.theme||character!==d.powerCharacter;
   Object.assign(d,{theme,powerCharacter:character});
   progress=percent;
-  fade=['original','soft','backdrop'].includes(data.fade)?data.fade:'backdrop';
+  fade=['original','soft','backdrop','cross'].includes(data.fade)?data.fade:'cross';
   if(changed)drawPreview();
   else {
     drawPower(progress);

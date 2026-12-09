@@ -88,7 +88,7 @@
         <button type="button" data-percent="0">0 %</button><button type="button" data-percent="40">40 %</button>
         <button type="button" data-percent="80">80 %</button><button type="button" data-percent="100">100 %</button>
       </div>
-      <label class="lab-card-fade">Fondu du portrait <select id="lab-card-fade"><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
+      <label class="lab-card-fade">Jonction avec l’image <select id="lab-card-fade"><option value="cross">Fondu croisé</option><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
       <div class="lab-card-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>`;
     const q = selector => panel.querySelector(selector);
     const select = q('#lab-card-character'), frame = q('iframe'), viewport = q('.lab-card-window'),
@@ -147,7 +147,7 @@
     addEventListener('resize', setFrameHeight);
     setFrameHeight();
     sync();
-    frame.src = './home-cards-frame.html?lab=1.54';
+    frame.src = './home-cards-frame.html?lab=1.55';
   }
 
   function mountAvatars(panel) {
