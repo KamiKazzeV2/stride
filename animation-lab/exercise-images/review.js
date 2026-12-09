@@ -3,6 +3,8 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:strideSquat':{file:'emerald-strideSquat-r1.webp',rev:1,width:1774,height:887,note:"Pieds posés aux deux positions ; hanches et genoux se plient, bras à l’horizontale."},
+ 'emerald-h:glutebridge':{file:'emerald-glutebridge-r1.webp',rev:1,width:2172,height:724,note:"Pieds, épaules et tête restent en appui sur le tapis pendant la montée du bassin."},
  'emerald-h:abduct':{file:'emerald-abduct-r2.webp',rev:2,width:1536,height:1024,note:"R2 : les coussins restent à l’extérieur des genoux et la goupille suit les plaques soulevées."},
  'emerald-h:curl':{file:'emerald-curl-r2.webp',rev:2,width:1774,height:887,note:"R2 : départ pile fermée, puis la goupille et les plaques sélectionnées montent ensemble."},
  'emerald-h:tri':{file:'emerald-tri-r1.webp',rev:1,width:1536,height:1024,note:"Poulie haute : la barre descend tandis que les plaques sélectionnées montent."},
