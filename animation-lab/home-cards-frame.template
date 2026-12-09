@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.57">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.58">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -145,7 +145,30 @@ function syncCutout(){
   }
   art.style.setProperty('--art-cutout',matte);
 }
-function syncEffects(){syncBackdrop();syncCutout();}
+function syncMeterAnchors(){
+  if(fade!=='cutout')return;
+  const card=preview.firstElementChild, label=card.querySelector('.powerpct');
+  let sample=card.querySelector('.lab-meter-probe');
+  if(!sample){
+    sample=document.createElement('span');
+    sample.className='powerpct lab-meter-probe';
+    sample.textContent='100%';
+    sample.setAttribute('aria-hidden','true');
+    label.after(sample);
+  }
+  const glyphs=sample.firstChild, range=document.createRange();
+  range.setStart(glyphs,1);range.setEnd(glyphs,2);
+  const firstZero=range.getBoundingClientRect();
+  range.setStart(glyphs,3);range.setEnd(glyphs,4);
+  const percent=range.getBoundingClientRect();
+  const origin=label.getBoundingClientRect().left-sample.getBoundingClientRect().left-card.getBoundingClientRect().left-card.clientLeft;
+  const start=origin+firstZero.right;
+  const end=origin+percent.left+.61*percent.width;
+  if(firstZero.width<=0||end<=start||end>=card.clientWidth)return;
+  card.style.setProperty('--meter-fade-from',start.toFixed(2)+'px');
+  card.style.setProperty('--meter-fade-to',end.toFixed(2)+'px');
+}
+function syncEffects(){syncBackdrop();syncCutout();syncMeterAnchors();}
 function drawPreview(){
   applyProfileTheme();
   preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);

@@ -64,19 +64,22 @@
   mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
 }
 
-/* With a true transparent contour, the back layer can continue farther
-   into the artwork without painting over its opaque pixels. */
+/* Anchor the back-layer fade to the real 100% label. */
+.lab-meter-probe {
+  position:absolute!important;visibility:hidden!important;
+  pointer-events:none;white-space:nowrap;width:max-content;
+}
 .routehome .stridepower[data-fade="cutout"] .powerfill {
+  --from:var(--meter-fade-from,29%);
+  --to:var(--meter-fade-to,45%);
+  --length:calc(var(--to) - var(--from));
   --under-art-feather:linear-gradient(90deg,
-    #000 0% calc(var(--art-start) - 38cqh),
-    rgb(0 0 0 / 89%) calc(var(--art-start) - 26cqh),
-    rgb(0 0 0 / 73%) calc(var(--art-start) - 13cqh),
-    rgb(0 0 0 / 62%) var(--art-start),
-    rgb(0 0 0 / 53%) calc(var(--art-start) + 10cqh),
-    rgb(0 0 0 / 40%) calc(var(--art-start) + 20cqh),
-    rgb(0 0 0 / 24%) calc(var(--art-start) + 32cqh),
-    rgb(0 0 0 / 9%) calc(var(--art-start) + 46cqh),
-    transparent calc(var(--art-start) + 62cqh));
+    #000 0% var(--from),
+    rgb(0 0 0 / 90%) calc(var(--from) + .18 * var(--length)),
+    rgb(0 0 0 / 67%) calc(var(--from) + .36 * var(--length)),
+    rgb(0 0 0 / 35%) calc(var(--from) + .60 * var(--length)),
+    rgb(0 0 0 / 8%) calc(var(--from) + .84 * var(--length)),
+    transparent var(--to));
   -webkit-mask-image:var(--under-art-feather);
   mask-image:var(--under-art-feather);
 }
