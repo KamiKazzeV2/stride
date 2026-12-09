@@ -1,6 +1,13 @@
 {
-  "currentVersion": "0.44.55",
+  "currentVersion": "0.44.56",
   "entries": [
+    {
+      "version": "0.44.56",
+      "displayVersion": "0.44.56",
+      "summary": [
+        "Accueil mobile : le tableau de bord adapte ses espacements à la hauteur disponible pour éviter le défilement inutile. Les boutons et l’estimation de durée restent accessibles."
+      ]
+    },
     {
       "version": "0.44.55",
       "displayVersion": "0.44.55",
