@@ -44,6 +44,17 @@ jobs:
           mkdir site
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
           rm -rf site/demo2/tests
+          if [[ -f source/ops/stride-official-source.txt ]]; then
+            official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"
+            [[ "${official}" =~ ^[0-9a-f]{40}$ ]]
+            if ! git -C source cat-file -e "${official}^{commit}" 2>/dev/null; then
+              git -C source fetch --no-tags --depth=1 origin "${official}"
+            fi
+            mkdir official-source
+            git -C source archive --format=tar "${official}" demo2 | tar -xf - -C official-source
+            python3 source/ops/build-stride-official.py official-source/demo2 site/app --icon source/ops/official-icons
+            printf '%s\n' "${official}" > site/app/BUILD.txt
+          fi
           sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
           sed -i 's|stride-lab-offline-|stride-lab-current-offline-|g' site/animation-lab/sw.js
           printf '%s\n' "$ref" > site/BUILD.txt
@@ -63,7 +74,9 @@ jobs:
               v=json.loads(p.read_bytes())
               assert (c["id"],c["revision"])==(v["id"],v["revision"])
               assert hashlib.sha256(v["src"].encode()).hexdigest()==c["hash"]
-          for name in ("demo2","animation-lab"):
+          for name in ("demo2","animation-lab","app"):
+              if name=="app" and not Path("site/app").is_dir():
+                  continue
               p=Path("site")/name
               w=json.loads((p/"manifest.webmanifest").read_text())
               assert w["start_url"]==w["scope"]=="./"

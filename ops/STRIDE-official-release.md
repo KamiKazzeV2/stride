@@ -1,0 +1,7 @@
+# STRIDE officiel — publication et isolation
+
+- `/app/` est l’adresse à partager pour démarrer un vrai programme. La Démo reste à `/demo2/`. Le Lab reste indépendant.
+- Le fichier `ops/stride-official-source.txt` fige le commit source : une nouvelle Démo ne modifie pas l’officielle. Pour promouvoir une nouvelle version, épingler le commit de la Démo validée. Les deux éditions affichent le même numéro à la promotion.
+- Les profils, le journal, les inventaires, les sauvegardes et les caches sont séparés. Aucune reprise automatique de la Démo. Le catalogue officiel utilise `stride_v1_gyms` et `stride_v1_equipment` et ne copie pas les salles de test. L’accueil d’un nouveau profil propose Maison ou la création locale d’une salle tant que le catalogue commun officiel est vide.
+- Les visiteurs lisent le catalogue ; ils ne l’écrivent pas directement. Une machine signalée indisponible est remplacée pour la personne. Le signalement collectif à deux comptes n’est pas activé dans cette première publication.
+- Avant promotion : régressions coach, durée, Occupé, journal, historique, profils, première ouverture, reprise en ligne/hors connexion, et lecture anonyme des catalogues dédiés. Vérifier `VERSION`, `BUILD.txt`, manifest/écran d’accueil et la page installée. Les parcours critiques ont été exercés dans un navigateur mobile simulé ; l’installation et la reprise sur iPhone physique restent à confirmer.
