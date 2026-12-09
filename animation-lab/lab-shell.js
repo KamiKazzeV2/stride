@@ -88,7 +88,8 @@
         <button type="button" data-percent="0">0 %</button><button type="button" data-percent="40">40 %</button>
         <button type="button" data-percent="80">80 %</button><button type="button" data-percent="100">100 %</button>
       </div>
-      <label class="lab-card-fade">Jonction avec l’image <select id="lab-card-fade"><option value="cutout">Contour transparent</option><option value="wide">Format large</option><option value="cross">Fondu croisé</option><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
+      <label class="lab-card-fade">Jonction avec l’image <select id="lab-card-fade" aria-describedby="lab-card-format-notice"><option value="cutout">Contour transparent</option><option value="wide">Format large</option><option value="cross">Fondu croisé</option><option value="backdrop">Fond raccordé</option><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
+      <p class="lab-avatar-notice" id="lab-card-format-notice" role="status" hidden></p>
       <div class="lab-card-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>`;
     const q = selector => panel.querySelector(selector);
     const select = q('#lab-card-character'), frame = q('iframe'), viewport = q('.lab-card-window'),
@@ -104,7 +105,8 @@
     const query=new URLSearchParams(location.search);
     const chosen=query.get("perso");
     if(chosen&&Array.from(select.options).some(option=>option.value===chosen))select.value=chosen;
-    if(query.get("format")==="large") fade.value="wide";
+    fade.value="wide";
+    const formatNotice=q("#lab-card-format-notice");
     let ready = false;
     const setFrameHeight = () => {
       const narrow = matchMedia('(max-width: 600px)').matches;
@@ -113,14 +115,15 @@
     const sync = () => {
       const [theme,character] = select.value.split('/');
       const percent = Number(slider.value);
-      const wideOption=fade.querySelector('[value="wide"]');
       const available=Object.hasOwn(window.strideLabWideRoster||{},select.value);
-      wideOption.disabled=!available;
-      if(!available&&fade.value==='wide')fade.value='cutout';
+      const waiting=fade.value==='wide'&&!available;
+      formatNotice.hidden=!waiting;
+      formatNotice.textContent=waiting?'Format large pas encore disponible pour ce personnage. Aperçu : Contour transparent.':'';
+      const effectiveFade=waiting?'cutout':fade.value;
       output.value = percent + ' %';
       slider.setAttribute('aria-valuetext', output.value);
       for (const b of panel.querySelectorAll('[data-percent]')) b.setAttribute('aria-pressed',String(Number(b.dataset.percent)===percent));
-      if (ready) frame.contentWindow.postMessage({type:'stride-lab-card-set',theme,character,percent,fade:fade.value}, location.origin);
+      if (ready) frame.contentWindow.postMessage({type:'stride-lab-card-set',theme,character,percent,fade:effectiveFade}, location.origin);
     };
     addEventListener('message', ({origin,source,data}) => {
       if (origin!==location.origin || source!==frame.contentWindow || data?.type!=='stride-lab-card-measured') return;
@@ -155,7 +158,7 @@
     addEventListener('resize', setFrameHeight);
     setFrameHeight();
     sync();
-    frame.src = './home-cards-frame.html?lab=1.66';
+    frame.src = './home-cards-frame.html?lab=1.67';
   }
 
   function mountAvatars(panel) {
