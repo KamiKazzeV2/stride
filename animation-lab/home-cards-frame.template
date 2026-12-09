@@ -8,8 +8,8 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.68">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.77"></script>
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.78">
+<script src="../animation-lab/home-card-wide-roster.js?v=1.78"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -222,6 +222,17 @@ function syncWideArt(){
   const id=d.theme+'/'+d.powerCharacter, roster=window.strideLabWideRoster;
   const set=roster&&Object.hasOwn(roster,id)?roster[id]:null;
   const enabled=wide&&!!set;
+  // The lens follows the slider, not the 12-image pose changes.
+  // Leave the first fifth wide and ease toward the hip-level finale.
+  if(enabled&&set.camera){
+    const t=Math.max(0,Math.min(1,(progress-18)/82));
+    const zoom=1+(set.camera.end-1)*t*t*(3-2*t);
+    card.style.setProperty('--lab-camera-scale',zoom.toFixed(5));
+    card.style.setProperty('--lab-camera-x',set.camera.x+'%');
+  }else{
+    card.style.removeProperty('--lab-camera-scale');
+    card.style.removeProperty('--lab-camera-x');
+  }
   card.toggleAttribute('data-wide-baked-dragon',enabled&&set.bakedDragon===true);
   const visible=card.querySelector('.lab-wide-art');
   if(!enabled){
