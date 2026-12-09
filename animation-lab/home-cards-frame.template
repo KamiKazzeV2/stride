@@ -9,7 +9,7 @@
 @@STYLES@@
 @@LINKS@@
 <link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.68">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.71"></script>
+<script src="../animation-lab/home-card-wide-roster.js?v=1.72"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -204,7 +204,7 @@ function syncFlashes(){
 }
 const decodedWide=new Map();
 const warmedWide=new Set();
-const wideAsset=(set,frame)=>'../animation-lab/assets/'+(frame===11&&set.final?set.final:set.prefix+String(frame).padStart(2,'0')+'.webp');
+const wideAsset=(set,frame)=>'../animation-lab/assets/'+(frame===11&&set.final?set.final:(set.revisedPrefix&&frame>=set.revisedFrom?set.revisedPrefix:set.prefix)+String(frame).padStart(2,'0')+'.webp');
 function loadWideFrame(set,frame){
   const url=wideAsset(set,frame);
   if(decodedWide.has(url)){

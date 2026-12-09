@@ -34,6 +34,6 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'ambre-homme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'orange/female':Object.freeze({
-    prefix:'ambre-femme-large-',round:true,dragonAt:80,bakedDragon:true
+    prefix:'ambre-femme-large-',revisedPrefix:'ambre-femme-large-bras-',revisedFrom:4,round:true,dragonAt:80,bakedDragon:true
   })
 });
