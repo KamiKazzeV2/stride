@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:lowrow':{file:'emerald-lowrow-r2.webp',rev:2,width:1774,height:887,note:"La poignée vient vers les côtes, les pieds restent calés et la pile se sépare."},
+ 'emerald-h:leg':{file:'emerald-leg-r1.webp',rev:1,width:1536,height:1024,note:"Presse à cuisses inclinée : le plateau et les disques coulissent ensemble ; les pieds restent posés."},
+ 'emerald-h:row':{file:'emerald-row-r1.webp',rev:1,width:1774,height:887,note:"Version avec appui poitrine et tour à l’avant, distincte du Low Row."},
  'emerald-h:bike':{file:'emerald-bike-r3.webp',rev:3,note:'Vélo assis : deux positions opposées du pédalage, pas une animation.'},
  'emerald-h:wallpress':{file:'emerald-wallpress-r1.webp',rev:1,width:900,height:1200,note:'Développé wall ball sans lancer : le ballon reste tenu dans les deux positions.'},
  'emerald-h:assistdip':{file:'emerald-dips-r1.webp',rev:1,note:'Essai de style 3D sur la machine du Guide. Deux prises peu séparées de profil.',labels:['Position haute','Position basse']},
