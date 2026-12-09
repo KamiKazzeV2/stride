@@ -103,7 +103,7 @@
   width:min(82cqw,150cqh);height:100%;
   object-fit:contain;object-position:right bottom;z-index:-1;
   transform:scale(var(--lab-camera-scale,1));
-  transform-origin:var(--lab-camera-x,50%) top;
+  transform-origin:var(--lab-camera-x,50%) var(--lab-camera-y,0%);
   --wide-edge:linear-gradient(90deg,transparent 1%,#0004 10%,#000d 20%,#000 29%);
   -webkit-mask-image:var(--wide-edge);mask-image:var(--wide-edge);
 }

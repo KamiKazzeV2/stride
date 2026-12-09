@@ -8,8 +8,8 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.78">
-<script src="../animation-lab/home-card-wide-roster.js?v=1.78"></script>
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.79">
+<script src="../animation-lab/home-card-wide-roster.js?v=1.79"></script>
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -229,9 +229,11 @@ function syncWideArt(){
     const zoom=1+(set.camera.end-1)*t*t*(3-2*t);
     card.style.setProperty('--lab-camera-scale',zoom.toFixed(5));
     card.style.setProperty('--lab-camera-x',set.camera.x+'%');
+    card.style.setProperty('--lab-camera-y',(set.camera.y??0)+'%');
   }else{
     card.style.removeProperty('--lab-camera-scale');
     card.style.removeProperty('--lab-camera-x');
+    card.style.removeProperty('--lab-camera-y');
   }
   card.toggleAttribute('data-wide-baked-dragon',enabled&&set.bakedDragon===true);
   const visible=card.querySelector('.lab-wide-art');

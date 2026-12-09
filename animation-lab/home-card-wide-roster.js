@@ -4,7 +4,7 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'emeraude-homme-large-',final:'emeraude-homme-carte-large-v1.webp'
   }),
   'green/female':Object.freeze({
-    prefix:'emeraude-femme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.31,x:50})
+    prefix:'emeraude-femme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.48,x:64,y:0})
   }),
   'purple/male':Object.freeze({
     prefix:'amethyste-homme-large-',dragonAt:80
@@ -19,22 +19,22 @@ window.strideLabWideRoster=Object.freeze({
     prefix:'saphir-femme-large-',round:true,dragonAt:80
   }),
   'pink/male':Object.freeze({
-    prefix:'quartz-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.21,x:56})
+    prefix:'quartz-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.25,x:64,y:16})
   }),
   'pink/female':Object.freeze({
-    prefix:'quartz-femme-large-',round:true,dragonAt:80,bakedDragon:true
+    prefix:'quartz-femme-large-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.10,x:63,y:24})
   }),
   'yellow/male':Object.freeze({
-    prefix:'or-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.19,x:48})
+    prefix:'or-homme-large-cadre-',frameOverrides:Object.freeze({10:'or-homme-large-poings-10.webp',11:'or-homme-large-poings-11.webp'}),round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.33,x:59,y:11})
   }),
   'yellow/female':Object.freeze({
     prefix:'or-femme-large-',round:true,dragonAt:80,bakedDragon:true
   }),
   'orange/male':Object.freeze({
-    prefix:'ambre-homme-large-cadre-',round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.18,x:55})
+    prefix:'ambre-homme-large-cadre-',frameOverrides:Object.freeze({10:'ambre-homme-large-poings-10.webp',11:'ambre-homme-large-poings-11.webp'}),round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.34,x:66,y:9})
   }),
   'orange/female':Object.freeze({
-    prefix:'ambre-femme-large-',revisedPrefix:'ambre-femme-large-bras-',revisedFrom:4,round:true,dragonAt:80,bakedDragon:true
+    prefix:'ambre-femme-large-',revisedPrefix:'ambre-femme-large-bras-',revisedFrom:4,round:true,dragonAt:80,bakedDragon:true,camera:Object.freeze({end:1.22,x:67,y:8})
   }),
   'red/male':Object.freeze({
     prefix:'rubis-homme-large-',round:true,dragonAt:80,bakedDragon:true
