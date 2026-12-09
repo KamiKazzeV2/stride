@@ -4,7 +4,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
  'emerald-h:assistdip':{file:'emerald-dips-r1.webp',rev:1,note:'Essai de style 3D sur la machine du Guide. Deux prises peu séparées de profil.',labels:['Position haute','Position basse']},
- 'emerald-h:press':{file:'emerald-chest-r1.webp',rev:1,note:'Essai visuel : regard et pile de poids à reprendre.'},
+ 'emerald-h:press':{file:'emerald-chest-r3.webp',rev:3,note:'R3 : regard dans l’axe, plaques et goupille montent ensemble à la poussée.'},
+ 'emerald-h:legext':{file:'emerald-legext-r2.webp',rev:2,note:'R2 : les pieds restent dégagés du cadre et le rouleau accompagne les tibias.'},
  'amethyst-f:press':{file:'amethyst-chest-r1.webp',rev:1,note:'Essai de déclinaison : regard corrigé, pile de poids à reprendre.'},
 };
 const KEY='stride-lab-image-reviews-v1';
