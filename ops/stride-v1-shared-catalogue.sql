@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS stride_catalogue_private.contributors (
  revoked boolean NOT NULL DEFAULT false,
  expires_at timestamptz NOT NULL DEFAULT now()+interval '1 year'
 );
+ALTER TABLE stride_catalogue_private.contributors ADD COLUMN IF NOT EXISTS enrolled_at timestamptz;
+CREATE INDEX IF NOT EXISTS stride_catalogue_enrol_time ON stride_catalogue_private.contributors (enrolled_at);
 CREATE TABLE IF NOT EXISTS stride_catalogue_private.activity (
  reporter uuid NOT NULL REFERENCES stride_catalogue_private.contributors(id),
  gym text NOT NULL REFERENCES public.stride_v1_gyms(name) ON DELETE CASCADE,
@@ -158,11 +160,25 @@ DECLARE
  v_key text;
  v_equipment text:=coalesce(p_equipment,'');
 BEGIN
- IF p_code IS NULL OR p_code !~ '^[a-f0-9]{48}$' THEN RAISE EXCEPTION 'Invalid invitation' USING ERRCODE='42501'; END IF;
+ IF p_code IS NULL OR p_code !~ '^[a-f0-9]{48}$' THEN RAISE EXCEPTION 'Invalid installation' USING ERRCODE='42501'; END IF;
  SELECT id INTO v_uid FROM stride_catalogue_private.contributors
  WHERE code_hash=pg_catalog.sha256(pg_catalog.convert_to(p_code,'UTF8')) AND NOT revoked AND expires_at>now();
- IF v_uid IS NULL THEN RAISE EXCEPTION 'Invalid invitation' USING ERRCODE='42501'; END IF;
- IF p_action='check' THEN RETURN 'ok'; END IF;
+ IF p_action='enrol' THEN
+  IF v_uid IS NOT NULL THEN RETURN 'ok'; END IF;
+  -- The browser keeps an opaque installation credential, never shown to the user.
+  -- Bound public registration across installs as well as writes per install.
+  PERFORM pg_catalog.pg_advisory_xact_lock(92413,202);
+  IF (SELECT count(*) FROM stride_catalogue_private.contributors WHERE enrolled_at>now()-interval '1 hour')>=60
+  OR (SELECT count(*) FROM stride_catalogue_private.contributors WHERE enrolled_at>now()-interval '1 day')>=240
+  THEN RAISE EXCEPTION 'Registration rate limit' USING ERRCODE='P0001'; END IF;
+  INSERT INTO stride_catalogue_private.contributors(code_hash,enrolled_at)
+  VALUES(pg_catalog.sha256(pg_catalog.convert_to(p_code,'UTF8')),now()) ON CONFLICT DO NOTHING;
+  IF NOT EXISTS(SELECT 1 FROM stride_catalogue_private.contributors
+     WHERE code_hash=pg_catalog.sha256(pg_catalog.convert_to(p_code,'UTF8')) AND NOT revoked AND expires_at>now())
+  THEN RAISE EXCEPTION 'Inactive installation' USING ERRCODE='42501'; END IF;
+  RETURN 'ok';
+ END IF;
+ IF v_uid IS NULL THEN RAISE EXCEPTION 'Inactive installation' USING ERRCODE='42501'; END IF;
  IF p_action IS NULL OR p_action NOT IN ('gym','present','absent') OR p_gym IS NULL OR pg_catalog.length(p_gym)>100
  OR p_gym !~ '^[[:alpha:][:digit:] .&’/-]{2,60} — [[:alpha:][:digit:] .&’/-]{2,60}( — [[:alpha:][:digit:] .&’/-]{1,60})?$'
  OR pg_catalog.split_part(p_gym,' — ',1) !~ '[[:alpha:]]' OR pg_catalog.split_part(p_gym,' — ',2) !~ '[[:alpha:]]'
@@ -174,7 +190,9 @@ BEGIN
  SELECT name INTO v_gym FROM public.stride_v1_gyms WHERE stride_catalogue_private.canonical(name)=v_key AND NOT archived;
  IF p_action='gym' THEN
   IF v_gym IS NOT NULL THEN RETURN v_gym; END IF;
+  PERFORM pg_catalog.pg_advisory_xact_lock(92413,203);
   IF (SELECT count(*) FROM stride_catalogue_private.activity WHERE reporter=v_uid AND action='gym' AND at>now()-interval '1 day')>=5
+  OR (SELECT count(*) FROM stride_catalogue_private.activity WHERE action='gym' AND at>now()-interval '1 hour')>=30
   THEN RAISE EXCEPTION 'Daily creation limit' USING ERRCODE='P0001'; END IF;
   INSERT INTO public.stride_v1_gyms(name,display_name) VALUES (p_gym,p_gym);
   INSERT INTO stride_catalogue_private.activity(reporter,gym,equipment,action) VALUES(v_uid,p_gym,'','gym');
@@ -183,7 +201,8 @@ BEGIN
  IF v_gym IS NULL OR NOT EXISTS(SELECT 1 FROM stride_catalogue_private.equipment WHERE key=v_equipment) THEN
   RAISE EXCEPTION 'Unknown gym or equipment' USING ERRCODE='22023'; END IF;
  IF NOT EXISTS(SELECT 1 FROM stride_catalogue_private.activity WHERE reporter=v_uid AND gym=v_gym AND equipment=v_equipment AND action=p_action)
-  AND (SELECT count(*) FROM stride_catalogue_private.activity WHERE reporter=v_uid AND action<>'gym' AND at>now()-interval '1 day')>=40
+  AND ((SELECT count(*) FROM stride_catalogue_private.activity WHERE reporter=v_uid AND action<>'gym' AND at>now()-interval '1 day')>=40
+ OR (SELECT count(*) FROM stride_catalogue_private.activity WHERE action<>'gym' AND at>now()-interval '1 hour')>=300)
  THEN RAISE EXCEPTION 'Daily report limit' USING ERRCODE='P0001'; END IF;
  IF p_action='present' THEN
   IF EXISTS(SELECT 1 FROM public.stride_v1_equipment WHERE gym=v_gym AND exercise=v_equipment AND status='absent')

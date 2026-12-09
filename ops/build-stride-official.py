@@ -12,7 +12,7 @@ if src==dst or src in dst.parents or dst.exists():
     p.error('Choose a new, separate output directory')
 demo_version=(src/'VERSION').read_text().strip()
 version=(Path(__file__).with_name("stride-official-version.txt")).read_text().strip()
-cache_revision="catalogue-2"
+cache_revision="catalogue-3"
 label="1.0" if version=="1.0.0" else version
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
@@ -67,8 +67,8 @@ first_release_notes=['Première version officielle de STRIDE, avec un stockage d
                'Programmes guidés à la salle et à la maison ; reprise de séance et suivi dans le journal.',
                'Vingt avatars et dix thèmes, dont Spectrolite, avec évolution liée à la progression.',
                'Objectifs : le coach comprend mieux les préparations sportives et les priorités écrites librement, avant confirmation.']
-release_notes=['Catalogue officiel commun : partage de salles et confirmation des équipements par invitation individuelle.',
-               'Le premier signalement d’absence indique « À vérifier » ; deux contributeurs différents confirment l’absence.',
+release_notes=['Catalogue officiel commun : partage de salles et confirmation des équipements sans compte ni code.',
+               'Le premier signalement d’absence indique « À vérifier » ; deux installations différentes confirment l’absence.',
                'Aucune salle de la Démo ni aucune information de profil n’est publiée.']
 def changelog(s):
     s=s.replace('## V1.0.0\n','## Démo V1.0.0\n',1)
