@@ -71,6 +71,8 @@ function strideContributionDialog(action,gym,key,reopen,workoutToken){
     gymQueue=gymQueue.filter(q=>q.name!==gym||q.k).map(q=>q.name===gym?{...q,name:result}:q);
     localStorage.setItem(queueKey,JSON.stringify(gymQueue));save();
    }
+   // Do not display success against a read that started before the write.
+   if(syncBusy)await syncBusy;
    await syncGyms();
    changed=true;
    if(!dlg.isConnected)return;

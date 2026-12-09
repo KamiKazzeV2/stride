@@ -183,10 +183,11 @@ BEGIN
   RETURN 'ok';
  END IF;
  IF v_uid IS NULL THEN RAISE EXCEPTION 'Inactive installation' USING ERRCODE='42501'; END IF;
- IF v_action IS NULL OR v_action NOT IN ('gym','present','absent') OR p_gym IS NULL OR pg_catalog.length(p_gym)>100
- OR p_gym !~ '^[[:alpha:][:digit:] .&’/-]{2,60} — [[:alpha:][:digit:] .&’/-]{2,60}( — [[:alpha:][:digit:] .&’/-]{1,60})?$'
+ IF v_action IS NULL OR v_action NOT IN ('gym','present','absent') OR p_gym IS NULL OR pg_catalog.length(p_gym)>150
+ THEN RAISE EXCEPTION 'Invalid gym or action' USING ERRCODE='22023'; END IF;
+ IF v_action='gym' AND (pg_catalog.length(p_gym)>100 OR p_gym !~ '^[[:alpha:][:digit:] .&’/-]{2,60} — [[:alpha:][:digit:] .&’/-]{2,60}( — [[:alpha:][:digit:] .&’/-]{1,60})?$'
  OR pg_catalog.split_part(p_gym,' — ',1) !~ '[[:alpha:]]' OR pg_catalog.split_part(p_gym,' — ',2) !~ '[[:alpha:]]'
- OR stride_catalogue_private.canonical(pg_catalog.split_part(p_gym,' — ',1))='maison'
+ OR stride_catalogue_private.canonical(pg_catalog.split_part(p_gym,' — ',1))='maison')
  THEN RAISE EXCEPTION 'Invalid gym or action' USING ERRCODE='22023'; END IF;
  v_key:=stride_catalogue_private.canonical(p_gym);
  PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_uid::text,14));

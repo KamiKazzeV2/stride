@@ -44,6 +44,7 @@ jobs:
           mkdir site
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
           rm -rf site/demo2/tests
+          python3 source/ops/build-stride-demo-catalogue.py site/demo2
           if [[ -f source/ops/stride-official-source.txt ]]; then
             official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"
             [[ "${official}" =~ ^[0-9a-f]{40}$ ]]
@@ -59,6 +60,27 @@ jobs:
           sed -i 's|stride-lab-offline-|stride-lab-current-offline-|g' site/animation-lab/sw.js
           printf '%s\n' "$ref" > site/BUILD.txt
           touch site/.nojekyll
+          PYTHONPATH=source/ops python3 - <<'PY'
+          from pathlib import Path
+          from stride_catalogue_build import catalogue_script
+          demo=Path("site/demo2")
+          official=Path("site/app")
+          for path,edition,gyms,equipment,reviews in [
+              (demo,"demo","demo_gyms","demo_equipment","stride_demo_catalogue_reviews"),
+              (official,"official","stride_v1_gyms","stride_v1_equipment","stride_v1_catalogue_reviews"),
+          ]:
+              if not path.is_dir():
+                  continue
+              html=(path/"index.html").read_text()
+              assert (path/"stride-gym-reports.js").read_text()==catalogue_script(edition), edition
+              assert all(f"gymAPI('{route}" in html for route in [gyms+"?",equipment+"?","rpc/"+reviews]),edition
+              assert "strideReportAbsenceDialog(gym,equipment,a);" in html, edition
+              wrong="stride_v1_catalogue" if edition=="demo" else "stride_demo_catalogue"
+              assert wrong not in html, edition
+          if official.is_dir():
+              script_demo=(demo/"stride-gym-reports.js").read_text().replace("stride_demo_catalogue_change","stride_v1_catalogue_change").replace("stride-demo-catalogue-contribution-v1","stride-officiel-catalogue-contribution-v1")
+              assert script_demo==(official/"stride-gym-reports.js").read_text(),"Diverging catalogue implementations"
+          PY
           python - <<'PY'
           import hashlib, json
           from pathlib import Path
