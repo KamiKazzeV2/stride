@@ -8,7 +8,7 @@
 <base href="../demo2/">
 @@STYLES@@
 @@LINKS@@
-<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.52">
+<link rel="stylesheet" href="../animation-lab/home-card-fade.css?v=1.53">
 <style>
   /* Simulate the home viewport while displaying just the actual card. */
   html,body { background:transparent!important; }
@@ -24,11 +24,35 @@ const d={theme:'green',powerCharacter:'male'};
 const preview=document.querySelector('#previewCard');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 @@CARD_SOURCE@@
-let progress=100, fade='soft';
+let progress=100, fade='bleed';
+function syncBleed(){
+  const card=preview.firstElementChild, art=card.querySelector('.powerart');
+  let bleed=card.querySelector('.lab-card-bleed');
+  if(!bleed){
+    bleed=document.createElement('span');
+    bleed.className='lab-card-bleed';
+    bleed.setAttribute('aria-hidden','true');
+    const copy=new Image();
+    copy.alt='';
+    bleed.append(copy);
+    card.insertBefore(bleed,art);
+    art.addEventListener('load',syncBleed);
+  }
+  card.dataset.fade=fade;
+  if(fade!=='bleed')return;
+  const copy=bleed.firstElementChild;
+  const src=art.getAttribute('src');
+  if(copy.getAttribute('src')!==src)copy.src=src;
+  copy.dataset.rosterTone=art.dataset.rosterTone;
+  if(art.naturalHeight&&art.clientWidth){
+    const inset=Math.max(0,1-(art.clientHeight*art.naturalWidth/art.naturalHeight)/art.clientWidth);
+    card.style.setProperty('--fit-gap',100*inset+'%');
+  }
+}
 function drawPreview(){
   applyProfileTheme();
   preview.innerHTML=powerMarkup(progress,Math.round(progress*15/100),15);
-  preview.firstElementChild.dataset.fade=fade;
+  syncBleed();
 }
 function reportCard(){
   const rect=preview.firstElementChild?.getBoundingClientRect();
@@ -41,17 +65,17 @@ addEventListener('message',({origin,source,data})=>{
   const changed=theme!==d.theme||character!==d.powerCharacter;
   Object.assign(d,{theme,powerCharacter:character});
   progress=percent;
-  fade=data.fade==='original'?'original':'soft';
+  fade=['original','soft','bleed'].includes(data.fade)?data.fade:'bleed';
   if(changed)drawPreview();
   else {
     drawPower(progress);
-    preview.firstElementChild.dataset.fade=fade;
+    syncBleed();
     preview.querySelector('.powersub').textContent=Math.round(progress*15/100)+' / 15 séances';
   }
   reportCard();
 });
 drawPreview();
 new ResizeObserver(reportCard).observe(preview.firstElementChild);
-addEventListener('resize',reportCard);
+addEventListener('resize',()=>{syncBleed();reportCard()});
 reportCard();
 </script></body></html>
