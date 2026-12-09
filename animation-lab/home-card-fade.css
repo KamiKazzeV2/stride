@@ -1,5 +1,4 @@
-/* Gradual left-edge feather shared by the portrait and registered effects.
-   The first pixels stay transparent; the upper end eases into full opacity. */
+/* The original comparison: widen the transparent feather without changing the box. */
 .routehome .stridepower[data-fade="soft"] {
   --stride-art-fade: linear-gradient(90deg,
     transparent 0% 3%, rgb(0 0 0 / 3%) 7%, rgb(0 0 0 / 14%) 12%,
@@ -11,34 +10,20 @@
   mask-image: var(--stride-art-fade);
 }
 
-/* Extend the real artwork into the left transition, behind the text.
-   Stretch only the outer pixels so no recognizable shapes are duplicated. */
-.routehome .stridepower .lab-card-bleed {
+/* Reconcile the two backdrops without drawing a second portrait or touching
+   the source image, its mask, the dragon overlays, or the progression fill. */
+.routehome .stridepower .lab-card-backdrop {
   display:none;
   position:absolute;inset:0 0 0 auto;
   width:min(62cqw,100cqh);height:100%;
   z-index:-1;pointer-events:none;
 }
-.routehome .stridepower[data-fade="bleed"] .lab-card-bleed {display:block}
-.routehome .stridepower .lab-card-bleed img {
-  position:absolute;inset:0 auto 0 var(--fit-gap,0%);
-  width:calc(100% - var(--fit-gap,0%));height:100%;max-width:none;
-  object-fit:contain;object-position:left bottom;
-  transform-origin:left center;transform:scaleX(-8);
-  --bleed-mask:linear-gradient(90deg,rgb(0 0 0 / 23%),rgb(0 0 0 / 18%) .65%,rgb(0 0 0 / 9%) 1.3%,rgb(0 0 0 / 2%) 2.1%,transparent 2.9%);
-  filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='feather'%3E%3CfeGaussianBlur stdDeviation='0.1 3.2' edgeMode='duplicate'/%3E%3C/filter%3E%3C/svg%3E#feather");
-  -webkit-mask-image:var(--bleed-mask);mask-image:var(--bleed-mask);
-}
-.routehome .stridepower .lab-card-bleed img[data-roster-tone^="opal-"] {
-  filter:url("../demo2/avatar-pack/v1/monochrome/lumiere-blanche.svg#white") blur(.35px);
-}
-.routehome .stridepower[data-fade="bleed"] .powerart {
-  --art-join:linear-gradient(90deg,
-    rgb(0 0 0 / 23%) var(--fit-gap,0%),rgb(0 0 0 / 34%) 7%,
-    rgb(0 0 0 / 66%) 16%,rgb(0 0 0 / 90%) 27%,#000 34%);
-  -webkit-mask-image:var(--art-join);mask-image:var(--art-join);
-}
-.routehome .stridepower[data-fade="bleed"] :is(.stride-roster-overlay,.stride-power-aura) {
-  --overlay-join:linear-gradient(90deg,transparent 1%,rgb(0 0 0 / 12%) 7%,rgb(0 0 0 / 60%) 16%,rgb(0 0 0 / 92%) 24%,#000 30%);
-  -webkit-mask-image:var(--overlay-join);mask-image:var(--overlay-join);
+.routehome .stridepower[data-fade="backdrop"] .lab-card-backdrop {display:block}
+.routehome .stridepower .lab-card-backdrop::before {
+  content:"";
+  position:absolute;top:0;bottom:0;left:-32%;width:65%;
+  background:var(--lab-edge-colors,transparent);
+  --lab-backdrop-feather:linear-gradient(90deg,transparent 0%,#0004 19%,#000b 33%,#000 55%,#000c 73%,#0004 88%,transparent);
+  -webkit-mask-image:var(--lab-backdrop-feather);
+  mask-image:var(--lab-backdrop-feather);
 }
