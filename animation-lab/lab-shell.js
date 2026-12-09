@@ -55,6 +55,7 @@
       module.element.hidden = !current;
     }
     const module = modules[selected];
+    document.documentElement.classList.toggle('lab-image-deck', module.key === 'images');
     if (module.mount && !module.mounted) {
       module.mount(module.element);
       module.mounted = true;
@@ -77,7 +78,7 @@
   }
 
   function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.84').then(module => module.mount(panel)).catch(() => {
+    import('./exercise-images/review.js?v=1.85').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
     });
   }

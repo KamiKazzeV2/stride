@@ -1,4 +1,4 @@
-import {bindReviewGestures} from './review-gestures.js?v=1.84';
+import {bindReviewGestures} from './review-gestures.js?v=1.85';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
@@ -17,24 +17,33 @@ export function mount(panel){
  let reviews={};
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=x}catch{}
  panel.innerHTML=`
- <div class="lab-avatar-intro"><h2>Images d’exercices</h2><small>Lab V1.84</small></div>
- <p class="muted">Les poses du Guide avec les personnages STRIDE. ${catalogue.length} mouvements et variantes du Lab, issus de ${references} fiches. Les animations se valident séparément.</p>
+ <div class="img-review-heading"><h2>Images d’exercices</h2><button type="button" data-open-filters>Choisir</button><button type="button" data-open-sync>Synchro</button></div>
+ <p data-part="count" class="muted" role="status"></p><div data-part="detail"></div>
+ <div class="img-review-nav"><button type="button" data-step="-1" aria-label="Exercice précédent">← Précédent</button><button type="button" data-step="1" aria-label="Exercice suivant">Suivant →</button></div>
+ <div class="img-review-feedback" hidden><span data-part="feedback" role="status"></span> <button type="button" data-undo>Annuler</button></div>
+ <dialog data-panel="filters" class="img-fix-dialog">
+ <form method="dialog"><div class="img-review-heading"><h3>Choisir les images</h3><button value="close">Fermer</button></div></form>
+ <p class="muted">${catalogue.length} mouvements et variantes du Lab, issus de ${references} fiches.</p>
  <div class="img-review-tools">
  <label>Personnage<select data-pick="avatar"></select></label>
  <label>Statut<select data-pick="filter"><option value="">Tous les statuts</option><option value="present">Images disponibles</option><option value="ready">À vérifier</option><option value="ok">Validé</option><option value="fix">À reprendre</option><option value="bad">Incorrect</option><option value="missing">Non produit</option></select></label>
  <label>Rechercher un mouvement<input type="search" data-pick="search" placeholder="Ex. Chest Press"></label>
  <label>Exercice<select data-pick="move"></select></label>
- </div>
- <p data-part="count" class="muted" role="status"></p><div data-part="detail"></div>
- <div class="img-review-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>
- <div class="img-review-feedback" hidden><span data-part="feedback" role="status"></span> <button type="button" data-undo>Annuler</button></div>
+ </div><button type="button" data-select-done>Voir l’exercice</button>
+ </dialog>
+ <dialog data-panel="sync" class="img-fix-dialog">
+ <form method="dialog"><div class="img-review-heading"><h3>Synchro des avis images</h3><button value="close">Fermer</button></div></form>
  <p class="muted" data-part="save" role="status">Les avis sont enregistrés sur cet appareil.</p>
- <div class="img-review-pose"><button type="button" data-sync>Synchroniser mes avis</button><button type="button" data-pair hidden>Activer la synchronisation privée</button></div>
- <button type="button" data-export>Exporter mes avis images</button>`;
+ <div class="img-review-pose"><button type="button" data-sync>Synchroniser mes avis</button><button type="button" data-pair hidden>Activer la synchronisation privée</button><button type="button" data-export>Exporter mes avis images</button></div>
+ </dialog>`;
  const q=x=>panel.querySelector(x),avatar=q('[data-pick=avatar]'),filter=q('[data-pick=filter]'),search=q('[data-pick=search]'),move=q('[data-pick=move]'),detail=q('[data-part=detail]'),notice=q('[data-part=save]');
  let rows=[],pose='left',undo=null,epoch=0,syncing=false,syncTimer=0,syncAgain=false,firstSync=true;
  const dirty=new Set();
  const syncButton=q('[data-sync]'),pairButton=q('[data-pair]');
+ const filters=q('[data-panel=filters]'),syncPanel=q('[data-panel=sync]');
+ q('[data-open-filters]').onclick=()=>filters.showModal();
+ q('[data-select-done]').onclick=()=>filters.close();
+ q('[data-open-sync]').onclick=()=>{syncPanel.showModal();queueSync(0);};
  function queueSync(delay=300){
   clearTimeout(syncTimer);
   syncTimer=setTimeout(runSync,delay);
@@ -69,7 +78,7 @@ export function mount(panel){
   if(syncAgain){syncAgain=false;queueSync();}
  }
  syncButton.onclick=()=>queueSync(0);
- pairButton.onclick=()=>{document.getElementById('lab-tab-animations')?.click();document.getElementById('pair')?.click();queueSync(0);};
+ pairButton.onclick=()=>{syncPanel.close();document.getElementById('lab-tab-animations')?.click();document.getElementById('pair')?.click();queueSync(0);};
  addEventListener('online',()=>queueSync(0));
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!panel.hidden)queueSync(0);});
  document.getElementById('lab-tab-images')?.addEventListener('click',()=>queueSync(0));
@@ -85,7 +94,7 @@ export function mount(panel){
   if(rows.some(x=>x.id===preferred))move.value=preferred;
   move.disabled=!rows.length;
   const built=catalogue.filter(x=>asset(x.id)).length,valid=catalogue.filter(x=>state(x.id)==='ok').length;
-  q('[data-part=count]').textContent=built+' / '+catalogue.length+' disponibles · '+valid+' validé'+(valid===1?'':'s')+' · '+rows.length+' résultat'+(rows.length===1?'':'s');
+  q('[data-part=count]').textContent=avatar.selectedOptions[0].textContent+' · '+built+' / '+catalogue.length+' disponibles · '+valid+' validé'+(valid===1?'':'s')+' · '+rows.length+' résultat'+(rows.length===1?'':'s');
   render();
  }
  const feedback=q('.img-review-feedback');
@@ -103,7 +112,7 @@ export function mount(panel){
   const rest=rows.filter(row=>row.id!==x.id&&asset(row.id)&&state(row.id)==='ready');
   const current=catalogue.indexOf(x),next=rest.find(row=>catalogue.indexOf(row)>current)||rest[0];
   pose='left';refresh(next?.id||x.id);
-  if(next)detail.querySelector('.img-review-frame')?.scrollIntoView({block:'nearest'});
+
  }
  q('[data-undo]').onclick=()=>{
   if(!undo)return;
@@ -112,8 +121,8 @@ export function mount(panel){
   undo=null;feedback.hidden=true;avatar.value=person;pose='left';if(!rows.some(x=>x.id===id)){filter.value='';search.value='';}refresh(id);
  };
  function fixDialog(x,v){
-  if(panel.querySelector('.img-fix-dialog'))return;
-  const dlg=document.createElement('dialog');dlg.className='img-fix-dialog';
+  if(panel.querySelector('.img-fix-comment'))return;
+  const dlg=document.createElement('dialog');dlg.className='img-fix-dialog img-fix-comment';
   dlg.innerHTML='<form><h3>À reprendre</h3><label>Qu’est-ce qui ne va pas ?<textarea aria-label="Commentaire" required maxlength="1600" placeholder="Ex. Les pieds ne touchent pas les pédales…"></textarea></label><div class="img-review-pose"><button type="button" data-cancel>Annuler</button><button type="submit" class="primary">Enregistrer</button></div></form>';
   const memo=dlg.querySelector('textarea');memo.value=reviews[reviewKey(x.id,v)]?.note||'';
   dlg.querySelector('[data-cancel]').onclick=()=>dlg.close();
@@ -125,41 +134,46 @@ export function mount(panel){
   q('[data-step="-1"]').disabled=index<=0;q('[data-step="1"]').disabled=index<0||index>=rows.length-1;
   detail.replaceChildren();
   if(!x){detail.textContent='Aucun exercice ne correspond à ces filtres.';return;}
-  const heading=document.createElement('h3');heading.textContent=x.name;
-  const progress=document.createElement('p');progress.className='muted';progress.textContent=statuses[state(x.id)]||statuses.ready;
-  detail.append(heading,progress);
+  const heading=document.createElement('h3');heading.textContent=x.name;heading.title=x.name;
+  const progress=document.createElement('small');progress.className='muted';progress.textContent=statuses[state(x.id)]||statuses.ready;
+  const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,progress);detail.append(header);
   const v=asset(x.id);
   if(v){
-   const note=document.createElement('p');note.textContent=v.note;detail.append(note);
    const toggles=document.createElement('div');toggles.className='img-review-pose';
+   const stage=document.createElement('div');stage.className='img-review-stage';
    const frame=document.createElement('div');frame.className='img-review-frame';frame.tabIndex=0;
    frame.setAttribute('role','group');frame.setAttribute('aria-label','Image interactive : toucher pour alterner les poses');
-   const img=new Image();img.draggable=false;img.src='./exercise-images/'+v.file;img.alt=x.name+' avec '+avatar.selectedOptions[0].textContent+' : départ et arrivée';frame.append(img);
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),clip=document.createElementNS(ns,'svg'),im=document.createElementNS(ns,'image'),height=v.height??(v.file==='emerald-dips-r1.webp'?960:720),width=v.width??1440,half=width/2;
+   svg.setAttribute('aria-hidden','true');im.setAttribute('href','./exercise-images/'+v.file);im.setAttribute('width',String(width));im.setAttribute('height',String(height));clip.setAttribute('height',String(height));clip.setAttribute('overflow','hidden');clip.append(im);svg.append(clip);frame.append(svg);
    const options=[['left',v.labels?.[0]||'Avant'],['right',v.labels?.[1]||'Après'],['both','Comparer']];
-   const selectPose=()=>{frame.dataset.pose=pose;for(const b of toggles.children)b.setAttribute('aria-pressed',String(b.value===pose));};
+   const selectPose=()=>{frame.dataset.pose=pose;const w=pose==='both'?width:half;svg.setAttribute('viewBox','0 0 '+w+' '+height);clip.setAttribute('width',String(w));im.setAttribute('x',String(pose==='right'?-half:0));for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));};
    for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{pose=key;selectPose()};toggles.append(b);}
+   if(v.note||x.images?.length){const b=document.createElement('button');b.type='button';b.textContent='Référence';b.onclick=()=>referenceDialog(x,v);toggles.append(b);}
    const act=kind=>kind==='fix'?fixDialog(x,v):vote(x,v,kind);
    const shortcuts=document.createElement('div');shortcuts.className='img-review-votes';
+   const play=bindReviewGestures(frame,{flip:()=>{pose=pose==='left'?'right':'left';selectPose()},vote:act});
    for(const [key,label,icon] of [['bad','Incorrect','✕'],['fix','À reprendre','✎'],['ok','Validé','✓']]){
-    const b=document.createElement('button');b.type='button';b.dataset.action=key;b.textContent=icon+' '+label;b.onclick=()=>act(key);shortcuts.append(b);
+    const b=document.createElement('button');b.type='button';b.dataset.action=key;b.textContent=icon+' '+label;b.onclick=()=>play(key);shortcuts.append(b);
    }
-   const hint=document.createElement('small');hint.className='muted';hint.textContent='Tap : avant/après · ← Incorrect · ↓ À reprendre · → Validé';
-   bindReviewGestures(frame,{flip:()=>{pose=pose==='left'?'right':'left';selectPose()},vote:act});
-   selectPose();detail.append(toggles,hint,frame,shortcuts);
-   const previous=reviews[reviewKey(x.id,v)]?.note;if(previous){const note=document.createElement('p');note.className='muted';note.textContent='Ton commentaire : '+previous;detail.append(note);}
+   selectPose();stage.append(frame);detail.append(toggles,stage,shortcuts);
   }else{
-   const msg=document.createElement('p');msg.textContent='L’illustration de ce personnage n’est pas encore disponible pour cet exercice.';detail.append(msg);
+   const msg=document.createElement('p');msg.className='img-review-empty';msg.textContent='L’illustration de ce personnage n’est pas encore disponible pour cet exercice.';detail.append(msg);
+   if(x.images?.length){const b=document.createElement('button');b.textContent='Voir le mannequin';b.onclick=()=>referenceDialog(x,null);detail.append(b);}
   }
-  if(x.images?.length){const box=document.createElement('details'),title=document.createElement('summary');title.textContent='Comparer au mannequin du Guide';box.append(title);
-   box.addEventListener('toggle',()=>{if(!box.open||box.children.length>1)return;
-    const refs=document.createElement('div');refs.className='img-review-ref';
-    for(const source of x.images){if(!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}box.append(refs);});
-   detail.append(box);
-  }
+ }
+ function referenceDialog(x,v){
+  const dlg=document.createElement('dialog');dlg.className='img-fix-dialog';
+  const t=document.createElement('h3');t.textContent='Référence · '+x.name;dlg.append(t);
+  const note=v&&(reviews[reviewKey(x.id,v)]?.note||v.note);
+  if(note){const text=document.createElement('p');text.textContent=note;dlg.append(text);}
+  const refs=document.createElement('div');refs.className='img-review-ref';
+  for(const source of x.images||[]){if(!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
+  const close=document.createElement('button');close.type='button';close.textContent='Fermer';close.onclick=()=>dlg.close();dlg.append(close);
+  dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
  for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});
  move.addEventListener('change',()=>{pose='left';render();});
- for(const b of panel.querySelectorAll('[data-step]'))b.onclick=()=>{const index=move.selectedIndex+Number(b.dataset.step);if(index>=0&&index<rows.length){move.selectedIndex=index;pose='left';render();detail.querySelector('h3')?.scrollIntoView({block:'nearest'});}};
+ for(const b of panel.querySelectorAll('[data-step]'))b.onclick=()=>{const index=move.selectedIndex+Number(b.dataset.step);if(index>=0&&index<rows.length){move.selectedIndex=index;pose='left';render();}};
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  refresh('press');queueSync(0);
 }
