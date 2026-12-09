@@ -29,6 +29,8 @@
     const spectral=key=>key.startsWith('spectrolite-');
     const extraDragon=key=>opalEdition.has(key)||spectral(key);
     const spectralArt=(key,n)=>{
+      // Keep the twelve anchors; the first five are relaxed before the lift at 41%.
+      if(n<=5)return new URL(key+'/repos-f'+n+'.webp?v=1.50',root).href;
       const fierce=key==='spectrolite-femme'&&n===11;
       return new URL(key+'/'+(fierce?'focus-':n>=9?'ultime-':'')+'f'+n+'.webp?v='+(fierce?'1.48':n>=9?'1.46':'1.45'),root).href;
     };
