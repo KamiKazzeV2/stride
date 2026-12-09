@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:abduct':{file:'emerald-abduct-r2.webp',rev:2,width:1536,height:1024,note:"R2 : les coussins restent à l’extérieur des genoux et la goupille suit les plaques soulevées."},
+ 'emerald-h:curl':{file:'emerald-curl-r2.webp',rev:2,width:1774,height:887,note:"R2 : départ pile fermée, puis la goupille et les plaques sélectionnées montent ensemble."},
+ 'emerald-h:tri':{file:'emerald-tri-r1.webp',rev:1,width:1536,height:1024,note:"Poulie haute : la barre descend tandis que les plaques sélectionnées montent."},
+ 'emerald-h:hammercurl':{file:'emerald-hammercurl-r2.webp',rev:2,width:1254,height:1254,note:"Deux haltères en prise neutre, même posture et regard dans l’axe."},
  'emerald-h:lowrow':{file:'emerald-lowrow-r2.webp',rev:2,width:1774,height:887,note:"La poignée vient vers les côtes, les pieds restent calés et la pile se sépare."},
  'emerald-h:leg':{file:'emerald-leg-r1.webp',rev:1,width:1536,height:1024,note:"Presse à cuisses inclinée : le plateau et les disques coulissent ensemble ; les pieds restent posés."},
  'emerald-h:row':{file:'emerald-row-r1.webp',rev:1,width:1774,height:887,note:"Version avec appui poitrine et tour à l’avant, distincte du Low Row."},
