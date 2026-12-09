@@ -98,3 +98,9 @@ html {
 .lab-card-shortcuts button,.lab-card-nav button {min-height:44px;padding:.45rem .25rem}
 .lab-card-shortcuts button[aria-pressed="true"] {border-color:var(--accent);color:var(--accent)}
 body:has(#lab-tab-cartes[aria-selected="true"]) #labInstallHelp {display:none}
+
+.lab-card-fade {
+  width:min(100%,393px);margin:0 auto .65rem;display:flex;align-items:center;
+  justify-content:space-between;gap:.5rem;font-size:.88rem;
+}
+.lab-card-fade select {min-height:44px;font-size:16px;flex-shrink:0}

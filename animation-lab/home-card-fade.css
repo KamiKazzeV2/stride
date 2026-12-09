@@ -1,0 +1,12 @@
+/* Gradual left-edge feather shared by the portrait and registered effects.
+   The first pixels stay transparent; the upper end eases into full opacity. */
+.routehome .stridepower[data-fade="soft"] {
+  --stride-art-fade: linear-gradient(90deg,
+    transparent 0% 3%, rgb(0 0 0 / 3%) 7%, rgb(0 0 0 / 14%) 12%,
+    rgb(0 0 0 / 40%) 18%, rgb(0 0 0 / 69%) 24%,
+    rgb(0 0 0 / 91%) 30%, #000 36%);
+}
+.routehome .stridepower[data-fade="soft"] :is(.powerart, .stride-roster-overlay, .stride-power-aura) {
+  -webkit-mask-image: var(--stride-art-fade);
+  mask-image: var(--stride-art-fade);
+}

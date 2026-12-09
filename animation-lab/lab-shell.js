@@ -88,10 +88,11 @@
         <button type="button" data-percent="0">0 %</button><button type="button" data-percent="40">40 %</button>
         <button type="button" data-percent="80">80 %</button><button type="button" data-percent="100">100 %</button>
       </div>
+      <label class="lab-card-fade">Fondu du portrait <select id="lab-card-fade"><option value="soft">Plus doux</option><option value="original">Actuel (Démo)</option></select></label>
       <div class="lab-card-nav"><button type="button" data-step="-1">← Précédent</button><button type="button" data-step="1">Suivant →</button></div>`;
     const q = selector => panel.querySelector(selector);
-    const select = q('select'), frame = q('iframe'), viewport = q('.lab-card-window'),
-      slider = q('input'), output = q('output'), status = q('#lab-card-status');
+    const select = q('#lab-card-character'), frame = q('iframe'), viewport = q('.lab-card-window'),
+      slider = q('input'), fade = q('#lab-card-fade'), output = q('output'), status = q('#lab-card-status');
     const themes = [
       ['green','Émeraude'],['purple','Améthyste'],['blue','Saphir'],['pink','Quartz rose'],['yellow','Or'],
       ['orange','Ambre'],['red','Rubis'],['obsidienne','Obsidienne'],['opale','Opale'],['spectrolite','Spectrolite'],
@@ -111,7 +112,7 @@
       output.value = percent + ' %';
       slider.setAttribute('aria-valuetext', output.value);
       for (const b of panel.querySelectorAll('[data-percent]')) b.setAttribute('aria-pressed',String(Number(b.dataset.percent)===percent));
-      if (ready) frame.contentWindow.postMessage({type:'stride-lab-card-set',theme,character,percent}, location.origin);
+      if (ready) frame.contentWindow.postMessage({type:'stride-lab-card-set',theme,character,percent,fade:fade.value}, location.origin);
     };
     addEventListener('message', ({origin,source,data}) => {
       if (origin!==location.origin || source!==frame.contentWindow || data?.type!=='stride-lab-card-measured') return;
@@ -133,6 +134,7 @@
       }, 3500);
     });
     select.addEventListener('change', sync);
+    fade.addEventListener('change', sync);
     slider.addEventListener('input', sync);
     for (const button of panel.querySelectorAll('[data-percent]')) button.addEventListener('click', () => {
       slider.value = button.dataset.percent;
