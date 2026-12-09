@@ -47,5 +47,11 @@ window.strideLabWideRoster=Object.freeze({
   }),
   'obsidienne/female':Object.freeze({
     prefix:'obsidienne-femme-large-',round:true,dragonAt:80,bakedDragon:true
+  }),
+  'opale/male':Object.freeze({
+    prefix:'opale-homme-large-',round:true,dragonAt:80,bakedDragon:true
+  }),
+  'opale/female':Object.freeze({
+    prefix:'opale-femme-large-',round:true,dragonAt:80,bakedDragon:true
   })
 });
