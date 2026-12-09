@@ -28,11 +28,11 @@
     const opalEdition=new Set(['opale-homme','opale-femme']);
     const spectral=key=>key.startsWith('spectrolite-');
     const extraDragon=key=>opalEdition.has(key)||spectral(key);
-    const spectralArt=(key,n)=>new URL(key+'/f'+n+'.webp?v=1.45',root).href;
+    const spectralArt=(key,n)=>new URL(key+'/'+(n>=9?'ultime-':'')+'f'+n+'.webp?v='+(n>=9?'1.46':'1.45'),root).href;
     const opalArt=(key,n)=>new URL(key+'/perle/'+(key==='opale-femme'
       ?'nacre-f'+n+'.webp?v=1.43'+(n<9?'&lumiere=blanche':'')
       :(n>=9?'blanc-':'')+'f'+n+'.webp?v='+(n>=9?'1.42':'1.41')),root).href;
-    const spectralDragon=key=>spectral(key)?['dragon.svg','collier.svg'].map(part=>new URL(key+'/'+part+'?v=1.45',root).href):
+    const spectralDragon=key=>spectral(key)?['dragon.svg','collier.svg'].map(part=>new URL(key+'/'+part+'?v=1.46',root).href):
       key.endsWith('-homme')?[originalDragon(),dragonNeck()]:[femaleDragon(),femaleNeck()];
     const femaleArt=n=>new URL(obsidianWoman+'/rework/'+(n>=9?'impact-':'')+'f'+n+'.webp?v='+(n>=9?'1.43':'1.37'),root).href;
     // Preserve the approved anchors and subdivide only the three largest pose changes.
@@ -170,7 +170,7 @@
           if(!d.getAttribute('src'))d.src=headSrc;
           if(!neck.getAttribute('src'))neck.src=neckSrc;
           row.style.setProperty('--mono-dragon-focus',String(enabled.checked?rise:0));
-          row.style.setProperty('--opal-dragon-opacity',String(enabled.checked?.90*rise:0));
+          row.style.setProperty('--opal-dragon-opacity',String(enabled.checked?(spectral(key) ? .97 : .90)*rise:0));
         }else{
           if(dragonFade>0&&!d.getAttribute('src'))d.src=new URL(key+'/dragon.webp'+revision,root).href;
           d.style.opacity=String(dragonFade);
