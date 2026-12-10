@@ -1,18 +1,20 @@
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,label])=>[['h','Homme'],['f','Femme']].map(([sex,name])=>[key+'-'+sex,label+' · '+name]));
 const ready={
- 'amethyst-f':{crop:[222,575],color:'#b989e7',sample:['M58 245Q71 234 88 243Q97 258 91 286Q85 309 73 328Q68 336 61 326Q53 308 52 285Q45 265 58 245Z','M60 220Q80 210 101 222L101 249Q87 267 65 253Q55 244 60 220Z']},
- 'obsidian-h':{crop:[244,549],color:'#868d98',sample:['M56 239Q67 225 83 234Q94 248 93 270Q86 297 75 318Q66 330 57 321Q49 303 49 277Q48 254 56 239Z','M63 226Q82 216 101 225L101 249Q87 264 65 253Q55 245 63 226Z']},
- 'emerald-h':{crop:[245,547],color:'#75c382',sample:['M59 234Q69 229 81 239Q89 248 90 272Q85 296 75 318Q70 331 59 330Q53 312 51 292Q46 262 59 234Z','M63 218Q82 210 101 221L101 245Q88 259 65 250Q57 240 63 218Z']},
- 'emerald-f':{crop:[233,554],color:'#75c382',sample:['M55 242Q71 234 89 248Q93 268 88 284Q79 309 68 324Q58 331 54 310L48 280Q46 260 55 242Z','M63 214Q82 205 100 217L100 247Q90 263 70 255Q55 248 63 214Z']}
+ 'opal-h':{crop:[240,549],color:'#e4edf3',strength:[.66,.56],sample:['M53 248Q65 238 85 246Q96 256 90 284Q84 307 74 320Q65 329 57 321Q52 303 49 281Q46 262 53 248Z','M61 233Q79 224 101 233L101 254Q92 269 80 273Q66 274 61 264Q57 256 61 233Z']},
+ 'amethyst-f':{crop:[222,575],color:'#c493f2',strength:[.80,.69],sample:['M58 245Q71 234 88 243Q97 258 91 286Q85 309 73 328Q68 336 61 326Q53 308 52 285Q45 265 58 245Z','M60 220Q80 210 101 222L101 249Q87 267 65 253Q55 244 60 220Z']},
+ 'obsidian-h':{crop:[244,549],color:'#909ca9',strength:[.79,.68],outline:'#b3bdc8',sample:['M56 239Q67 225 83 234Q94 248 93 270Q86 297 75 318Q66 330 57 321Q49 303 49 277Q48 254 56 239Z','M63 226Q82 216 101 225L101 249Q87 264 65 253Q55 245 63 226Z']},
+ 'emerald-h':{crop:[245,547],color:'#75c382',strength:[.69,.55],sample:['M59 234Q69 229 81 239Q89 248 90 272Q85 296 75 318Q70 331 59 330Q53 312 51 292Q46 262 59 234Z','M63 218Q82 210 101 221L101 245Q88 259 65 250Q57 240 63 218Z']},
+ 'emerald-f':{crop:[233,554],color:'#7ad087',strength:[.80,.68],sample:['M55 242Q71 234 89 248Q93 268 88 284Q79 309 68 324Q58 331 54 310L48 280Q46 260 55 242Z','M63 214Q82 205 100 217L100 247Q90 263 70 255Q55 248 63 214Z']}
 };
 let renderId=0;
 function art(id,body,back){
  const offset=body.crop[back],mask='lab-zone-mask-'+(++renderId);
  const image='<image href="./zone-avatars/'+id+'.webp?v=1" x="-'+offset+'" width="1000" height="500"/>';
- const d=body.sample[back],opacity=back ? .38 : .62;
+ const d=body.sample[back],opacity=body.strength[back] ?? (back ? .60 : .74);
+ const outline=body.outline?' stroke="'+body.outline+'" stroke-opacity=".68" stroke-width="2.2" stroke-linejoin="round"':'';
  const paint='<path d="'+d+'"/><path d="'+d+'" transform="translate(205 0) scale(-1 1)"/>';
- return '<svg viewBox="0 0 205 500" aria-hidden="true"><defs><mask id="'+mask+'" x="0" y="0" width="205" height="500" maskUnits="userSpaceOnUse" style="mask-type:alpha">'+image+'</mask></defs>'+image+'<g mask="url(#'+mask+')" fill="'+body.color+'" opacity="'+opacity+'">'+paint+'</g></svg>';
+ return '<svg viewBox="0 0 205 500" aria-hidden="true"><defs><mask id="'+mask+'" x="0" y="0" width="205" height="500" maskUnits="userSpaceOnUse" style="mask-type:alpha">'+image+'</mask></defs>'+image+'<g mask="url(#'+mask+')" fill="'+body.color+'" fill-opacity="'+opacity+'"'+outline+'>'+paint+'</g></svg>';
 }
 export function mount(panel){
  const css=document.createElement('style');css.textContent=`

@@ -6,6 +6,7 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:hammercurl':{"file":"emerald-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même position debout et deux haltères dans les deux poses."},
  'emerald-f:pec':{"file":"emerald-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté assis : mêmes poignées et appareil fixe dans les deux positions."},
  'emerald-f:legext':{"file":"emerald-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le rouleau accompagne les tibias, le dossier et les poignées restent fixes."},
  'emerald-f:smithbench':{"file":"emerald-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : même banc, pieds stables, barre sur ses rails."},
