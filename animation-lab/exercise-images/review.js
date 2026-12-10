@@ -6,6 +6,15 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:dbshoulder':{"file":"emerald-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules : appuis et banc stables, deux phases."},
+ 'emerald-f:cardio-1':{"file":"emerald-f-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : selle, guidon et pédales engagés."},
+ 'emerald-f:press':{"file":"emerald-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chest press : siège et pivot fixes, trajectoire des poignées visible."},
+ 'emerald-f:strideMarch':{"file":"emerald-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou et bras opposés, alternance des appuis."},
+ 'emerald-f:strideWarm-1':{"file":"emerald-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou et bras opposés, fiche d’échauffement."},
+ 'emerald-f:strideCoord-1':{"file":"emerald-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : alternance des appuis, fiche coordination."},
+ 'emerald-f:strideCool-1':{"file":"emerald-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : alternance des appuis, fiche retour au calme."},
+ 'emerald-f:ergstairs':{"file":"emerald-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier rotatif : appuis sur deux marches, machine entière."},
+ 'emerald-f:strideCorePlay-3':{"file":"emerald-f-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Quatre appuis : les deux mains et les deux genoux restent au sol."},
  'emerald-f:kbgoblet':{"file":"emerald-f-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell, pieds stables, deux phases carrées."},
  'emerald-f:walkmill':{"file":"emerald-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Marche sur tapis : corps et appareil entiers, appuis visibles."},
  'emerald-h:farmcarry':{"file":"emerald-farmcarry-r1.webp","rev":1,"width":1774,"height":887,"note":"Prends un haltère par main et marche dans un espace dégagé, buste droit et épaules de niveau."},
