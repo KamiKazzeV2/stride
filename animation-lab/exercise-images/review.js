@@ -6,6 +6,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:pec':{"file":"emerald-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté assis : mêmes poignées et appareil fixe dans les deux positions."},
+ 'emerald-f:legext':{"file":"emerald-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le rouleau accompagne les tibias, le dossier et les poignées restent fixes."},
  'emerald-f:smithbench':{"file":"emerald-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : même banc, pieds stables, barre sur ses rails."},
  'emerald-f:row':{"file":"emerald-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis : poitrine en appui et pieds fixes, poignée ramenée aux côtes."},
  'emerald-f:sideplank':{"file":"emerald-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral : appuis constants, bassin relevé sur la seconde vue."},
