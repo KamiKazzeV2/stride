@@ -3,13 +3,13 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
- 'emerald-h:press':{file:'emerald-press-r4.webp',rev:4,width:1254,height:1254,note:"Levier rigide, axe fixe ; seul le bras de la machine pivote quand on pousse."},
+ 'emerald-h:press':{file:'emerald-press-r5.webp',rev:5,width:1774,height:887,note:"Même mouvement, cadrage carré pour chaque pose. Sépare les deux temps en gardant les pieds bien calés."},
+ 'emerald-h:ergski':{file:'emerald-ergski-r3.webp',rev:3,width:1774,height:887,note:"Cadrage carré, machine et poulies du haut visibles dans les deux poses."},
+ 'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r4.webp',rev:4,width:1774,height:887,note:"Machine visible du haut jusqu’au sol ; garde les coudes près du corps."},
  'emerald-h:abduct':{file:'emerald-abduct-r3.webp',rev:3,width:1774,height:887,note:"Genoux contre l’intérieur des coussins latéraux, pieds sur les repose-pieds mobiles. Ouvre les genoux sans décoller le bassin."},
- 'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r3.webp',rev:3,width:1774,height:887,note:"Tête dans l’axe, regard fixe vers l’avant et coudes près du corps."},
  'emerald-h:hack':{file:'emerald-hack-r2.webp',rev:2,width:1774,height:887,note:"Le chariot descend le long des rails fixes ; la plateforme et les appuis ne bougent pas."},
  'emerald-h:incline':{file:'emerald-incline-r2.webp',rev:2,width:1254,height:1254,note:"Siège fixe : pousse vers le haut et l’avant en suivant la rotation du levier."},
  'emerald-h:curl':{file:'emerald-curl-r3.webp',rev:3,width:1774,height:887,note:"Même levier solidaire des poignées et même axe aligné avec les coudes. Les bras restent appuyés."},
- 'emerald-h:ergski':{file:'emerald-ergski-r2.webp',rev:2,width:1536,height:1024,note:"Machine entière visible : poulies du haut, cordes et poignées jusqu’au châssis."},
  'emerald-h:lowrow':{file:'emerald-lowrow-r3.webp',rev:3,width:1774,height:887,note:"Face à la colonne : câble à hauteur de taille, pieds sur le support, poignée ramenée vers le ventre."},
  'emerald-h:mobilityHip':{file:'emerald-mobilityHip-r7.webp',rev:7,width:1774,height:887,note:"Garde la main sur le montant et le pied d’appui au sol. Balaye doucement d’avant en arrière sans tourner le bassin."},
  'emerald-h:pullover':{file:'emerald-pullover-r3.webp',rev:3,width:1774,height:887,note:"Même bâti et même dossier : seules les pièces mobiles s’abaissent autour du pivot."},
