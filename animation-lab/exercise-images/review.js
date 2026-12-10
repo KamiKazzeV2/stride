@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:dbrow':{"file":"emerald-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un haltère : main et genou sur le banc, pied opposé au sol."},
+ 'emerald-f:trxrow':{"file":"emerald-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage aux sangles : ancrage et appuis fixes, coudes fléchis à la fin."},
+ 'emerald-f:belt':{"file":"emerald-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Belt squat : même station, pieds et mains en place, ceinture reliée à la charge."},
+ 'emerald-f:highrow':{"file":"emerald-f-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut à disques : même siège et même axe de levier, poitrine contre le support."},
  'emerald-f:incline':{"file":"emerald-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné : siège et pieds fixes, levier sur les mêmes pivots."},
  'emerald-f:standingham':{"file":"emerald-f-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : appui fixe et flexion de la jambe au contact du rouleau."},
  'emerald-f:barpullover':{"file":"emerald-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre : même banc, pieds au sol et déplacement de la barre derrière la tête."},
