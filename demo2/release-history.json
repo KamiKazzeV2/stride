@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.9",
+  "currentVersion": "1.0.10",
   "entries": [
+    {
+      "version": "1.0.10",
+      "displayVersion": "1.0.10",
+      "summary": [
+        "Dans le Guide, les illustrations gardent leur cadrage complet, sans couper le personnage ni la machine."
+      ]
+    },
     {
       "version": "1.0.9",
       "displayVersion": "1.0.9",

@@ -256,3 +256,17 @@ body.training .routevisual .stride-character-exercise .stride-bike-pilot-side{
 .stride-bike-pilot-pair figure{margin:0;min-width:0}
 .stride-bike-pilot-pair svg{width:min(26vw,120px);height:min(50dvh,265px)}
 .stride-bike-pilot-pair figcaption{font-size:12px}
+
+/* Guide uses the same aspect-fit as the exercise thumbnail, without cutting the pose. */
+#techdialog .stride-character-exercise .stride-mannequin-frame,
+#strideExerciseInfo .stride-character-exercise .stride-mannequin-frame{
+ container-type:size;display:grid;place-items:center;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#techdialog .stride-character-exercise .stride-avatar-frame-button,
+#strideExerciseInfo .stride-character-exercise .stride-avatar-frame-button{
+ width:min(100%,calc(100cqh * var(--stride-pose-ratio,1)))!important;
+ height:min(100%,calc(100cqw / var(--stride-pose-ratio,1)))!important;
+ max-height:100%!important;border-radius:14px!important;overflow:hidden;
+ box-shadow:0 6px 16px #0003!important;
+}
