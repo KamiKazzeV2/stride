@@ -1,6 +1,8 @@
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,label])=>[['h','Homme'],['f','Femme']].map(([sex,name])=>[key+'-'+sex,label+' · '+name]));
 const ready={
+ 'rose-f':{crop:[232,557],color:'#ee8fbd',strength:[.77,.64],sample:['M56 228Q69 220 86 234Q93 251 90 272Q85 296 75 318Q66 330 57 322Q50 307 49 286Q45 256 56 228Z','M61 220Q80 210 101 222L101 245Q91 263 78 261Q62 259 59 248Q55 237 61 220Z']},
+ 'amethyst-h':{crop:[243,547],color:'#c493f2',strength:[.80,.69],sample:['M55 233Q67 225 85 239Q93 251 91 275Q84 303 73 323Q65 335 57 325Q49 307 48 285Q45 261 55 233Z','M62 219Q80 210 101 221L101 245Q91 263 78 263Q63 260 59 249Q54 237 62 219Z']},
  'opal-f':{crop:[231,566],color:'#e4edf3',strength:[.65,.56],sample:['M56 238Q68 228 86 240Q94 254 91 276Q85 302 74 320Q65 331 57 322Q50 307 49 286Q45 265 56 238Z','M61 220Q80 210 101 222L101 245Q91 263 78 261Q62 259 59 248Q55 237 61 220Z']},
  'amber-h':{crop:[229,565],color:'#ef9d59',strength:[.77,.64],sample:['M56 247Q69 235 85 245Q94 259 91 282Q86 303 73 324Q65 335 57 329Q49 313 47 289Q45 265 56 247Z','M61 231Q80 219 101 231L101 253Q90 270 78 271Q64 269 59 258Q54 247 61 231Z']},
  'gold-f':{crop:[228,566],color:'#e4b75c',strength:[.77,.64],sample:['M56 228Q69 221 86 234Q95 250 90 273Q85 296 75 318Q66 330 57 322Q50 307 49 286Q45 256 56 228Z','M61 218Q80 207 101 219L101 245Q90 263 78 263Q63 261 59 248Q55 237 61 218Z']},

@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:incline':{"file":"emerald-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné : siège et pieds fixes, levier sur les mêmes pivots."},
+ 'emerald-f:standingham':{"file":"emerald-f-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : appui fixe et flexion de la jambe au contact du rouleau."},
+ 'emerald-f:barpullover':{"file":"emerald-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre : même banc, pieds au sol et déplacement de la barre derrière la tête."},
+ 'emerald-f:strideWallPush':{"file":"emerald-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Les mains restent au mur et les pieds gardent le même appui."},
+ 'emerald-f:strideCircuit-2':{"file":"emerald-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Variante identique du circuit ; avis propres à cette fiche."},
  'emerald-f:cablecurl':{"file":"emerald-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : câble tendu, même poignée et pieds stables."},
  'emerald-f:seatedcalf':{"file":"emerald-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds sur le support, coussin et levier accompagnent la montée."},
  'emerald-f:backext':{"file":"emerald-f-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension du dos au banc : chevilles calées, même support de hanches."},
