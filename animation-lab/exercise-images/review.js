@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:ergski':{file:'emerald-ergski-r1.webp',rev:1,width:1536,height:1024,note:"Pieds stables pendant la charnière et les deux poignées restent reliées aux câbles."},
+ 'emerald-h:strideCircuit-3':{file:'emerald-strideCircuit-3-r1.webp',rev:1,width:1536,height:1024,note:"Deux réceptions alternées, une jambe en appui et l’autre derrière."},
+ 'emerald-h:incline':{file:'emerald-incline-r1.webp',rev:1,width:1774,height:887,note:"Dossier incliné, pieds stables, deux poignées et disques solidaires des bras de la machine."},
  'emerald-h:strideCoord-2':{file:'emerald-strideCoord-2-r2.webp',rev:2,width:2172,height:724,columns:3,note:"Trois vues du pas latéral sans saut ; le pied d’appui reste en place."},
  'emerald-h:strideAgility':{file:'emerald-strideCoord-2-r2.webp',rev:2,width:2172,height:724,columns:3,note:"Repère du pas latéral uniquement, pas de tout le circuit."},
  'emerald-h:mobilityAnkle':{file:'emerald-mobilityAnkle-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Variante assise des consignes du Guide ; seul le pied levé tourne."},
