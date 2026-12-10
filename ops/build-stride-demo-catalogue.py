@@ -21,6 +21,22 @@ notes=['Catalogue Démo partagé sans code, distinct du catalogue officiel.',
        'Machine absente : premier signalement « À vérifier » ; le second confirme l’absence, y compris par la même personne lors d’une autre séance.']
 edit('index.html',lambda s:catalogue_index(s,'demo'))
 (a.stage/'stride-gym-reports.js').write_text(catalogue_script('demo'))
+if (a.stage/'stride-exercise-avatar-atlas.js').is_file():
+    def avatar_markup(s):
+        s=re.sub(r'(<meta name="application-version" content=")[^"]+',lambda m:m[1]+version,s,count=1)
+        s=s.replace('stride-session-ui.css?v=0.44.52','stride-session-ui.css?v='+version)
+        s=s.replace('<script src="./stride-session-ui.js?v=0.44.53"></script>',
+                    '<script src="./stride-exercise-avatar-atlas.js?v='+version+'"></script><script src="./stride-session-ui.js?v='+version+'"></script>')
+        s=s.replace('avec des mannequins','avec des illustrations')
+        if (a.stage/'stride-gym-expansion.js').is_file():
+            s=s.replace('<script src="./stride-session-ui.js?v='+version+'"></script>',
+                        '<script src="./stride-session-ui.js?v='+version+'"></script><script src="./stride-gym-expansion.js?v='+version+'"></script>')
+            s=s.replace('strideInstallExerciseGallery();strideBindWakeEvents();bootProfile();',
+                        'strideInstallGymExpansion();strideInstallExerciseGallery();strideBindWakeEvents();bootProfile();',1)
+
+        return s
+    edit('index.html',avatar_markup)
+
 edit('sw.js',lambda s:re.sub(r"(const C='[^']+)(')",r"\1-catalogue-5\2",s,count=1))
 def history(s):
     h=json.loads(s)

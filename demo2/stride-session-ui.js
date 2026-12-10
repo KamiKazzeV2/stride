@@ -1,4 +1,43 @@
 /* STRIDE Démo: gym session presentation; all state remains in the current local profile. */
+// Use immutable, approved Lab artwork. The selected character is not modified.
+const strideAvatarImageRoot='../animation-lab/exercise-images/';
+function strideAvatarAtlasEntry(k){
+ const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
+ if(!a)return null;
+ const grouped={
+  cardio:['Vélo droit','Elliptique'],
+  strideWarm:['Marche sur place','Cercles de bras','Cercles de cheville'],
+  strideCoord:['Marche sur place','Step Jack'],
+  strideCool:['Marche sur place','Cercles de bras','Cercles de cheville'],
+  strideCircuit:['Squat poids du corps','Pompes au mur','Patineur'],
+  strideCorePlay:['Pont fessier','Bird Dog','Appui mains et genoux']
+ };
+ const make=(key,title='')=>{
+  if(!Object.hasOwn(a,key))return [];
+  const [file,width,height,count]=a[key],span=width/count;
+  return Array.from({length:count},(_,i)=>{
+   const phase=count===1?'':i===0?'Avant':i===count-1?'Après':'Milieu';
+   const label=[title,phase].filter(Boolean).join(' · ')||'Illustration';
+   return {url:strideAvatarImageRoot+file,label,pose:[i*span,span,width,height]};
+  });
+ };
+ const images=Object.hasOwn(grouped,k)?grouped[k].flatMap((title,i)=>make(k+'-'+(i+1),title)):make(k);
+ return images.length?{art:true,images}:null;
+}
+let stridePoseClipId=0;
+function stridePoseSvg(src,pose,attrs=''){
+ const [x,w,total,h]=pose,id='stride-pose-clip-'+(++stridePoseClipId);
+ return '<svg class="stride-avatar-pose" xmlns="http://www.w3.org/2000/svg" '+attrs+' viewBox="'+x+' 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" overflow="hidden"><defs><clipPath id="'+id+'"><rect x="'+x+'" y="0" width="'+w+'" height="'+h+'"/></clipPath></defs><image clip-path="url(#'+id+')" href="'+esc(src)+'" x="0" y="0" width="'+total+'" height="'+h+'"/></svg>';
+}
+function strideAvatarCard(k,entry){
+ const n=entry.images.length,title=strideExerciseTitle(k);
+ return '<div class="stride-mannequin stride-character-exercise"><div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideCarouselSync(this)" onkeydown="strideCarouselKey(event,this)">'+entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('')+'</div>'+(n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'')+'<small class="stride-mannequin-count">1 / '+n+'</small></div>';
+}
+function strideOpenAvatarExercise(button){
+ const k=button.dataset.avatarKey,entry=strideAvatarAtlasEntry(k);
+ if(!entry)return;
+ strideOpenExerciseGallery(entry.images.map(im=>({src:im.url,pose:im.pose,label:im.label,title:strideExerciseTitle(k)})),Number(button.dataset.avatarIndex)||0,button);
+}
 function strideOpenExerciseGallery(sources,start=0,trigger=null){
  if(!sources.length)return;
  const existing=document.getElementById('strideLargeViewer');
@@ -9,13 +48,19 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  const heading=dlg.querySelector('strong'),close=dlg.querySelector('.slv-head button'),stage=dlg.querySelector('figure'),photo=stage.firstElementChild,err=photo.nextElementSibling;
  const [prev,next]=dlg.querySelectorAll('footer button'),caption=dlg.querySelector('footer span');
  const sourceTrack=trigger?.closest('.stride-mannequin-track');
- let index=start,touch=null,closed=false;
+ stage.tabIndex=0; stage.setAttribute('aria-label','Aperçu de l’exercice');
+ let index=start,touch=null,closed=false,suppressClickUntil=0,atlasPose=null;
  heading.textContent=(sourceTrack?.getAttribute('aria-label')||sources[start]?.title||'Illustrations').replace(/^Illustrations de /,'');
  photo.referrerPolicy='no-referrer';
  function show(i){
   index=Math.max(0,Math.min(sources.length-1,i));
   const x=sources[index];err.hidden=true;photo.style.visibility='';photo.alt=x.alt||x.label;
-  if(photo.getAttribute('src')!==x.src)photo.src=x.src;
+  atlasPose?.remove();atlasPose=null;photo.hidden=!!x.pose;
+  if(x.pose){
+   err.insertAdjacentHTML('beforebegin',stridePoseSvg(x.src,x.pose,'role="img" aria-label="'+esc(x.alt||x.label)+'"'));
+   atlasPose=err.previousElementSibling;
+   atlasPose.querySelector('image').addEventListener('error',()=>{err.hidden=false},{once:true});
+  }else if(photo.getAttribute('src')!==x.src)photo.src=x.src;
   caption.textContent=(x.label?x.label+' · ':'')+(index+1)+' / '+sources.length;
   prev.disabled=index===0;next.disabled=index===sources.length-1;
   prev.hidden=next.hidden=sources.length===1;
@@ -44,21 +89,32 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  dlg.addEventListener('close',cleanup,{once:true});
  bind(prev,()=>show(index-1));bind(next,()=>show(index+1));
  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}});
- stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
- stage.addEventListener('touchmove',e=>{if(e.touches.length!==1)touch=null},{passive:true});
+ function cycle(){if(sources.length>1)show((index+1)%sources.length)}
+ stage.addEventListener('click',()=>{if(Date.now()>=suppressClickUntil&&(!window.visualViewport||window.visualViewport.scale<1.03))cycle()});
+ stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cycle()}});
+ stage.addEventListener('touchstart',e=>{if(e.touches.length>1)suppressClickUntil=Date.now()+650;touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+ stage.addEventListener('touchmove',e=>{if(e.touches.length!==1){touch=null;suppressClickUntil=Date.now()+650}},{passive:true});
  stage.addEventListener('touchcancel',()=>{touch=null},{passive:true});
  stage.addEventListener('touchend',e=>{
   if(touch&&e.changedTouches.length===1&&(!window.visualViewport||window.visualViewport.scale<1.03)){
    const x=e.changedTouches[0].clientX-touch.x,y=e.changedTouches[0].clientY-touch.y;
-   if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3)show(index+(x<0?1:-1));
+   if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){suppressClickUntil=Date.now()+450;show(index+(x<0?1:-1))}
+   else if(Math.hypot(x,y)<14&&Date.now()>=suppressClickUntil){suppressClickUntil=Date.now()+450;e.preventDefault();cycle()}
   }touch=null;
- },{passive:true});
+ },{passive:false});
  document.body.append(dlg);show(start);
  try{dlg.showModal();close.focus({preventScroll:true})}catch{cleanup()}
 }
 function strideInstallExerciseGallery(){
  // Supersede the legacy scroll-snap modal without altering the versioned illustration catalogue.
  window.strideLargeCarouselV1=true;
+ if(window.STRIDE_DEMO_EXERCISE_ATLAS){
+  const legacyEntry=strideMannequinEntry,legacyCard=strideMediaCard,legacyThumb=strideMediaThumb;
+  strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||legacyEntry(k);
+  strideMediaCard=k=>{const a=strideAvatarAtlasEntry(k);return a?strideAvatarCard(k,a):legacyCard(k)};
+  strideMediaThumb=k=>{const a=strideAvatarAtlasEntry(k)?.images[0];return a?'<span class="stride-exercise-thumb">'+stridePoseSvg(a.url,a.pose,'aria-hidden="true"')+'</span>':legacyThumb(k)};
+ }
+
  const fallback=window.viewMachine;
  window.viewMachine=function(img){
   const track=img.closest('.stride-mannequin-track');
@@ -75,7 +131,7 @@ function strideRestWithinExercise(a){
 function strideRestNextMarkup(a){
  const k=a.plan[a.i],same=strideRestWithinExercise(a);
  const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=entry?.images?.[0],video=a.videoMeta?.[k];
- return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir le prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)"><img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true"></button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
+ return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir le prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
  (im?'<small>Photo agrandissable</small>':'')+'</div></div>';
 }
@@ -83,7 +139,7 @@ function strideOpenRestGallery(button){
  const k=button.dataset.restKey,entry=strideMannequinEntry(k);
  if(!entry?.images?.length)return;
  const title=strideExerciseTitle(k);
- strideOpenExerciseGallery(entry.images.map(im=>({src:im.url,title,label:im.label,alt:title+' — '+im.label})),0,button);
+ strideOpenExerciseGallery(entry.images.map(im=>({src:im.url,pose:im.pose,title,label:im.label,alt:title+' — '+im.label})),0,button);
 }
 function strideBusyReturnOptions(a){
  const k=a?.plan?.[a.i];

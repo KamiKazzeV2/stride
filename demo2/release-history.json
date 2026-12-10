@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.3",
+  "currentVersion": "1.0.4",
   "entries": [
+    {
+      "version": "1.0.4",
+      "displayVersion": "1.0.4",
+      "summary": [
+        "Exercices : les illustrations Émeraude Homme validées servent de référence visuelle à tous les avatars. En grand, touche l’image pour passer d’une pose à la suivante. Les programmes et les profils ne changent pas.",
+        "Coach et guides : 8 nouveaux exercices, avec illustrations et contrôle du matériel requis. Les séances déjà lancées ne changent pas."
+      ]
+    },
     {
       "version": "1.0.3",
       "displayVersion": "1.0.3",
