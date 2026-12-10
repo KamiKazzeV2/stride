@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:calf':{"file":"emerald-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout à la machine : avant-pieds en place, talons relevés."},
+ 'emerald-f:hip':{"file":"emerald-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust à disques : les pieds restent sur le plateau ; le bassin entraîne le levier."},
+ 'emerald-f:pal':{"file":"emerald-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même hauteur de poulie, appuis fixes et buste de face."},
+ 'emerald-f:crunch':{"file":"emerald-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch assis : enroulement du buste, bassin et pieds stabilisés."},
  'emerald-f:dbrow':{"file":"emerald-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un haltère : main et genou sur le banc, pied opposé au sol."},
  'emerald-f:trxrow':{"file":"emerald-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage aux sangles : ancrage et appuis fixes, coudes fléchis à la fin."},
  'emerald-f:belt':{"file":"emerald-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Belt squat : même station, pieds et mains en place, ceinture reliée à la charge."},
@@ -174,13 +178,14 @@ const variants={
 };
 const KEY='stride-lab-image-reviews-v1';
 const OWNER=KEY+':paired-owner';
+const photoReviews=rows=>Object.fromEntries(Object.entries(rows||{}).filter(([key])=>!(/^[a-z]+-[hf]:silhouette:r[1-9][0-9]{0,5}$/).test(key)));
 const statuses={ok:'Validé',fix:'À reprendre',bad:'Incorrect',ready:'À vérifier',missing:'Non produit'};
 const norm=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 export function mount(panel){
  const catalogue=JSON.parse(document.getElementById('catalog').textContent);
  const references=new Set(catalogue.map(x=>x.ref)).size;
  let reviews={};
- try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=x}catch{}
+ try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=photoReviews(x)}catch{}
  panel.innerHTML=`
  <div class="img-review-heading"><h2>Images d’exercices</h2><button type="button" data-open-filters>Choisir</button><button type="button" data-open-sync>Synchro</button></div>
  <div class="img-review-summary" aria-label="Bilan du personnage">
@@ -242,7 +247,7 @@ export function mount(panel){
    }
   }catch{result={reviews:snapshot,state:'offline',message:'Synchronisation indisponible · les avis restent sur cet appareil.'};}
   if(result.state==='synced'){
-   const current=reviews,merged=mergeImageReviews(current,result.reviews),before=JSON.stringify(current),after=JSON.stringify(merged);
+   const current=reviews,merged=mergeImageReviews(current,photoReviews(result.reviews)),before=JSON.stringify(current),after=JSON.stringify(merged);
    if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]'))refresh();else updateSummary();}catch{}}
    for(const key of keys)if(current[key]===snapshot[key])dirty.delete(key);
    firstSync=false;
