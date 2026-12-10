@@ -2,14 +2,16 @@ import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
+const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
+const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-h:cablelatbar':{file:'emerald-cablelatbar-r4.webp',rev:4,width:1774,height:887,note:"Repère une colonne de poulie haute avec une barre de tirage, sans siège ni cale-cuisses. Variante illustrée à genoux, buste stable, tire la barre devant toi vers le haut de la poitrine."},
  'emerald-h:abduct':{file:'emerald-abduct-r4.webp',rev:4,width:1774,height:887,note:"La base reste en place. Les deux repose-pieds suivent les bras mobiles, sans décoller le bassin."},
  'emerald-h:hack':{file:'emerald-hack-r3.webp',rev:3,width:1774,height:887,note:"Seul le chariot coulisse sur les rails. La plateforme reste fixe et les pieds gardent le même appui."},
  'emerald-h:pullover':{file:'emerald-pullover-r4.webp',rev:4,width:1774,height:887,note:"Les appuis et le bâti restent fixes. Oriente le levier vers le bas sans déplacer le buste."},
  'emerald-h:incline':{file:'emerald-incline-r3.webp',rev:3,width:1774,height:887,note:"Même format carré par pose ; le siège et l’axe du bras de levier restent fixes."},
  'emerald-h:dbpress':{file:'emerald-dbpress-r5.webp',rev:5,width:1774,height:887,note:"Vue du côté de la tête : au départ, les coudes sont décollés du buste et les avant-bras restent sous les haltères."},
- 'emerald-h:cablelatbar':{file:'emerald-cablelatbar-r3.webp',rev:3,width:1774,height:887,note:"Même bâti, assise et appuis au sol dans les deux poses ; la barre descend devant la poitrine."},
- 'emerald-h:lat':{file:'emerald-cablelatbar-r3.webp',rev:4,width:1774,height:887,note:"Même mouvement et même mannequin de référence que le Tirage vertical à la poulie haute."},
+ 'emerald-h:lat':{file:'emerald-cablelatbar-r3.webp',rev:4,width:1774,height:887,note:"Machine dédiée de tirage vertical : repère le siège et les cale-cuisses intégrés."},
  'emerald-h:press':{file:'emerald-press-r5.webp',rev:5,width:1774,height:887,note:"Même mouvement, cadrage carré pour chaque pose. Sépare les deux temps en gardant les pieds bien calés."},
  'emerald-h:ergski':{file:'emerald-ergski-r3.webp',rev:3,width:1774,height:887,note:"Cadrage carré, machine et poulies du haut visibles dans les deux poses."},
  'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r4.webp',rev:4,width:1774,height:887,note:"Machine visible du haut jusqu’au sol ; garde les coudes près du corps."},
@@ -314,7 +316,7 @@ export function mount(panel){
   const note=v&&(reviews[reviewKey(x.id,v)]?.note||v.note);
   if(note){const text=document.createElement('p');text.textContent=note;dlg.append(text);}
   const refs=document.createElement('div');refs.className='img-review-ref';
-  for(const source of x.images||[]){if(!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
+  for(const source of referencesFor(x)){if(source!==pulleyReference&&!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');if(source.diptych){fig.style.flex='1 1 100%';i.style.aspectRatio='2 / 1';}i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
  for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});
