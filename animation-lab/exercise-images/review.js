@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:strideRope':{file:'emerald-strideRope-r1.webp',rev:1,width:1536,height:1024,note:"Corde continue au-dessus puis au-dessous des chaussures pendant le petit saut."},
+ 'emerald-h:strideBox':{file:'emerald-strideBox-r1.webp',rev:1,width:1536,height:1024,note:"Vue de garde et mouvement dans le vide, sans personne ni matériel."},
+ 'emerald-h:ropewaves':{file:'emerald-ropewaves-r1.webp',rev:1,width:1774,height:887,note:"Deux brins attachés au même anneau fixe ; appuis au sol stables."},
  'emerald-h:ergski':{file:'emerald-ergski-r1.webp',rev:1,width:1536,height:1024,note:"Pieds stables pendant la charnière et les deux poignées restent reliées aux câbles."},
  'emerald-h:strideCircuit-3':{file:'emerald-strideCircuit-3-r1.webp',rev:1,width:1536,height:1024,note:"Deux réceptions alternées, une jambe en appui et l’autre derrière."},
  'emerald-h:incline':{file:'emerald-incline-r1.webp',rev:1,width:1774,height:887,note:"Dossier incliné, pieds stables, deux poignées et disques solidaires des bras de la machine."},
