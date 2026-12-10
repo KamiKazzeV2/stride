@@ -3,6 +3,7 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:facepull':{file:'emerald-facepull-r7.webp',rev:7,width:1774,height:887,note:"Corde à deux branches, pieds fixes et coudes écartés au tirage."},
  'emerald-h:ergellip':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Deux positions de foulée, pieds toujours sur les pédales et mains sur les leviers."},
  'emerald-h:cardio-2':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Même démonstration ; avis de la fiche cardio distinct."},
  'emerald-h:cablecurl':{file:'emerald-cablecurl-r4.webp',rev:4,width:1536,height:1024,note:"Une main sur la poignée, coude près du buste et câble tendu."},
