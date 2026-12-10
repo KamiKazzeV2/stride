@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.5
+- Le coach peut proposer les nouveaux exercices en salle même quand l’inventaire n’est pas encore renseigné. Un équipement déclaré absent reste exclu, et aucune séance en cours n’est modifiée.
+
 ## V1.0.4
 - Coach et guides : huit nouveaux exercices proposés selon le matériel et la séance.
 - Exercices : les illustrations Émeraude Homme validées servent de référence visuelle à tous les avatars. En grand, touche l’image pour passer d’une pose à la suivante. Les programmes et les profils ne changent pas.

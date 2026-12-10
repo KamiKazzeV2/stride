@@ -40,7 +40,7 @@ globalThis.StrideGymExpansion=(()=>{
    'Abaisse la barre en arc vers l’arrière, coudes légèrement fléchis et presque fixes. Remonte par le même trajet, sans élan.',
    'Ne creuse pas le bas du dos et ne force pas les épaules. Si les coudes se plient fortement, ce n’est plus le même geste.']}
  };
- const hasGear=(k,present,available)=>entries[k]?.requires.some(group=>group.every(id=>present.includes('eq_'+id)&&available(id)))??false;
+ const hasGear=(k,available)=>entries[k]?.requires.some(group=>group.every(available))??false;
  const families=[
   ['lat','cablelatbar'],['pullover','straightpull','barpullover'],
   ['press','smithbench','barbench','dbpress'],['leg','smithsquat','hack','belt'],['reverse-lunge','split-squat'],['rdl','kbdead'],['sideplank','farmcarry']
@@ -56,13 +56,13 @@ globalThis.StrideGymExpansion=(()=>{
   }
   return out;
  }
- function vary(template,{kind,frequency,eligible,confirmed,trial,beginner}){
+ function vary(template,{kind,frequency,eligible,trial,beginner}){
   if(trial||frequency<2)return template;
   const list=[...template];
   const replace=(base,candidates)=>{
    const at=list.indexOf(base);
    if(at<0)return;
-   const variant=candidates.find(k=>eligible(k)&&confirmed(k)&&!list.includes(k));
+   const variant=candidates.find(k=>eligible(k)&&!list.includes(k));
    if(variant)list[at]=variant;
   };
   if(kind==='fullB'||kind==='upperB'){
@@ -72,12 +72,12 @@ globalThis.StrideGymExpansion=(()=>{
    replace('leg',['smithsquat','hack',...(beginner?['reverse-lunge']:['split-squat','reverse-lunge'])]);
    if(list.includes('ham')){
     replace('ham',['rdl']);
-   }else if(eligible('rdl')&&confirmed('rdl')&&!list.some(k=>conflicts(k,'rdl'))){
+   }else if(eligible('rdl')&&!list.some(k=>conflicts(k,'rdl'))){
     const at=list.indexOf('hip');
     list.splice(at<0?list.length:at+1,0,'rdl');
    }
   }
-  if(['pull','upperB'].includes(kind)&&eligible('barpullover')&&confirmed('barpullover')&&
+  if(['pull','upperB'].includes(kind)&&eligible('barpullover')&&
       !list.some(k=>conflicts(k,'barpullover'))){
    // Accessoire : ne déplace ni le tirage ni les exercices de base.
    const at=list.findIndex(k=>['curl','tri','pal'].includes(k));
@@ -93,7 +93,7 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
  const media=Object.fromEntries(Object.keys(extension.entries)
   .map(id=>[id,strideAvatarAtlasEntry(id)]).filter(([,entry])=>entry?.images.length>=2));
  if(!Object.keys(media).length)return;
- const originalAvailable=available,originalPresent=exercisePresent,originalEquivalents=equivalents;
+ const originalAvailable=available,originalEquivalents=equivalents;
  const originalBudget=strideSeriesBudget,originalPrescription=coachPrescription;
  const originalTemplate=sessionTemplate,originalMedia=strideMannequinEntry,originalAbsence=strideQuickAbsent;
  equipmentCatalog.push(...extension.gear);
@@ -103,15 +103,14 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
   movementPatterns[id]=entry.pattern;
   if(entry.seconds)timedMinutes[id]=entry.seconds/60;
   techniqueGuides[id]=[...entry.guide];
-  // Les accessoires alternatifs du pull-over sont confirmés individuellement.
+  // Bloquer seulement une famille de matériel explicitement absente.
   equipmentDeps[id]=entry.requires.reduce((common,set)=>common.filter(eq=>set.includes(eq)),entry.requires[0]);
  }
  const isNew=id=>Object.hasOwn(extension.entries,id);
- const confirmed=id=>extension.hasGear(id,gyms[gymName()]?.present||[],equipmentAvailable);
+ const gearAvailable=id=>extension.hasGear(id,equipmentAvailable);
  available=function(id){
-  return originalAvailable(id)&&(!isNew(id)||(!strideAtHome()&&!strideJunior()&&Object.hasOwn(media,id)&&confirmed(id)));
+  return originalAvailable(id)&&(!isNew(id)||(!strideAtHome()&&!strideJunior()&&Object.hasOwn(media,id)&&gearAvailable(id)));
  };
- exercisePresent=function(id){return isNew(id)?available(id):originalPresent(id)};
  strideMannequinEntry=function(id){return media[id]||originalMedia(id)};
  equivalents=function(id,exclude=[]){
   if(extension.entries[id]?.seconds)return [];
@@ -123,7 +122,7 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
  sessionTemplate=function(p,i){
   const list=originalTemplate(p,i);
   if(strideAtHome()||strideJunior())return list;
-  return extension.vary(list,{kind:sessionKind(p,i),frequency:Number(p.frequency)||1,eligible:safeAvailable,confirmed:exercisePresent,trial:p.trial,beginner:d.level==='beginner'});
+  return extension.vary(list,{kind:sessionKind(p,i),frequency:Number(p.frequency)||1,eligible:safeAvailable,trial:p.trial,beginner:d.level==='beginner'});
  };
  strideSeriesBudget=function(p,pool,now,opts){
   return originalBudget(p,pool,now,opts).map(row=>{
@@ -139,7 +138,7 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
   const recent=recentMuscles(now);
   if(recent.has('core')||created.plan.some(k=>Object.hasOwn(muscleCredits(k),'core')))return created;
   const alt=(created.kind==='lowerB'?['sideplank']:['farmcarry','sideplank'])
-   .find(k=>safeAvailable(k)&&exercisePresent(k));
+   .find(k=>safeAvailable(k));
   if(!alt)return created;
   return {...created,plan:[...created.plan,alt],details:{...created.details,[alt]:{
    sets:1,rest:0,reps:'',minutes:timedMinutes[alt],intensity:alt==='sideplank'?'Change de côté à mi-temps.':'Marche avec une charge facile à contrôler.'}},
@@ -149,7 +148,7 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
  strideQuickAbsent=function(a,k){
   if(k!=='barpullover'||!media[k])return originalAbsence(a,k);
   if(d.active!==a||a.plan[a.i]!==k||!strideQuickHasEquipment(k))return;
-  const gym=gyms[gymName()],equipped=(gym?.present||[]),deps=['bench',...['fixedbar','barbell'].filter(id=>equipped.includes('eq_'+id)&&equipmentAvailable(id))];
+  const deps=['bench','fixedbar','barbell'].filter(equipmentAvailable);
   const choices=[['Cet exercice','Signaler uniquement ce mouvement.',()=>strideReplaceAndReport(a,k,k)],
    ...deps.map(eq=>[equipmentCatalog.find(x=>x[0]===eq)?.[1]||eq,'Signaler cet équipement dans la salle.',()=>strideReplaceAndReport(a,k,'eq_'+eq)])];
   strideQuickModal('Quel matériel est absent ?','Sélectionne précisément le matériel manquant.',choices);
