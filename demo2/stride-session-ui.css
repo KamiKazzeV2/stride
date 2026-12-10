@@ -239,6 +239,13 @@ body.training .routevisual .stride-character-exercise figcaption{display:none!im
 /* Demo-only artwork A, shown alongside the unchanged pose preview. */
 .stride-bike-pilot-side,.stride-bike-pilot-fixed{display:none!important}
 .stride-bike-pilot-media{position:relative}
+/* The carousel itself is the central square; sliding poses cannot enter the side gutters. */
+body.training .routevisual .stride-bike-pilot-media>.stride-mannequin-track{
+ width:min(100%,340px,23dvh,var(--stride-fit-frame,clamp(115px,23dvh,205px)))!important;
+ margin-inline:auto;overflow-y:hidden!important;border-radius:14px;
+ box-shadow:0 6px 16px #0003;
+}
+
 body.training .routevisual .stride-bike-pilot-fixed{
  position:absolute;display:block!important;z-index:1;top:0;bottom:0;left:50%;transform:translateX(-50%);
  width:min(100%,340px);container-type:size;pointer-events:none;

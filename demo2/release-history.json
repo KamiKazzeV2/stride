@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.14",
+  "currentVersion": "1.0.15",
   "entries": [
+    {
+      "version": "1.0.15",
+      "displayVersion": "1.0.15",
+      "summary": [
+        "Vélo assis : le swipe reste dans le cadre central, les photos ne passent plus derrière les silhouettes."
+      ]
+    },
     {
       "version": "1.0.14",
       "displayVersion": "1.0.14",
