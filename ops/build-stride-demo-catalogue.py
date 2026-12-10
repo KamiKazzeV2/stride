@@ -28,9 +28,6 @@ if (a.stage/'stride-exercise-avatar-atlas.js').is_file():
         s=s.replace('<script src="./stride-session-ui.js?v=0.44.53"></script>',
                     '<script src="./stride-exercise-avatar-atlas.js?v='+version+'"></script><script src="./stride-session-ui.js?v='+version+'"></script>')
         s=s.replace('avec des mannequins','avec des illustrations')
-        if (a.stage/'stride-muscle-zones.js').is_file():
-            s=s.replace('<script src="./stride-session-ui.js?v='+version+'"></script>',
-                        '<script src="./stride-muscle-zones.js?v='+version+'"></script><script src="./stride-session-ui.js?v='+version+'"></script>')
         if (a.stage/'stride-gym-expansion.js').is_file():
             s=s.replace('<script src="./stride-session-ui.js?v='+version+'"></script>',
                         '<script src="./stride-session-ui.js?v='+version+'"></script><script src="./stride-gym-expansion.js?v='+version+'"></script>')

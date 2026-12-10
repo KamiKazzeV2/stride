@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.7",
+  "currentVersion": "1.0.8",
   "entries": [
+    {
+      "version": "1.0.8",
+      "displayVersion": "1.0.8",
+      "summary": [
+        "Retour à l’aperçu d’exercice sans silhouettes. Le plein écran et ses gestes restent inchangés."
+      ]
+    },
     {
       "version": "1.0.7",
       "displayVersion": "1.0.7",

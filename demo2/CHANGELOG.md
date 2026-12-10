@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.8
+- Retour à l’aperçu d’exercice sans silhouettes. Le plein écran et ses gestes restent inchangés.
+
 ## V1.0.7
 - En séance, les zones sollicitées apparaissent de face et de dos autour de l’aperçu quand la carte existe. Les silhouettes homme et femme suivent le profil et les couleurs du thème.
 
