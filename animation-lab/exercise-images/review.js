@@ -1,3 +1,4 @@
+import {makeExerciseFrames} from './pose-frame.js?v=1.91.1';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -290,13 +291,13 @@ export function mount(panel){
    const names=count===3?['Avant','Milieu','Après']:['Avant','Après'];
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
-   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),clip=document.createElementNS(ns,'svg'),im=document.createElementNS(ns,'image'),height=v.height??(v.file==='emerald-dips-r1.webp'?960:720),width=v.width??1440,frameWidth=width/count;
-   svg.setAttribute('aria-hidden','true');im.setAttribute('href','./exercise-images/'+v.file);im.setAttribute('width',String(width));im.setAttribute('height',String(height));clip.setAttribute('height',String(height));clip.setAttribute('overflow','hidden');clip.append(im);svg.append(clip);frame.append(svg);
+   const width=v.width??1440,height=v.height??720;
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count});
+   frame.append(framed.svg);
    const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
     if(!keys.includes(pose)&&(pose!=='both'||count===1))pose='left';
-    const w=pose==='both'?width:frameWidth;
-    frame.dataset.pose=pose;svg.setAttribute('viewBox','0 0 '+w+' '+height);clip.setAttribute('width',String(w));im.setAttribute('x',String(-frameWidth*Math.max(keys.indexOf(pose),0)));
+    frame.dataset.pose=pose;framed.select(pose==='both'?null:Math.max(keys.indexOf(pose),0));
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
    for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{pose=key;selectPose()};toggles.append(b);}
