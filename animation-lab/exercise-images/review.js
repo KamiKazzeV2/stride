@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:dbpress':{file:'emerald-dbpress-r4.webp',rev:4,width:1774,height:887,note:"Même orientation des deux haltères du départ à l’arrivée : poignets droits, pieds stables."},
+ 'emerald-h:cablelatbar':{file:'emerald-cablelatbar-r2.webp',rev:2,width:1774,height:887,note:"Même emprise au sol dans les deux poses ; la barre descend devant la poitrine."},
+ 'emerald-h:row':{file:'emerald-row-r2.webp',rev:2,width:1774,height:887,note:"Tirage assis à la poulie, poitrine soutenue, poignée ramenée aux côtes."},
  'emerald-h:facepull':{file:'emerald-facepull-r7.webp',rev:7,width:1774,height:887,note:"Corde à deux branches, pieds fixes et coudes écartés au tirage."},
  'emerald-h:ergellip':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Deux positions de foulée, pieds toujours sur les pédales et mains sur les leviers."},
  'emerald-h:cardio-2':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Même démonstration ; avis de la fiche cardio distinct."},
@@ -32,7 +35,6 @@ const variants={
  'emerald-h:cablelat':{file:'emerald-cablelat-r2.webp',rev:2,width:1536,height:1024,note:"Même poulie basse et même poignée, épaule à hauteur constante."},
  'emerald-h:cableflyhigh':{file:'emerald-cableflyhigh-r2.webp',rev:2,width:1774,height:887,note:"Poulies hautes fixes, câbles distincts, mains ramenées vers le bas."},
  'emerald-h:dead':{file:'emerald-dead-r5.webp',rev:5,width:1774,height:887,note:"Vue plongeante pour distinguer l’extension du bras et de la jambe opposée."},
- 'emerald-h:dbpress':{file:'emerald-dbpress-r3.webp',rev:3,width:1774,height:887,note:"Banc plat et pieds au sol ; deux haltères au-dessus des pectoraux."},
  'emerald-h:triext':{file:'emerald-triext-r1.webp',rev:1,width:1774,height:887,note:"Coudes sur le coussin et les deux poignées basculent autour du même pivot."},
  'emerald-h:bird':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Extension du bras et de la jambe opposée, appuis mains et genoux."},
  'emerald-h:strideCorePlay-2':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Même démonstration de Bird Dog ; avis de la fiche circuit distinct."},
@@ -92,8 +94,7 @@ const variants={
  'emerald-h:strideWallPush':{file:'emerald-strideWallPush-r1.webp',rev:1,width:1536,height:1024,note:"Mains contre le mur et pieds fixes pendant la flexion."},
  'emerald-h:strideCircuit-2':{file:'emerald-strideWallPush-r1.webp',rev:1,width:1536,height:1024,note:"Même geste de pompes au mur ; avis propre à cette fiche."},
  'emerald-h:dblateral':{file:'emerald-dblateral-r1.webp',rev:1,width:1774,height:887,note:"Deux haltères, même posture au départ et pendant l’élévation."},
- 'emerald-h:lat':{file:'emerald-lat-r2.webp',rev:2,width:1774,height:887,note:"Barre devant la poitrine et goupille solidaire des plaques soulevées."},
- 'emerald-h:cablelatbar':{file:'emerald-lat-r2.webp',rev:1,width:1774,height:887,note:"Même tirage vertical à la barre que la référence du Guide."},
+ 'emerald-h:lat':{file:'emerald-cablelatbar-r2.webp',rev:3,width:1774,height:887,note:"Même emprise au sol dans les deux poses ; la barre descend devant la poitrine."},
  'emerald-h:tri':{file:'emerald-tri-r3.webp',rev:3,width:1536,height:1024,note:"Version corde comme indiquée dans le Guide, sur la même poulie haute."},
  'emerald-h:strideSquat':{file:'emerald-strideSquat-r1.webp',rev:1,width:1774,height:887,note:"Pieds posés aux deux positions ; hanches et genoux se plient, bras à l’horizontale."},
  'emerald-h:glutebridge':{file:'emerald-glutebridge-r1.webp',rev:1,width:2172,height:724,note:"Pieds, épaules et tête restent en appui sur le tapis pendant la montée du bassin."},
@@ -102,7 +103,6 @@ const variants={
  'emerald-h:hammercurl':{file:'emerald-hammercurl-r2.webp',rev:2,width:1254,height:1254,note:"Deux haltères en prise neutre, même posture et regard dans l’axe."},
  'emerald-h:lowrow':{file:'emerald-lowrow-r2.webp',rev:2,width:1774,height:887,note:"La poignée vient vers les côtes, les pieds restent calés et la pile se sépare."},
  'emerald-h:leg':{file:'emerald-leg-r1.webp',rev:1,width:1536,height:1024,note:"Presse à cuisses inclinée : le plateau et les disques coulissent ensemble ; les pieds restent posés."},
- 'emerald-h:row':{file:'emerald-row-r1.webp',rev:1,width:1774,height:887,note:"Version avec appui poitrine et tour à l’avant, distincte du Low Row."},
  'emerald-h:bike':{file:'emerald-bike-r3.webp',rev:3,note:'Vélo assis : deux positions opposées du pédalage, pas une animation.'},
  'emerald-h:wallpress':{file:'emerald-wallpress-r1.webp',rev:1,width:900,height:1200,note:'Développé wall ball sans lancer : le ballon reste tenu dans les deux positions.'},
  'emerald-h:press':{file:'emerald-chest-r3.webp',rev:3,note:'R3 : regard dans l’axe, plaques et goupille montent ensemble à la poussée.'},
