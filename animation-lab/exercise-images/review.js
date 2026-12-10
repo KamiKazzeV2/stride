@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:barbench':{file:'emerald-barbench-r1.webp',rev:1,width:2172,height:724,note:"Une barre horizontale, pieds au sol, tête et bassin posés sur le banc à plat."},
+ 'emerald-h:strideBalance':{file:'emerald-strideBalance-r1.webp',rev:1,width:1536,height:1024,note:"Position sur les deux pieds puis maintien sur un pied."},
+ 'emerald-h:strideDance':{file:'emerald-strideDance-r1.webp',rev:1,width:1536,height:1024,note:"Exemple de changement d’appui et de geste des bras."},
  'emerald-h:strideRope':{file:'emerald-strideRope-r1.webp',rev:1,width:1536,height:1024,note:"Corde continue au-dessus puis au-dessous des chaussures pendant le petit saut."},
  'emerald-h:strideBox':{file:'emerald-strideBox-r1.webp',rev:1,width:1536,height:1024,note:"Vue de garde et mouvement dans le vide, sans personne ni matériel."},
  'emerald-h:ropewaves':{file:'emerald-ropewaves-r1.webp',rev:1,width:1774,height:887,note:"Deux brins attachés au même anneau fixe ; appuis au sol stables."},
