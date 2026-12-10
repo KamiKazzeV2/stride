@@ -8,6 +8,7 @@ const onlySilhouettes=rows=>Object.fromEntries(Object.entries(rows||{}).filter((
 const labels={ok:'Validé',bad:'Incorrect',fix:'À reprendre',ready:'À vérifier'};
 const symbols={ok:'✓',bad:'✕',fix:'✎',ready:''};
 const controls=['bad','fix','ok'];
+const category={ok:'Validées',fix:'À reprendre',bad:'Refusées',ready:'À vérifier'};
 const style=`
 body:has(#labSilhouettes:not([hidden]) .zone-review-deck){box-sizing:border-box;padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 body:has(#labSilhouettes:not([hidden]) .zone-review-deck)>.top{margin:0 0 5px}
@@ -27,13 +28,21 @@ body:has(#labSilhouettes:not([hidden]) .zone-review-deck) .lab-module-tab{min-he
 #labSilhouettes .zone-review-deck button{padding:3px;min-height:38px;min-width:0;font-size:clamp(.66rem,3.3vw,.89rem)}
 #labSilhouettes .zone-review-index{white-space:nowrap;font-variant-numeric:tabular-nums}
 #labSilhouettes .zone-review-stats{font-size:clamp(.65rem,3.1vw,.8rem);min-height:18px}
+#labSilhouettes .zone-review-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#labSilhouettes .zone-review-counts button{display:grid;align-content:center;line-height:1.04;font-size:clamp(.61rem,2.7vw,.82rem)}
+#labSilhouettes .zone-review-counts button[aria-pressed=true]{color:var(--zone-vote,#c4f9d8);border-color:currentColor;background:var(--zone-tint,#233d33)}
+#labSilhouettes .zone-review-cardHead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#labSilhouettes .zone-review-cardState{background:var(--zone-tint,#253b34);color:var(--zone-vote,#d2e6dd);padding:3px 6px;border-radius:99px;white-space:nowrap;font-size:.73rem}
+#labSilhouettes .zone-filter-strip{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.75rem}
+#labSilhouettes .zone-filter-strip[hidden]{display:none}
+#labSilhouettes .zone-filter-strip button{min-height:28px;padding:2px 6px}
 #labSilhouettes .zone-review-stage{overflow:hidden;isolation:isolate;border-radius:12px}
 #labSilhouettes .zone-review-frame{position:relative;touch-action:none;transform:translate3d(var(--gesture-x,0px),var(--gesture-y,0px),0) rotate(var(--gesture-z,0deg));transition:transform 155ms ease-out}
 #labSilhouettes .zone-review-frame.dragging{transition:none}
 #labSilhouettes .zone-review-frame.flying{transition:transform 225ms cubic-bezier(.16,.76,.35,1)}
 #labSilhouettes .zone-lab-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:380px;margin:2px auto;text-align:center}
 #labSilhouettes .zone-lab-pair figure{margin:0;min-width:0}
-#labSilhouettes .zone-lab-pair svg{display:block;width:auto;max-width:100%;height:min(36dvh,290px);aspect-ratio:205/500;margin-inline:auto;overflow:hidden;pointer-events:none}
+#labSilhouettes .zone-lab-pair svg{display:block;width:auto;max-width:100%;height:min(33dvh,290px);aspect-ratio:205/500;margin-inline:auto;overflow:hidden;pointer-events:none}
 #labSilhouettes .zone-lab-pair figcaption{font-size:clamp(.65rem,3.4vw,.83rem)}
 #labSilhouettes .zone-review-feedback{display:flex;align-items:center;justify-content:space-between;min-height:38px;gap:4px;font-size:clamp(.65rem,3.2vw,.82rem)}
 #labSilhouettes .zone-review-feedback[hidden]{visibility:hidden;pointer-events:none}
@@ -53,7 +62,7 @@ body:has(#labSilhouettes:not([hidden]) .zone-review-deck) .lab-module-tab{min-he
 
 export function mountSilhouetteReview(panel,{roster,ready,art}){
  const css=document.createElement('style');css.textContent=style;panel.replaceChildren(css);
- let reviews={},undo=null,done=false,syncTimer=0,syncing=false,syncAgain=false,firstSync=true;
+ let reviews={},undo=null,done=false,syncTimer=0,syncing=false,syncAgain=false,firstSync=true,filter='';
  const dirty=new Set();
  try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=onlySilhouettes(x)}catch{}
  const key=id=>id+':silhouette:r'+(ready[id]?.reviewRevision??1);
@@ -62,8 +71,9 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
  deck.innerHTML=`
  <div class="zone-review-head"><h2>Silhouettes</h2><strong class="zone-review-index" data-zone-position role="status"></strong><button type="button" data-zone-open-sync>Synchro</button></div>
  <p data-zone-status class="muted zone-review-stats" aria-live="polite"></p>
- <p data-zone-count class="muted zone-review-stats"></p>
- <h3 data-zone-name class="zone-review-cardTitle"></h3>
+ <div data-zone-count class="zone-review-counts" aria-label="Filtrer par décision">${Object.entries(category).map(([k,label])=>'<button type="button" data-zone-filter="'+k+'" data-action="'+k+'" aria-pressed="false"><strong>0</strong><span>'+label+'</span></button>').join('')}</div>
+ <div class="zone-filter-strip" hidden><span data-zone-filter-label></span><button type="button" data-zone-show-all>Toutes les silhouettes</button></div>
+ <div class="zone-review-cardHead"><h3 data-zone-name class="zone-review-cardTitle"></h3><span data-zone-card-state class="zone-review-cardState"></span></div>
  <div data-zone-views class="zone-review-stage"></div>
  <div class="zone-review-actions">${controls.map(k=>'<button type="button" data-action="'+k+'">'+symbols[k]+' '+labels[k]+'</button>').join('')}</div>
  <div class="zone-review-nav"><button type="button" data-zone-step="-1">← Précédent</button><button type="button" data-zone-step="1">Suivant →</button></div>
@@ -78,10 +88,15 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
  for(const [id,label] of roster)select.add(new Option(label,id));
  select.value=roster.find(([id])=>ready[id]&&state(id)==='ready')?.[0]??roster[0][0];
  let nav=0;
- function choose(i){done=i===roster.length;if(!done)select.selectedIndex=i;nav++;draw();}
- select.onchange=()=>{done=false;nav++;draw();};
- prev.onclick=()=>choose(done?roster.length-1:Math.max(0,select.selectedIndex-1));
- next.onclick=()=>choose(done?0:select.selectedIndex+1);
+ const index=id=>roster.findIndex(([a])=>id===a);
+ const rows=()=>filter?roster.filter(([id])=>ready[id]&&state(id)===filter):roster;
+ function choose(id){done=!id;if(id)select.value=id;nav++;draw();}
+ function changeFilter(status){filter=status;choose(rows()[0]?.[0]);}
+ for(const button of deck.querySelectorAll('[data-zone-filter]'))button.onclick=()=>changeFilter(filter===button.dataset.zoneFilter?'':button.dataset.zoneFilter);
+ q('[data-zone-show-all]').onclick=()=>changeFilter('');
+ select.onchange=()=>{if(filter&&state(select.value)!==filter)filter='';choose(select.value);};
+ prev.onclick=()=>{const list=rows(),i=list.findIndex(([id])=>id===select.value);choose((done?list.at(-1):list[Math.max(0,i-1)])?.[0]);};
+ next.onclick=()=>{const list=rows(),i=list.findIndex(([id])=>id===select.value);choose((done?list[0]:list[i+1])?.[0]);};
  function save(id,status,note){
   const k=key(id);
   const updated={...reviews,[k]:{status,note:note.trim(),at:new Date(Math.max(Date.now(),(Date.parse(reviews[k]?.at)||0)+1)).toISOString()}};
@@ -93,14 +108,14 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
   if(!save(id,status,note??earlier?.note??''))return;
   undo={id,earlier};feedback.hidden=false;feedback.dataset.action=status;
   q('[data-zone-feedback]').textContent=symbols[status]+' '+labels[status]+' · '+roster.find(x=>x[0]===id)[1];
-  choose(select.selectedIndex+1);
+  choose(rows().find(([a])=>index(a)>index(id))?.[0]);
  }
  q('[data-zone-undo]').onclick=()=>{
   if(!undo)return;
   const {id,earlier}=undo;
   if(!save(id,earlier?.status||'ready',earlier?.note||''))return;
   undo=null;feedback.hidden=true;delete feedback.dataset.action;
-  choose(roster.findIndex(x=>x[0]===id));
+  if(filter&&state(id)!==filter)filter='';choose(id);
  };
  const syncButton=q('[data-zone-sync]'),syncStatus=q('[data-zone-sync-status]');
  function queueSync(delay=500){clearTimeout(syncTimer);syncTimer=setTimeout(runSync,delay)}
@@ -128,6 +143,9 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
       localStorage.setItem(STORAGE_KEY,JSON.stringify(merged));reviews=merged;
       // Do not tear down the face/dos card during a swipe or comment.
       updateCounts();
+      const stateBadge=q('[data-zone-card-state]');
+      if(!done&&ready[select.value]){stateBadge.textContent=labels[state(select.value)];stateBadge.dataset.action=state(select.value);}
+      if(filter&&!comment.open&&!views.querySelector('.dragging,.flying')&&(done||state(select.value)!==filter))choose(rows()[0]?.[0]);
       for(const button of actions)button.setAttribute('aria-pressed',String(!done&&!button.disabled&&button.dataset.action===state(select.value)));
      }
      for(const key of keys)if(current[key]===snapshot[key])dirty.delete(key);
@@ -153,21 +171,31 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
  }
  function updateCounts(){
   const counts={ok:0,fix:0,bad:0,ready:0};for(const [a] of roster)if(ready[a])counts[state(a)]++;
-  q('[data-zone-count]').textContent=counts.ok+' validées · '+counts.fix+' à reprendre · '+counts.bad+' refusées · '+counts.ready+' à vérifier';
+  for(const b of deck.querySelectorAll('[data-zone-filter]')){
+   const kind=b.dataset.zoneFilter;
+   b.querySelector('strong').textContent=counts[kind];
+   b.setAttribute('aria-pressed',String(kind===filter));
+   b.setAttribute('aria-label',category[kind]+' : '+counts[kind]);
+  }
   return counts;
  }
  function draw(){
   const id=select.value,body=ready[id],status=body?state(id):'ready';
-  q('[data-zone-position]').textContent=done?'Fin des '+roster.length:(select.selectedIndex+1)+' / '+roster.length;
+  const list=rows(),i=list.findIndex(([a])=>a===id);
+  q('[data-zone-position]').textContent=done?(filter?(list.length?'Fin de la sélection':'0 / 0'):'Fin des '+roster.length):(i+1)+' / '+list.length;
   q('[data-zone-name]').textContent=done?'Fin de la liste':roster[select.selectedIndex][1];
+  const badge=q('[data-zone-card-state]');
+  badge.hidden=done;badge.textContent=body?labels[status]:'En préparation';badge.dataset.action=status;
+  const strip=q('.zone-filter-strip');strip.hidden=!filter;q('[data-zone-filter-label]').textContent=category[filter]||'';
   const counts=updateCounts();
   q('[data-zone-status]').textContent=available+' / '+roster.length+' silhouettes disponibles'+(done?'':body?' · Exemple : vélo assis':' · En préparation');
-  prev.disabled=!done&&select.selectedIndex===0;
-  next.textContent=done?'Retour au début ↻':select.selectedIndex===roster.length-1?'Fin de la liste →':'Suivant →';
+  prev.disabled=!list.length||(!done&&i===0);
+  next.disabled=!list.length;
+  next.textContent=done?'Retour au début ↻':i===list.length-1?'Fin de la liste →':'Suivant →';
   views.replaceChildren();
   for(const a of actions){a.disabled=!body||done;a.setAttribute('aria-pressed',String(!done&&a.dataset.action===status));delete a.dataset.preview;delete a.dataset.confirming;}
   if(done||!body){
-   const msg=document.createElement('p');msg.textContent=done?(counts.ready?counts.ready+' silhouette(s) disponible(s) restent à vérifier.':'Toutes les silhouettes disponibles ont été examinées.'):'Ce visuel n’est pas encore disponible.';views.append(msg);return;
+   const msg=document.createElement('p');msg.textContent=done?(filter?(list.length?'Tu as atteint la fin de cette sélection.':'Aucune silhouette dans cette catégorie.'):(counts.ready?counts.ready+' silhouette(s) disponible(s) restent à vérifier.':'Toutes les silhouettes disponibles ont été examinées.')):'Ce visuel n’est pas encore disponible.';views.append(msg);return;
   }
   const frame=document.createElement('div');frame.className='zone-review-frame';frame.tabIndex=0;
   frame.setAttribute('role','group');frame.setAttribute('aria-label','Silhouette face et dos. Flèches : droite valide, gauche incorrect, bas à reprendre.');

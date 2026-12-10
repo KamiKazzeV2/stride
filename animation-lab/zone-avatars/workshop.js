@@ -1,4 +1,4 @@
-import {mountSilhouetteReview} from './silhouette-review.js?v=1.92.26';
+import {mountSilhouetteReview} from './silhouette-review.js?v=1.92.27';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,label])=>[['h','Homme'],['f','Femme']].map(([sex,name])=>[key+'-'+sex,label+' · '+name]));
 const ready={
