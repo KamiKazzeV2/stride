@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:facepull':{"file":"emerald-f-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage visage : même poulie, pieds stables, deux brins de corde et coudes hauts."},
+ 'emerald-f:tri':{"file":"emerald-f-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde : coudes près du buste et colonne fixe."},
+ 'emerald-f:lyingham':{"file":"emerald-f-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : banc fixe, rouleau derrière les chevilles."},
+ 'emerald-f:dblateral':{"file":"emerald-f-dblateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale : deux haltères, même posture, cadrage complet."},
  'emerald-f:hammercurl':{"file":"emerald-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même position debout et deux haltères dans les deux poses."},
  'emerald-f:pec':{"file":"emerald-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté assis : mêmes poignées et appareil fixe dans les deux positions."},
  'emerald-f:legext':{"file":"emerald-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le rouleau accompagne les tibias, le dossier et les poignées restent fixes."},
