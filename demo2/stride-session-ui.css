@@ -248,12 +248,14 @@ body.training .routevisual .stride-bike-pilot-fixed .stride-bike-pilot-side{poin
 body.training .routevisual .stride-character-exercise .stride-bike-pilot-side{
  --bike-side-space:max(0px,calc((100cqw - 100cqh) * .5 - 4px));
  position:absolute;top:0;transform:none;
- width:min(calc(100cqh * .41),var(--bike-side-space))!important;height:calc(100cqh + 14px)!important;
+ width:min(calc(100cqh * .41),var(--bike-side-space))!important;height:calc(100cqh + 32px)!important;
  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
- display:grid!important;grid-template-rows:minmax(0,1fr) 11px;gap:3px;justify-items:center;
+ display:grid!important;grid-template-rows:minmax(0,1fr) 32px;gap:0;justify-items:center;
  overflow:hidden;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;
  font-size:10px;line-height:1;color:inherit;
 }
+body.training .routevisual .stride-bike-pilot-side span{align-self:center}
+body.training .routevisual .stride-bike-pilot-media+.stride-avatar-preview-controls{height:32px;min-height:32px}
 .stride-bike-pilot-front{left:0}.stride-bike-pilot-back{right:0}
 .stride-bike-pilot-art{width:100%;height:100%;min-height:0;display:block;pointer-events:none}
 body #strideBikePilotZones[open]{background:var(--stride-surface,#171d1a)!important;grid-template-rows:auto minmax(0,1fr);touch-action:pinch-zoom!important}

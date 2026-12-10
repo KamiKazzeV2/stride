@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.13",
+  "currentVersion": "1.0.14",
   "entries": [
+    {
+      "version": "1.0.14",
+      "displayVersion": "1.0.14",
+      "summary": [
+        "Vélo assis : Face et Dos sont alignés sous les silhouettes sur la ligne Avant / Après."
+      ]
+    },
     {
       "version": "1.0.13",
       "displayVersion": "1.0.13",
