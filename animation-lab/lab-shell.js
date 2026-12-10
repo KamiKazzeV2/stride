@@ -78,7 +78,7 @@
   }
 
   function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.88.5').then(module => module.mount(panel)).catch(() => {
+    import('./exercise-images/review.js?v=1.88.6').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
     });
   }

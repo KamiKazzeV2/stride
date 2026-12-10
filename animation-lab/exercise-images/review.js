@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:dbpress':{file:'emerald-dbpress-r3.webp',rev:3,width:1774,height:887,note:"Banc plat et pieds au sol ; deux haltères au-dessus des pectoraux."},
+ 'emerald-h:triext':{file:'emerald-triext-r1.webp',rev:1,width:1774,height:887,note:"Coudes sur le coussin et les deux poignées basculent autour du même pivot."},
+ 'emerald-h:bird':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Extension du bras et de la jambe opposée, appuis mains et genoux."},
+ 'emerald-h:strideCorePlay-2':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Même démonstration de Bird Dog ; avis de la fiche circuit distinct."},
  'emerald-h:cablepress':{file:'emerald-cablepress-r2.webp',rev:2,width:1774,height:887,note:"Appuis fixes, poussée vers l’avant et hausse des deux charges."},
  'emerald-h:sandbaglift':{file:'emerald-sandbaglift-r1.webp',rev:1,width:1536,height:1024,note:"Même sac et même prise, du sol à la position debout."},
  'emerald-h:cablecrunch':{file:'emerald-cablecrunch-r1.webp',rev:1,width:1536,height:1024,note:"Genoux au sol, enroulement du buste et charge tirée par la corde."},
