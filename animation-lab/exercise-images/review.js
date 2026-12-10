@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r2.webp',rev:2,width:1774,height:887,note:"Barre coudée avec les deux mains, câble tendu depuis la poulie basse."},
+ 'emerald-h:cablebarcurl':{file:'emerald-cablebarcurl-r4.webp',rev:4,width:1536,height:1024,note:"Barre droite et poignée centrée, coudes près du corps."},
+ 'emerald-h:cablekick':{file:'emerald-cablekick-r5.webp',rev:5,width:1774,height:887,note:"Cheville reliée à la poulie basse, appuis et bassin stables."},
+ 'emerald-h:kick':{file:'emerald-kick-r4.webp',rev:4,width:1536,height:1024,note:"Appui contre le support, rouleau et levier suivent l’extension de hanche."},
  'emerald-h:calf':{file:'emerald-calf-r4.webp',rev:4,width:1536,height:1024,note:"Appui sur l’avant-pied et talons relevés, réglage de la charge cohérent."},
  'emerald-h:straightpull':{file:'emerald-straightpull-r4.webp',rev:4,width:1882,height:836,note:"Tirage de la barre vers les cuisses depuis la poulie haute, coudes souples."},
  'emerald-h:crunch':{file:'emerald-crunch-r3.webp',rev:3,width:1774,height:887,note:"Bassin et pieds stables, le coussin suit l’enroulement du tronc."},
