@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.12",
+  "currentVersion": "1.0.13",
   "entries": [
+    {
+      "version": "1.0.13",
+      "displayVersion": "1.0.13",
+      "summary": [
+        "Vélo assis : silhouettes sur fond transparent, à la hauteur de la photo quand l’espace le permet."
+      ]
+    },
     {
       "version": "1.0.12",
       "displayVersion": "1.0.12",

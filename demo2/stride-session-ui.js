@@ -42,7 +42,7 @@ function strideBikePilotAvailable(k){
  return k==='bike'&&typeof d!=='undefined'&&strideTheme(d?.theme)==='green'&&stridePowerCharacter('green',d?.powerCharacter)==='male';
 }
 function strideBikePilotArt(back){
- return '<svg class="stride-bike-pilot-art" aria-hidden="true" viewBox="'+(back?'547':'245')+' 0 205 500"><image href="./stride-zones-emerald-bike.webp?v=1.0.9" width="1000" height="500"/></svg>';
+ return '<svg class="stride-bike-pilot-art" aria-hidden="true" viewBox="'+(back?'547':'245')+' 0 205 500"><image href="./stride-zones-emerald-bike.webp?v=1.0.13" width="1000" height="500"/></svg>';
 }
 function strideBikePilotSide(back){
  const side=back?'Dos':'Face',zones=back?'Fessiers':'Quadriceps';
