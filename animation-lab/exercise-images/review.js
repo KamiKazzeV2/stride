@@ -3,6 +3,12 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:decline':{file:'emerald-decline-r2.webp',rev:2,width:1774,height:887,note:"Poussée avec dos et pieds stables, blocs de plaques séparés."},
+ 'emerald-h:belt':{file:'emerald-belt-r2.webp',rev:2,width:1536,height:1024,note:"Ceinture liée à la plateforme et pieds fixes ; le groupe sélectionné suit la descente."},
+ 'emerald-h:overheadtri':{file:'emerald-overheadtri-r2.webp',rev:2,width:1774,height:887,note:"Corde derrière la tête puis au-dessus, avec pieds stables."},
+ 'emerald-h:cablelat':{file:'emerald-cablelat-r2.webp',rev:2,width:1536,height:1024,note:"Même poulie basse et même poignée, épaule à hauteur constante."},
+ 'emerald-h:cableflyhigh':{file:'emerald-cableflyhigh-r2.webp',rev:2,width:1774,height:887,note:"Poulies hautes fixes, câbles distincts, mains ramenées vers le bas."},
+ 'emerald-h:dead':{file:'emerald-dead-r5.webp',rev:5,width:1774,height:887,note:"Vue plongeante pour distinguer l’extension du bras et de la jambe opposée."},
  'emerald-h:dbpress':{file:'emerald-dbpress-r3.webp',rev:3,width:1774,height:887,note:"Banc plat et pieds au sol ; deux haltères au-dessus des pectoraux."},
  'emerald-h:triext':{file:'emerald-triext-r1.webp',rev:1,width:1774,height:887,note:"Coudes sur le coussin et les deux poignées basculent autour du même pivot."},
  'emerald-h:bird':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Extension du bras et de la jambe opposée, appuis mains et genoux."},
