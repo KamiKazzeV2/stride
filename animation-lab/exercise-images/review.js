@@ -5,6 +5,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-h:farmcarry':{"file":"emerald-farmcarry-r1.webp","rev":1,"width":1774,"height":887,"note":"Prends un haltère par main et marche dans un espace dégagé, buste droit et épaules de niveau."},
+ 'emerald-h:sideplank':{"file":"emerald-sideplank-r1.webp","rev":1,"width":1774,"height":887,"note":"Place le coude sous l’épaule, sur le côté. Décolle les hanches jusqu’à aligner épaules, bassin et chevilles."},
+ 'emerald-h:rdl':{"file":"emerald-rdl-r1.webp","rev":1,"width":1774,"height":887,"note":"Pousse les hanches vers l’arrière, genoux légèrement fléchis. Garde la barre près des jambes et arrête la descente avant de perdre la position du dos."},
+ 'emerald-h:split-squat':{"file":"emerald-split-squat-r1.webp","rev":1,"width":1774,"height":887,"note":"Pose le dessus du pied arrière sur un banc stable. Garde le pied avant à plat et descends en contrôlant."},
+ 'emerald-h:reverse-lunge':{"file":"emerald-reverse-lunge-r1.webp","rev":1,"width":1774,"height":887,"note":"Recule un pied. Plie les deux genoux en gardant le pied avant à plat, puis reviens debout."},
  'emerald-h:barpullover':{"file":"emerald-barpullover-r1.webp","rev":1,"width":1774,"height":887,"note":"Allonge-toi sur le banc, les pieds au sol. Garde les coudes légèrement fléchis et accompagne la barre derrière la tête dans une amplitude confortable."},
  'emerald-h:smithbench':{"file":"emerald-smithbench-r1.webp","rev":1,"width":1774,"height":887,"note":"Centre le banc plat sous la barre et règle les butées avant de charger. Descends avec contrôle vers le milieu de la poitrine."},
  'emerald-h:smithsquat':{"file":"emerald-smithsquat-r1.webp","rev":1,"width":1774,"height":887,"note":"Règle les butées et repère les deux rails. Pose la barre sur le haut du dos, puis fléchis hanches et genoux, pieds à plat."},
