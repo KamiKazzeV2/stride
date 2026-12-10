@@ -120,7 +120,16 @@ export function mount(panel){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=x}catch{}
  panel.innerHTML=`
  <div class="img-review-heading"><h2>Images d’exercices</h2><button type="button" data-open-filters>Choisir</button><button type="button" data-open-sync>Synchro</button></div>
- <p data-part="count" class="muted" role="status"></p><div data-part="detail"></div>
+ <div class="img-review-summary" aria-label="Bilan du personnage">
+ <p data-part="count" class="muted" role="status"></p>
+ <div class="img-review-stats" aria-label="Filtrer par décision">
+  <button type="button" data-stat="ok"><strong>0</strong><span>Validées</span></button>
+  <button type="button" data-stat="fix"><strong>0</strong><span>À reprendre</span></button>
+  <button type="button" data-stat="bad"><strong>0</strong><span>Refusées</span></button>
+  <button type="button" data-stat="ready"><strong>0</strong><span>À vérifier</span></button>
+ </div>
+ <div class="img-review-active-filter" hidden><span data-part="visible-count"></span><button type="button" data-clear-filters>Tout afficher</button></div>
+ </div><div data-part="detail"></div>
  <div class="img-review-nav"><button type="button" data-step="-1" aria-label="Exercice précédent">← Précédent</button><button type="button" data-step="1" aria-label="Exercice suivant">Suivant →</button></div>
  <div class="img-review-feedback" hidden><span data-part="feedback" role="status"></span> <button type="button" data-undo>Annuler</button></div>
  <dialog data-panel="filters" class="img-fix-dialog">
@@ -171,7 +180,7 @@ export function mount(panel){
   }catch{result={reviews:snapshot,state:'offline',message:'Synchronisation indisponible · les avis restent sur cet appareil.'};}
   if(result.state==='synced'){
    const current=reviews,merged=mergeImageReviews(current,result.reviews),before=JSON.stringify(current),after=JSON.stringify(merged);
-   if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]'))refresh();}catch{}}
+   if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]'))refresh();else updateSummary();}catch{}}
    for(const key of keys)if(current[key]===snapshot[key])dirty.delete(key);
    firstSync=false;
   }
@@ -189,14 +198,33 @@ export function mount(panel){
  const asset=id=>variants[avatar.value+':'+id];
  const reviewKey=(id,v)=>avatar.value+':'+id+':r'+v.rev;
  const state=id=>{const v=asset(id);return v?(reviews[reviewKey(id,v)]?.status||'ready'):'missing'};
+ const summaryButtons=[...panel.querySelectorAll('[data-stat]')];
+ for(const button of summaryButtons)button.onclick=()=>{
+  filter.value=filter.value===button.dataset.stat?'':button.dataset.stat;
+  search.value='';pose='left';refresh();
+ };
+ q('[data-clear-filters]').onclick=()=>{filter.value='';search.value='';pose='left';refresh();};
+ function updateSummary(){
+  const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
+  for(const x of catalogue)counts[state(x.id)]++;
+  const reviewed=counts.ok+counts.fix+counts.bad;
+  const built=catalogue.length-counts.missing;
+  const availability=counts.missing?' · '+counts.missing+' sans image':'';
+  q('[data-part=count]').textContent=avatar.selectedOptions[0].textContent+' · '+reviewed+' / '+built+' vérifiée'+(reviewed===1?'':'s')+availability;
+  for(const button of summaryButtons){
+   button.querySelector('strong').textContent=String(counts[button.dataset.stat]);
+   button.setAttribute('aria-pressed',String(filter.value===button.dataset.stat));
+  }
+ }
  function refresh(preferred=move.value||'press'){
   const term=norm(search.value.trim());
   rows=catalogue.filter(x=>(!term||norm(x.name+' '+x.group).includes(term))&&(!filter.value||(filter.value==='present'?!!asset(x.id):state(x.id)===filter.value)));
   move.replaceChildren(...rows.map(x=>new Option(x.name,x.id)));
   if(rows.some(x=>x.id===preferred))move.value=preferred;
   move.disabled=!rows.length;
-  const built=catalogue.filter(x=>asset(x.id)).length,valid=catalogue.filter(x=>state(x.id)==='ok').length;
-  q('[data-part=count]').textContent=avatar.selectedOptions[0].textContent+' · '+built+' / '+catalogue.length+' disponibles · '+valid+' validé'+(valid===1?'':'s')+' · '+rows.length+' résultat'+(rows.length===1?'':'s');
+  updateSummary();
+  q('.img-review-active-filter').hidden=!(filter.value||term);
+  q('[data-part=visible-count]').textContent=rows.length+' résultat'+(rows.length===1?'':'s');
   render();
  }
  const feedback=q('.img-review-feedback');
@@ -238,7 +266,7 @@ export function mount(panel){
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
   q('[data-step="-1"]').disabled=index<=0;q('[data-step="1"]').disabled=index<0||index>=rows.length-1;
   detail.replaceChildren();
-  if(!x){detail.textContent='Aucun exercice ne correspond à ces filtres.';return;}
+  if(!x){const empty=document.createElement('p');empty.className='img-review-empty muted';empty.textContent=filter.value==='ready'&&!search.value.trim()?'Aucune image à vérifier pour ce personnage.':'Aucun exercice ne correspond à ces filtres.';detail.append(empty);return;}
   const heading=document.createElement('h3');heading.textContent=x.name;heading.title=x.name;
   const progress=document.createElement('small');progress.className='muted';progress.dataset.action=state(x.id);progress.textContent=statuses[state(x.id)]||statuses.ready;
   const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,progress);detail.append(header);
