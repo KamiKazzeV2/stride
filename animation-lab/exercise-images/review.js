@@ -3,6 +3,8 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:highrow':{file:'emerald-highrow-r1.webp',rev:1,width:1774,height:887,note:"La poitrine reste à l’appui, la charge de travail monte tandis que les disques stockés restent fixes."},
+ 'emerald-h:cableflylow':{file:'emerald-cableflylow-r2.webp',rev:2,width:1536,height:1024,note:"Câbles reliés aux poulies du bas, appuis fixes et montée des piles."},
  'emerald-h:lyingham':{file:'emerald-lyingham-r2.webp',rev:2,width:2172,height:724,note:"Bassin et mains stables, le même rouleau suit les chevilles."},
  'emerald-h:cablefly':{file:'emerald-cablefly-r2.webp',rev:2,width:1774,height:887,note:"Deux poignées distinctes, appuis constants et piles qui montent avec la fermeture."},
  'emerald-h:shoulder':{file:'emerald-shoulder-r1.webp',rev:1,width:1536,height:1024,note:"Pieds et dossier stables, mêmes poignées et disques sur les deux bras guidés."},
