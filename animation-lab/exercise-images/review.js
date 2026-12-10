@@ -18,7 +18,7 @@ const variants={
  'emerald-h:abduct':{file:'emerald-abduct-r4.webp',rev:4,width:1774,height:887,note:"La base reste en place. Les deux repose-pieds suivent les bras mobiles, sans décoller le bassin."},
  'emerald-h:hack':{"file":"emerald-hack-r4.webp","rev":4,"width":1774,"height":887,"columns":2,"note":"Rails et plateforme fixes ; seul le chariot coulisse sous la charge."},
  'emerald-h:pullover':{file:'emerald-pullover-r4.webp',rev:4,width:1774,height:887,note:"Les appuis et le bâti restent fixes. Oriente le levier vers le bas sans déplacer le buste."},
- 'emerald-h:incline':{file:'emerald-incline-r3.webp',rev:3,width:1774,height:887,note:"Même format carré par pose ; le siège et l’axe du bras de levier restent fixes."},
+ 'emerald-h:incline':{"file":"emerald-incline-r4.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Développé incliné : plan rapproché régulier, avatar et machine entiers, siège et pivot fixes."},
  'emerald-h:dbpress':{file:'emerald-dbpress-r5.webp',rev:5,width:1774,height:887,note:"Vue du côté de la tête : au départ, les coudes sont décollés du buste et les avant-bras restent sous les haltères."},
 
  'emerald-h:lat':{"file":"emerald-lat-r6.webp","rev":6,"width":1774,"height":887,"columns":2,"note":"Nouveau point de vue : le siège fixé au socle et les pieds ne bougent pas."},
