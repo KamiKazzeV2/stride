@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:cablecrunch':{"file":"emerald-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la poulie : les genoux restent au sol et le buste s’enroule, corde près de la tête."},
+ 'emerald-f:cablebarcurl':{"file":"emerald-f-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la barre en poulie basse : câble continu et coudes proches du buste."},
+ 'emerald-f:trxpress':{"file":"emerald-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée aux sangles : même ancrage et appuis fixes, buste aligné."},
  'emerald-f:calf':{"file":"emerald-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout à la machine : avant-pieds en place, talons relevés."},
  'emerald-f:hip':{"file":"emerald-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust à disques : les pieds restent sur le plateau ; le bassin entraîne le levier."},
  'emerald-f:pal':{"file":"emerald-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même hauteur de poulie, appuis fixes et buste de face."},
