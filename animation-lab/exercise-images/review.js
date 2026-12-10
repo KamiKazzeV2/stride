@@ -6,6 +6,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:kbgoblet':{"file":"emerald-f-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell, pieds stables, deux phases carrées."},
+ 'emerald-f:walkmill':{"file":"emerald-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Marche sur tapis : corps et appareil entiers, appuis visibles."},
  'emerald-h:farmcarry':{"file":"emerald-farmcarry-r1.webp","rev":1,"width":1774,"height":887,"note":"Prends un haltère par main et marche dans un espace dégagé, buste droit et épaules de niveau."},
  'emerald-h:sideplank':{"file":"emerald-sideplank-r1.webp","rev":1,"width":1774,"height":887,"note":"Place le coude sous l’épaule, sur le côté. Décolle les hanches jusqu’à aligner épaules, bassin et chevilles."},
  'emerald-h:rdl':{"file":"emerald-rdl-r1.webp","rev":1,"width":1774,"height":887,"note":"Pousse les hanches vers l’arrière, genoux légèrement fléchis. Garde la barre près des jambes et arrête la descente avant de perdre la position du dos."},
