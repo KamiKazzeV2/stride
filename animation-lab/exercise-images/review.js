@@ -50,7 +50,7 @@ const variants={
  'emerald-h:seatedcalf':{"file":"emerald-seatedcalf-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds en appui ; siège, base et cale-pieds fixes. Le coussin et la charge suivent les talons."},
 
  'emerald-h:trxpress':{"file":"emerald-trxpress-r5.webp","rev":5,"width":1774,"height":887,"note":"Ancrage derrière soi, pieds fixes. Fléchis les coudes pour descendre la poitrine entre les poignées."},
- 'emerald-h:standingham':{file:'emerald-standingham-r2.webp',rev:2,width:1536,height:1024,note:"Jambe d’appui stable et cheville mobile contre le rouleau."},
+ 'emerald-h:standingham':{"file":"emerald-standingham-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : deux carrés, appui stable et cheville mobile contre le rouleau."},
  'emerald-h:pal':{"file":"emerald-pal-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Pallof press : deux carrés, haut de la colonne visible, même appui et buste de face."},
  'emerald-h:cableone':{file:'emerald-cableone-r3.webp',rev:3,width:1774,height:887,note:"Tirage du coude vers les côtes, câble relié à la poignée."},
  'emerald-h:decline':{file:'emerald-decline-r2.webp',rev:2,width:1774,height:887,note:"Poussée avec dos et pieds stables, blocs de plaques séparés."},
@@ -94,7 +94,7 @@ const variants={
  'emerald-h:preacher':{file:'emerald-preacher-r1.webp',rev:1,width:1774,height:887,note:"Même barre EZ et coudes maintenus au contact du pupitre."},
 
  'emerald-h:hip':{"file":"emerald-hip-r3.webp","rev":3,"width":1774,"height":887,"note":"Plus d’amplitude au bassin, sans cambrer. Pieds sur le même support ; le coussin suit le levier."},
- 'emerald-h:assistdip':{file:'emerald-assistdip-r3.webp',rev:3,width:1536,height:1024,note:"Deux barres parallèles et coussin mobile au milieu, appui des genoux aux deux phases."},
+ 'emerald-h:assistdip':{"file":"emerald-assistdip-r4.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Dips assistés : deux carrés, barres parallèles et coussin au milieu sous les genoux."},
 
  'emerald-h:sledpush':{"file":"emerald-sledpush-r3.webp","rev":3,"width":1774,"height":887,"note":"Traîneau sur patins. Les mains restent sur les poignées ; on alterne les appuis au sol."},
  'emerald-h:dbrow':{file:'emerald-dbrow-r1.webp',rev:1,width:1774,height:887,note:"Main et genou stables sur le banc, tirage de l’haltère vers les côtes."},
@@ -120,7 +120,7 @@ const variants={
  'emerald-h:strideSquat':{file:'emerald-strideSquat-r1.webp',rev:1,width:1774,height:887,note:"Pieds posés aux deux positions ; hanches et genoux se plient, bras à l’horizontale."},
  'emerald-h:glutebridge':{file:'emerald-glutebridge-r1.webp',rev:1,width:2172,height:724,note:"Pieds, épaules et tête restent en appui sur le tapis pendant la montée du bassin."},
  'emerald-h:hammercurl':{"file":"emerald-hammercurl-r3.webp","rev":3,"width":1774,"height":887,"columns":2,"note":"Même pose debout ; deux haltères, en prise neutre."},
- 'emerald-h:leg':{file:'emerald-leg-r1.webp',rev:1,width:1536,height:1024,note:"Presse à cuisses inclinée : le plateau et les disques coulissent ensemble ; les pieds restent posés."},
+ 'emerald-h:leg':{"file":"emerald-leg-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : deux carrés, rails et plateau chargés entiers, siège fixe."},
  'emerald-h:bike':{file:'emerald-bike-r3.webp',rev:3,note:'Vélo assis : deux positions opposées du pédalage, pas une animation.'},
  'emerald-h:wallpress':{"file":"emerald-wallpress-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Décor continu, ballon et chaussures dans le cadre. Le ballon reste tenu."},
  'emerald-h:legext':{file:'emerald-legext-r2.webp',rev:2,note:'R2 : les pieds restent dégagés du cadre et le rouleau accompagne les tibias.'},
