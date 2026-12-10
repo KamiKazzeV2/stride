@@ -235,3 +235,37 @@ body.training .routevisual .stride-character-exercise figcaption{display:none!im
 .stride-avatar-preview-controls{display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;line-height:1.15;padding:2px 6px}
 .stride-avatar-preview-controls small{max-width:70%;color:inherit;opacity:.88;font-size:12px}
 .stride-character-exercise:not(.routevisual *) .stride-avatar-preview-controls small{display:none}
+
+/* Face and back stay in the margins of the exercise photo, never over it. */
+.stride-zone-mini{display:none!important}
+body.training .routevisual .stride-character-exercise .stride-zone-mini{
+ --zone-room:max(0px,calc((100cqw - 100cqh * var(--stride-pose-ratio,1)) * .5 - 4px));
+ position:absolute;top:50%;transform:translateY(-50%);
+ width:min(52px,var(--zone-room))!important;height:min(128px,94cqh)!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:none!important;
+ overflow:hidden;border-radius:6px;box-shadow:none!important;background:none!important;
+ display:grid!important;grid-template-rows:minmax(0,1fr) auto;gap:2px;justify-items:center;
+ color:inherit;font-size:10px;line-height:1;
+}
+.stride-zone-front{left:0}.stride-zone-rear{right:0}
+.stride-zone-mini .stride-zone-body{width:100%;height:100%;min-height:0;display:block}
+.stride-zone-body .sz-outline{fill:#4a5266;stroke:#9aa8be;stroke-width:1}
+.stride-zone-body .sz-head{fill:#73829a;stroke:#b0bfd0;stroke-width:.7}
+.stride-zone-body .sz-hair{fill:#1e283a;stroke:#6f7a94;stroke-width:.7}
+.stride-zone-body .sz-features{fill:none;stroke:#263446;stroke-width:1;stroke-linecap:round}
+.stride-zone-body .sz-kit{fill:#232f43;stroke:#6a8296;stroke-width:.8}
+.stride-zone-body .sz-seam{stroke:#7d93ad;stroke-width:.9;opacity:.65;fill:none}
+.stride-zone-body .sz-muscle{stroke-width:1;stroke-linejoin:round}
+.stride-zone-body .sz-neutral{fill:#a4a8ba;opacity:.18}
+.stride-zone-body .sz-primary{fill:var(--stride-highlight,#ace8c6);stroke:#eafffa;opacity:.97}
+.stride-zone-body .sz-secondary{fill:var(--stride-highlight,#ace8c6);stroke:#cdddeb;opacity:.50}
+#strideExerciseZones{width:min(calc(100vw - 28px),420px);color:inherit;text-align:center}
+#strideExerciseZones header{display:flex;align-items:flex-start;justify-content:space-between;text-align:left;gap:10px}
+#strideExerciseZones h2,#strideExerciseZones header p{margin:0 0 7px}
+#strideExerciseZones header button{flex:none;min-width:44px;width:44px;padding:0;min-height:44px;font-size:22px}
+.stride-zones-body-pair{display:flex;justify-content:center;gap:20px;margin-block:8px}
+.stride-zones-body-pair figure{margin:0;min-width:0}
+.stride-zones-body-pair svg{display:block;width:min(30vw,118px);height:min(40dvh,230px)}
+.stride-zones-body-pair figcaption{font-size:13px}
+.stride-zones-key p{margin:8px auto;font-size:14px}
+@media (max-width:330px){body.training .routevisual .stride-character-exercise .stride-zone-mini{font-size:8px}}

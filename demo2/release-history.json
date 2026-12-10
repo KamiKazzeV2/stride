@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.6",
+  "currentVersion": "1.0.7",
   "entries": [
+    {
+      "version": "1.0.7",
+      "displayVersion": "1.0.7",
+      "summary": [
+        "En séance, les zones sollicitées apparaissent de face et de dos autour de l’aperçu quand la carte existe. Les silhouettes homme et femme suivent le profil et les couleurs du thème."
+      ]
+    },
     {
       "version": "1.0.6",
       "displayVersion": "1.0.6",
