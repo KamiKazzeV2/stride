@@ -215,3 +215,10 @@ html.lab-image-deck{height:100%;overflow:hidden;overscroll-behavior:none}
  #labExerciseImages .img-review-stats button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4px;min-height:32px}
  #labExerciseImages .img-review-active-filter:not([hidden]){display:grid;justify-items:center;gap:0;line-height:1}
 }
+
+/* The fifth workshop gets its own row in the compact mobile review deck. */
+.lab-image-deck .lab-module-tabs #lab-tab-silhouettes{grid-column:1/-1;min-height:32px}
+@media(min-width:700px){
+ .lab-module-tabs:has(#lab-tab-silhouettes),.lab-image-deck .lab-module-tabs:has(#lab-tab-silhouettes){grid-template-columns:repeat(5,minmax(0,1fr))}
+ .lab-image-deck .lab-module-tabs #lab-tab-silhouettes{grid-column:auto}
+}

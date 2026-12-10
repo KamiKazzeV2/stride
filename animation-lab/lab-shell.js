@@ -4,6 +4,12 @@
   const nav = document.getElementById('labNav');
   if (!nav) return;
 
+  const silhouettes=document.createElement('section');
+  silhouettes.id='labSilhouettes';
+  silhouettes.className='panel';
+  silhouettes.hidden=true;
+  document.getElementById('labHomeCards')?.after(silhouettes);
+
   // Add a module here and a matching section to index.html to extend the Lab.
   // Mounts stay in the DOM so animation reviews and the avatar slider are never reset by switching tabs.
   const modules = [
@@ -11,6 +17,7 @@
     { key: 'avatars', label: 'Évolution des avatars', panel: 'labAvatars', mount: mountAvatars },
     { key: 'cartes', label: 'Cartes d’accueil', panel: 'labHomeCards', mount: mountHomeCards },
     { key: 'images', label: 'Images d’exercices', panel: 'labExerciseImages', mount: mountExerciseImages },
+    { key: 'silhouettes', label: 'Silhouettes', panel: 'labSilhouettes', mount: mountSilhouettes },
   ].map(module => ({ ...module, element: document.getElementById(module.panel) }));
   if (modules.some(module => !module.element)) return;
 
@@ -77,8 +84,14 @@
     modules[next].button.focus();
   }
 
+  function mountSilhouettes(panel) {
+    import('./zone-avatars/workshop.js?v=1.92.17').then(module => module.mount(panel)).catch(() => {
+      panel.textContent = 'Impossible de charger l’atelier Silhouettes. Actualise le Lab pour réessayer.';
+    });
+  }
+
   function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.92.16').then(module => module.mount(panel)).catch(() => {
+    import('./exercise-images/review.js?v=1.92.17').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
     });
   }

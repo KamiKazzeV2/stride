@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:smithbench':{"file":"emerald-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : même banc, pieds stables, barre sur ses rails."},
+ 'emerald-f:row':{"file":"emerald-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis : poitrine en appui et pieds fixes, poignée ramenée aux côtes."},
+ 'emerald-f:sideplank':{"file":"emerald-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral : appuis constants, bassin relevé sur la seconde vue."},
+ 'amethyst-f:press':{"file":"amethyst-f-press-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Chest Press : même poste et trajectoire, tenue et ambiance Améthyste."},
  'emerald-f:lat':{"file":"emerald-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : siège et cale-cuisses fixes, barre guidée par le câble."},
  'emerald-f:rdl':{"file":"emerald-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain : pieds stables, même barre et charnière de hanches."},
  'emerald-f:leg':{"file":"emerald-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : dossier et pieds stables, plateau mobile sur les rails."},
@@ -139,7 +143,6 @@ const variants={
  'emerald-h:bike':{file:'emerald-bike-r3.webp',rev:3,note:'Vélo assis : deux positions opposées du pédalage, pas une animation.'},
  'emerald-h:wallpress':{"file":"emerald-wallpress-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Décor continu, ballon et chaussures dans le cadre. Le ballon reste tenu."},
  'emerald-h:legext':{file:'emerald-legext-r2.webp',rev:2,note:'R2 : les pieds restent dégagés du cadre et le rouleau accompagne les tibias.'},
- 'amethyst-f:press':{file:'amethyst-chest-r1.webp',rev:1,note:'Essai de déclinaison : regard corrigé, pile de poids à reprendre.'},
 };
 const KEY='stride-lab-image-reviews-v1';
 const OWNER=KEY+':paired-owner';
