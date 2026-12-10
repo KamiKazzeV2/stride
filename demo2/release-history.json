@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.10",
+  "currentVersion": "1.0.11",
   "entries": [
+    {
+      "version": "1.0.11",
+      "displayVersion": "1.0.11",
+      "summary": [
+        "Zones du vélo assis agrandies, fermeture par la croix ou en glissant vers le bas. Suppression des contours bleus au toucher, repère clavier conservé."
+      ]
+    },
     {
       "version": "1.0.10",
       "displayVersion": "1.0.10",

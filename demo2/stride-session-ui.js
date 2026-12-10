@@ -46,19 +46,28 @@ function strideBikePilotArt(back){
 }
 function strideBikePilotSide(back){
  const side=back?'Dos':'Face',zones=back?'Fessiers':'Quadriceps';
- return '<button class="stride-bike-pilot-side '+(back?'stride-bike-pilot-back':'stride-bike-pilot-front')+'" type="button" aria-label="'+side+' : '+zones+' ; agrandir les zones travaillées" onclick="strideOpenBikePilotZones()">'+strideBikePilotArt(back)+'<span>'+side+'</span></button>';
+ return '<button class="stride-bike-pilot-side '+(back?'stride-bike-pilot-back':'stride-bike-pilot-front')+'" type="button" aria-label="'+side+' : '+zones+' ; agrandir les zones travaillées" onclick="strideOpenBikePilotZones(this)">'+strideBikePilotArt(back)+'<span>'+side+'</span></button>';
 }
-function strideShowBikePilotDialog(id,title,inner){
- if(document.getElementById(id)?.open)return;
- const dlg=document.createElement('dialog');dlg.id=id;
- dlg.setAttribute('aria-labelledby',id+'Title');
- dlg.innerHTML='<header><strong id="'+id+'Title">'+title+'</strong><button type="button" aria-label="Fermer">×</button></header>'+inner;
- dlg.querySelector('header button').onclick=()=>dlg.close();
- dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+function strideSwipeDownToClose(dx,dy){
+ return dy>66&&dy>Math.abs(dx)*1.4&&(!window.visualViewport||window.visualViewport.scale<1.03);
+}
+function strideOpenBikePilotZones(trigger){
+ if(document.getElementById('strideBikePilotZones')?.open)return;
+ const dlg=document.createElement('dialog');dlg.id='strideBikePilotZones';
+ dlg.setAttribute('aria-labelledby','strideBikePilotZonesTitle');
+ dlg.innerHTML='<header class="slv-head"><strong id="strideBikePilotZonesTitle" tabindex="-1" autofocus>Zones travaillées · Vélo assis</strong><button type="button" aria-label="Fermer">×</button></header><div class="stride-bike-pilot-pair"><figure>'+strideBikePilotArt(false)+'<figcaption>Face · Quadriceps</figcaption></figure><figure>'+strideBikePilotArt(true)+'<figcaption>Dos · Fessiers</figcaption></figure></div>';
+ let touch=null;
+ dlg.querySelector('button').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>{dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ dlg.addEventListener('touchstart',e=>{touch=e.touches.length===1?{id:e.touches[0].identifier,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+ dlg.addEventListener('touchmove',e=>{if(e.touches.length!==1)touch=null},{passive:true});
+ dlg.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+ dlg.addEventListener('touchend',e=>{
+  const origin=touch;touch=null;const t=e.changedTouches[0];
+  if(!origin||!t||e.touches.length||e.changedTouches.length!==1||t.identifier!==origin.id)return;
+  if(strideSwipeDownToClose(t.clientX-origin.x,t.clientY-origin.y)){e.preventDefault();dlg.close()}
+ },{passive:false});
  document.body.append(dlg); dlg.showModal();
-}
-function strideOpenBikePilotZones(){
- strideShowBikePilotDialog('strideBikePilotZones','Zones travaillées · Vélo assis','<div class="stride-bike-pilot-pair"><figure>'+strideBikePilotArt(false)+'<figcaption>Face · Quadriceps</figcaption></figure><figure>'+strideBikePilotArt(true)+'<figcaption>Dos · Fessiers</figcaption></figure></div>');
 }
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
@@ -132,7 +141,7 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  stage.addEventListener('touchend',e=>{
   if(touch&&e.changedTouches.length===1&&(!window.visualViewport||window.visualViewport.scale<1.03)){
    const x=e.changedTouches[0].clientX-touch.x,y=e.changedTouches[0].clientY-touch.y;
-   if(y>66&&y>Math.abs(x)*1.4){touch=null;e.preventDefault();exit();return}
+   if(strideSwipeDownToClose(x,y)){touch=null;e.preventDefault();exit();return}
    if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){suppressClickUntil=Date.now()+450;show(index+(x<0?1:-1))}
    else if(Math.hypot(x,y)<14&&Date.now()>=suppressClickUntil){suppressClickUntil=Date.now()+450;e.preventDefault();cycle()}
   }touch=null;
@@ -140,6 +149,9 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  document.body.append(dlg);show(start);
  try{dlg.showModal();close.focus({preventScroll:true})}catch{cleanup()}
 }
+// Keep Safari's programmatic focus from leaving a ring after touch; Tab restores it.
+document.addEventListener('pointerdown',()=>{document.documentElement.dataset.strideInput='pointer'},{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.dataset.strideInput='keyboard'},{capture:true});
 function strideInstallExerciseGallery(){
  // Supersede the legacy scroll-snap modal without altering the versioned illustration catalogue.
  window.strideLargeCarouselV1=true;
