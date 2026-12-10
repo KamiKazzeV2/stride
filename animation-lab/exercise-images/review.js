@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:cablecurl':{"file":"emerald-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : câble tendu, même poignée et pieds stables."},
+ 'emerald-f:seatedcalf':{"file":"emerald-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds sur le support, coussin et levier accompagnent la montée."},
+ 'emerald-f:backext':{"file":"emerald-f-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension du dos au banc : chevilles calées, même support de hanches."},
+ 'emerald-f:strideSquat':{"file":"emerald-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat poids du corps : vue de profil, corps entier et pieds en appui."},
+ 'emerald-f:strideCircuit-1':{"file":"emerald-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Le même squat du circuit, avec un avis indépendant."},
  'emerald-f:dead':{"file":"emerald-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : vue du dessus, le bras et la jambe opposée s'éloignent."},
  'emerald-f:stepup':{"file":"emerald-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Step-up : même marche basse, mêmes appuis de référence, deux poses lisibles."},
  'emerald-f:barbench':{"file":"emerald-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché à la barre libre : rack fixe, mêmes appuis et barre visible."},
