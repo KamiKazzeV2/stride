@@ -37,9 +37,33 @@ function strideAvatarPreviewSync(track){
  const label=track.children[i]?.querySelector('figcaption')?.textContent;
  if(phase&&label&&phase.textContent!==label)phase.textContent=label;
 }
+// Demo pilot: one approved artwork, one movement; keep profile and programme untouched.
+function strideBikePilotAvailable(k){
+ return k==='bike'&&typeof d!=='undefined'&&strideTheme(d?.theme)==='green'&&stridePowerCharacter('green',d?.powerCharacter)==='male';
+}
+function strideBikePilotArt(back){
+ return '<svg class="stride-bike-pilot-art" aria-hidden="true" viewBox="'+(back?'547':'245')+' 0 205 500"><image href="./stride-zones-emerald-bike.webp?v=1.0.9" width="1000" height="500"/></svg>';
+}
+function strideBikePilotSide(back){
+ const side=back?'Dos':'Face',zones=back?'Fessiers':'Quadriceps';
+ return '<button class="stride-bike-pilot-side '+(back?'stride-bike-pilot-back':'stride-bike-pilot-front')+'" type="button" aria-label="'+side+' : '+zones+' ; agrandir les zones travaillées" onclick="strideOpenBikePilotZones()">'+strideBikePilotArt(back)+'<span>'+side+'</span></button>';
+}
+function strideShowBikePilotDialog(id,title,inner){
+ if(document.getElementById(id)?.open)return;
+ const dlg=document.createElement('dialog');dlg.id=id;
+ dlg.setAttribute('aria-labelledby',id+'Title');
+ dlg.innerHTML='<header><strong id="'+id+'Title">'+title+'</strong><button type="button" aria-label="Fermer">×</button></header>'+inner;
+ dlg.querySelector('header button').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+ document.body.append(dlg); dlg.showModal();
+}
+function strideOpenBikePilotZones(){
+ strideShowBikePilotDialog('strideBikePilotZones','Zones travaillées · Vélo assis','<div class="stride-bike-pilot-pair"><figure>'+strideBikePilotArt(false)+'<figcaption>Face · Quadriceps</figcaption></figure><figure>'+strideBikePilotArt(true)+'<figcaption>Dos · Fessiers</figcaption></figure></div>');
+}
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
- const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
+ const pilot=strideBikePilotAvailable(k)?strideBikePilotSide(false)+strideBikePilotSide(true):'';
+ const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button>'+pilot+'</div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
  const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
  return '<div class="stride-mannequin stride-character-exercise"><div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div><div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div><small class="stride-mannequin-count">1 / '+n+'</small></div>';
 }

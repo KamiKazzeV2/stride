@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.8",
+  "currentVersion": "1.0.9",
   "entries": [
+    {
+      "version": "1.0.9",
+      "displayVersion": "1.0.9",
+      "summary": [
+        "Essai Émeraude Homme : zones travaillées du vélo assis, de face et de dos."
+      ]
+    },
     {
       "version": "1.0.8",
       "displayVersion": "1.0.8",
