@@ -3,6 +3,9 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:abduct':{file:'emerald-abduct-r4.webp',rev:4,width:1774,height:887,note:"La base reste en place. Les deux repose-pieds suivent les bras mobiles, sans décoller le bassin."},
+ 'emerald-h:hack':{file:'emerald-hack-r3.webp',rev:3,width:1774,height:887,note:"Seul le chariot coulisse sur les rails. La plateforme reste fixe et les pieds gardent le même appui."},
+ 'emerald-h:pullover':{file:'emerald-pullover-r4.webp',rev:4,width:1774,height:887,note:"Les appuis et le bâti restent fixes. Oriente le levier vers le bas sans déplacer le buste."},
  'emerald-h:incline':{file:'emerald-incline-r3.webp',rev:3,width:1774,height:887,note:"Même format carré par pose ; le siège et l’axe du bras de levier restent fixes."},
  'emerald-h:dbpress':{file:'emerald-dbpress-r5.webp',rev:5,width:1774,height:887,note:"Vue du côté de la tête : au départ, les coudes sont décollés du buste et les avant-bras restent sous les haltères."},
  'emerald-h:cablelatbar':{file:'emerald-cablelatbar-r3.webp',rev:3,width:1774,height:887,note:"Même bâti, assise et appuis au sol dans les deux poses ; la barre descend devant la poitrine."},
@@ -10,12 +13,9 @@ const variants={
  'emerald-h:press':{file:'emerald-press-r5.webp',rev:5,width:1774,height:887,note:"Même mouvement, cadrage carré pour chaque pose. Sépare les deux temps en gardant les pieds bien calés."},
  'emerald-h:ergski':{file:'emerald-ergski-r3.webp',rev:3,width:1774,height:887,note:"Cadrage carré, machine et poulies du haut visibles dans les deux poses."},
  'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r4.webp',rev:4,width:1774,height:887,note:"Machine visible du haut jusqu’au sol ; garde les coudes près du corps."},
- 'emerald-h:abduct':{file:'emerald-abduct-r3.webp',rev:3,width:1774,height:887,note:"Genoux contre l’intérieur des coussins latéraux, pieds sur les repose-pieds mobiles. Ouvre les genoux sans décoller le bassin."},
- 'emerald-h:hack':{file:'emerald-hack-r2.webp',rev:2,width:1774,height:887,note:"Le chariot descend le long des rails fixes ; la plateforme et les appuis ne bougent pas."},
  'emerald-h:curl':{file:'emerald-curl-r3.webp',rev:3,width:1774,height:887,note:"Même levier solidaire des poignées et même axe aligné avec les coudes. Les bras restent appuyés."},
  'emerald-h:lowrow':{file:'emerald-lowrow-r3.webp',rev:3,width:1774,height:887,note:"Face à la colonne : câble à hauteur de taille, pieds sur le support, poignée ramenée vers le ventre."},
  'emerald-h:mobilityHip':{file:'emerald-mobilityHip-r7.webp',rev:7,width:1774,height:887,note:"Garde la main sur le montant et le pied d’appui au sol. Balaye doucement d’avant en arrière sans tourner le bassin."},
- 'emerald-h:pullover':{file:'emerald-pullover-r3.webp',rev:3,width:1774,height:887,note:"Même bâti et même dossier : seules les pièces mobiles s’abaissent autour du pivot."},
  'emerald-h:strideCoord-2':{file:'emerald-strideCoord-2-r3.webp',rev:3,width:2172,height:724,columns:3,note:"Sans sauter : pieds joints, fais un pas de côté en ouvrant les bras, puis lève-les en V. Reviens pieds joints, bras baissés, et change de côté."},
  'emerald-h:row':{file:'emerald-row-r2.webp',rev:2,width:1774,height:887,note:"Tirage assis à la poulie, poitrine soutenue, poignée ramenée aux côtes."},
  'emerald-h:facepull':{file:'emerald-facepull-r7.webp',rev:7,width:1774,height:887,note:"Corde à deux branches, pieds fixes et coudes écartés au tirage."},
