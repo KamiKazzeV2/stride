@@ -3,6 +3,8 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:shoulder':{file:'emerald-shoulder-r1.webp',rev:1,width:1536,height:1024,note:"Pieds et dossier stables, mêmes poignées et disques sur les deux bras guidés."},
+ 'emerald-h:preacher':{file:'emerald-preacher-r1.webp',rev:1,width:1774,height:887,note:"Même barre EZ et coudes maintenus au contact du pupitre."},
  'emerald-h:hip':{file:'emerald-hip-r2.webp',rev:2,width:1536,height:1024,note:"Pieds posés sur la même plateforme et coussin solidaire du bras chargé."},
  'emerald-h:hack':{file:'emerald-hack-r1.webp',rev:1,width:1774,height:887,note:"Pieds fixes sur la plaque, dossier et charge descendent avec le chariot."},
  'emerald-h:assistdip':{file:'emerald-assistdip-r3.webp',rev:3,width:1536,height:1024,note:"Deux barres parallèles et coussin mobile au milieu, appui des genoux aux deux phases."},
