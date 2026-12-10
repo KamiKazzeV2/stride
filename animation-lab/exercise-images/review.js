@@ -145,7 +145,7 @@ export function mount(panel){
   <button type="button" data-stat="bad"><strong>0</strong><span>Refusées</span></button>
   <button type="button" data-stat="ready"><strong>0</strong><span>À vérifier</span></button>
  </div>
- <div class="img-review-active-filter" hidden><span data-part="visible-count"></span><button type="button" data-clear-filters>Tout afficher</button></div>
+ <div class="img-review-active-filter" hidden><span data-part="visible-count" role="status"></span><button type="button" data-clear-filters>Tout afficher</button></div>
  </div><div data-part="detail"></div>
  <div class="img-review-nav"><button type="button" data-step="-1" aria-label="Exercice précédent">← Précédent</button><button type="button" data-step="1" aria-label="Exercice suivant">Suivant →</button></div>
  <div class="img-review-feedback" hidden><span data-part="feedback" role="status"></span> <button type="button" data-undo>Annuler</button></div>
@@ -233,15 +233,17 @@ export function mount(panel){
    button.setAttribute('aria-pressed',String(filter.value===button.dataset.stat));
   }
  }
- function refresh(preferred=move.value||'press'){
+ let loopNotice='';
+ const stepBack=q('[data-step="-1"]'),stepForward=q('[data-step="1"]');
+ const pickedCategory=()=>filter.selectedOptions[0]?.textContent||'Tous les statuts';
+ function refresh(preferred=move.value||'press',notice=''){
+  loopNotice=notice;
   const term=norm(search.value.trim());
   rows=catalogue.filter(x=>(!term||norm(x.name+' '+x.group).includes(term))&&(!filter.value||(filter.value==='present'?!!asset(x.id):filter.value==='unchecked'?!!asset(x.id)&&state(x.id)!=='ok':state(x.id)===filter.value)));
   move.replaceChildren(...rows.map(x=>new Option(x.name,x.id)));
   if(rows.some(x=>x.id===preferred))move.value=preferred;
   move.disabled=!rows.length;
   updateSummary();
-  q('.img-review-active-filter').hidden=!(filter.value||term);
-  q('[data-part=visible-count]').textContent=rows.length+' résultat'+(rows.length===1?'':'s');
   render();
  }
  const feedback=q('.img-review-feedback');
@@ -260,8 +262,8 @@ export function mount(panel){
   const pending=eligible.filter(row=>state(row.id)==='ready');
   const rest=pending.length?pending:!['','present','ready'].includes(filter.value)?eligible:[];
   q('[data-part=feedback]').textContent=(status==='ok'?'✓ ':status==='bad'?'✕ ':'✎ ')+statuses[status]+' · '+x.name;
-  const current=catalogue.indexOf(x),next=rest.find(row=>catalogue.indexOf(row)>current)||rest[0];
-  pose='left';refresh(next?.id||x.id);
+  const current=catalogue.indexOf(x),following=rest.find(row=>catalogue.indexOf(row)>current),next=following||rest[0];
+  pose='left';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
 
  }
  q('[data-undo]').onclick=()=>{
@@ -281,12 +283,25 @@ export function mount(panel){
  }
  function render(){
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
-  q('[data-step="-1"]').disabled=index<=0;q('[data-step="1"]').disabled=index<0||index>=rows.length-1;
+  const active=!!(filter.value||search.value.trim());
+  q('.img-review-active-filter').hidden=!(active||loopNotice);
+  q('[data-clear-filters]').hidden=!active;
+  q('[data-part=visible-count]').textContent=loopNotice?'↻ '+loopNotice:rows.length+' résultat'+(rows.length===1?'':'s');
+  stepBack.disabled=stepForward.disabled=index<0||rows.length<2;
+  const atFirst=index===0&&rows.length>1,atLast=index===rows.length-1&&rows.length>1;
+  stepBack.textContent=atFirst?'← Dernière':'← Précédent';
+  stepBack.setAttribute('aria-label',atFirst?'Revenir au dernier exercice de la liste':'Exercice précédent');
+  stepForward.textContent=atLast?'Retour au début ↻':'Suivant →';
+  stepForward.setAttribute('aria-label',atLast?'Revenir au premier exercice de la liste':'Exercice suivant');
   detail.replaceChildren();
   if(!x){const empty=document.createElement('p');empty.className='img-review-empty muted';empty.textContent=filter.value==='ready'&&!search.value.trim()?'Aucune image à vérifier pour ce personnage.':'Aucun exercice ne correspond à ces filtres.';detail.append(empty);return;}
   const heading=document.createElement('h3');heading.textContent=x.name;heading.title=x.name;
   const progress=document.createElement('small');progress.className='muted';progress.dataset.action=state(x.id);progress.textContent=statuses[state(x.id)]||statuses.ready;
-  const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,progress);detail.append(header);
+  const position=document.createElement('small');position.className='img-review-position';position.dataset.part='position';
+  position.textContent=(index+1)+' / '+rows.length;
+  position.setAttribute('aria-label',(loopNotice?loopNotice+' : ':'')+'Exercice '+(index+1)+' sur '+rows.length+' · '+pickedCategory());
+  position.setAttribute('role','status');
+  const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,position,progress);detail.append(header);
   const v=asset(x.id);
   if(v){
    const toggles=document.createElement('div');toggles.className='img-review-pose';
@@ -335,8 +350,13 @@ export function mount(panel){
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
  for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});
- move.addEventListener('change',()=>{pose='left';render();});
- for(const b of panel.querySelectorAll('[data-step]'))b.onclick=()=>{const index=move.selectedIndex+Number(b.dataset.step);if(index>=0&&index<rows.length){move.selectedIndex=index;pose='left';render();}};
+ move.addEventListener('change',()=>{pose='left';loopNotice='';render();});
+ for(const b of [stepBack,stepForward])b.onclick=()=>{
+  if(move.selectedIndex<0||rows.length<2)return;
+  const target=move.selectedIndex+Number(b.dataset.step);
+  loopNotice=target===rows.length?'Retour au début':target<0?'Retour à la fin':'';
+  move.selectedIndex=(target+rows.length)%rows.length;pose='left';render();
+ };
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  refresh('press');queueSync(0);
 }
