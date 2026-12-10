@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:ergrow':{"file":"emerald-f-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds sur les repose-pieds fixes, siège coulissant et poignée reliée au volant."},
+ 'emerald-f:wallpress':{"file":"emerald-f-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ballon lesté : mêmes appuis et ballon tenu dans les deux positions."},
+ 'emerald-f:cableflyhigh':{"file":"emerald-f-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés poulies hautes : deux câbles distincts et bras qui se rapprochent vers le bas."},
+ 'emerald-f:cableflylow':{"file":"emerald-f-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés poulies basses : bras dans un arc montant, pieds et poulies fixes."},
  'emerald-f:cablecrunch':{"file":"emerald-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la poulie : les genoux restent au sol et le buste s’enroule, corde près de la tête."},
  'emerald-f:cablebarcurl':{"file":"emerald-f-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la barre en poulie basse : câble continu et coudes proches du buste."},
  'emerald-f:trxpress':{"file":"emerald-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée aux sangles : même ancrage et appuis fixes, buste aligné."},

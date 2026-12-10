@@ -85,7 +85,7 @@
   }
 
   function mountSilhouettes(panel) {
-    import('./zone-avatars/workshop.js?v=1.92.29').then(module => module.mount(panel)).catch(() => {
+    import('./zone-avatars/workshop.js?v=1.92.30').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Silhouettes. Actualise le Lab pour réessayer.';
     });
   }
