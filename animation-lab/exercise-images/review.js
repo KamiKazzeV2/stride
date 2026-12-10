@@ -88,7 +88,7 @@ const variants={
  'emerald-h:strideCool-2':{file:'emerald-mobilityShoulder-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Composante mobilité des épaules du retour au calme."},
  'emerald-h:highrow':{file:'emerald-highrow-r1.webp',rev:1,width:1774,height:887,note:"La poitrine reste à l’appui, la charge de travail monte tandis que les disques stockés restent fixes."},
  'emerald-h:cableflylow':{"file":"emerald-cableflylow-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Écartés poulies basses : deux carrés, deux câbles, les pylônes et les pieds sont visibles."},
- 'emerald-h:lyingham':{file:'emerald-lyingham-r2.webp',rev:2,width:2172,height:724,note:"Bassin et mains stables, le même rouleau suit les chevilles."},
+ 'emerald-h:lyingham':{"file":"emerald-lyingham-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : deux cadrages carrés. Banc fixe, bras du levier sur le même support et le rouleau accompagne la flexion des genoux."},
  'emerald-h:cablefly':{file:'emerald-cablefly-r2.webp',rev:2,width:1774,height:887,note:"Deux poignées distinctes, appuis constants et piles qui montent avec la fermeture."},
  'emerald-h:shoulder':{"file":"emerald-shoulder-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé épaules machine : deux carrés, dossier et pieds fixes, bras et disques visibles."},
  'emerald-h:preacher':{file:'emerald-preacher-r1.webp',rev:1,width:1774,height:887,note:"Même barre EZ et coudes maintenus au contact du pupitre."},
