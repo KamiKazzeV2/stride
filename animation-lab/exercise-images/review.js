@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:calf':{file:'emerald-calf-r4.webp',rev:4,width:1536,height:1024,note:"Appui sur l’avant-pied et talons relevés, réglage de la charge cohérent."},
+ 'emerald-h:straightpull':{file:'emerald-straightpull-r4.webp',rev:4,width:1882,height:836,note:"Tirage de la barre vers les cuisses depuis la poulie haute, coudes souples."},
+ 'emerald-h:crunch':{file:'emerald-crunch-r3.webp',rev:3,width:1774,height:887,note:"Bassin et pieds stables, le coussin suit l’enroulement du tronc."},
+ 'emerald-h:lateral':{file:'emerald-lateral-r4.webp',rev:4,width:1774,height:887,note:"Deux coussins relevés à hauteur d’épaules, pivots solidaires du châssis."},
  'emerald-h:stepup':{file:'emerald-stepup-r6.webp',rev:6,width:1774,height:887,note:"Un pied déjà sur la box ; arrivée debout, deux pieds en appui."},
  'emerald-h:adduct':{file:'emerald-adduct-r3.webp',rev:3,width:1536,height:1024,note:"Coussins à l’intérieur des genoux et appuis qui se rapprochent ensemble."},
  'emerald-h:seatedcalf':{file:'emerald-seatedcalf-r2.webp',rev:2,width:1536,height:1024,note:"Avant-pied appuyé ; le levier et le coussin montent avec les talons."},
