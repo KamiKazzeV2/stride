@@ -6,6 +6,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:leg':{"file":"emerald-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : dossier et pieds stables, plateau mobile sur les rails."},
+ 'emerald-f:assistdip':{"file":"emerald-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés : poignées parallèles fixes, genoux sur le coussin mobile."},
  'emerald-f:dbshoulder':{"file":"emerald-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules : appuis et banc stables, deux phases."},
  'emerald-f:cardio-1':{"file":"emerald-f-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : selle, guidon et pédales engagés."},
  'emerald-f:press':{"file":"emerald-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chest press : siège et pivot fixes, trajectoire des poignées visible."},
