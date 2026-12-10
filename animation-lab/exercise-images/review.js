@@ -3,6 +3,10 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:cablecurl':{file:'emerald-cablecurl-r4.webp',rev:4,width:1536,height:1024,note:"Une main sur la poignée, coude près du buste et câble tendu."},
+ 'emerald-h:trxrow':{file:'emerald-trxrow-r5.webp',rev:5,width:1774,height:887,note:"Pieds stables, sangles tendues et poitrine ramenée vers les poignées."},
+ 'emerald-h:mobilityHip':{file:'emerald-mobilityHip-r6.webp',rev:6,width:1774,height:887,note:"Le genou marqué distingue la jambe mobile de celle en appui."},
+ 'emerald-h:ham':{file:'emerald-ham-r4.webp',rev:4,width:1774,height:887,note:"Le rouleau mobile reste derrière les chevilles pendant la flexion."},
  'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r2.webp',rev:2,width:1774,height:887,note:"Barre coudée avec les deux mains, câble tendu depuis la poulie basse."},
  'emerald-h:cablebarcurl':{file:'emerald-cablebarcurl-r4.webp',rev:4,width:1536,height:1024,note:"Barre droite et poignée centrée, coudes près du corps."},
  'emerald-h:cablekick':{file:'emerald-cablekick-r5.webp',rev:5,width:1774,height:887,note:"Cheville reliée à la poulie basse, appuis et bassin stables."},
