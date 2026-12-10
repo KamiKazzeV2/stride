@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.5",
+  "currentVersion": "1.0.6",
   "entries": [
+    {
+      "version": "1.0.6",
+      "displayVersion": "1.0.6",
+      "summary": [
+        "En séance, l’aperçu épouse le format de la photo, sans bandes latérales. En plein écran, glisse vers le bas pour fermer ; le toucher, le balayage horizontal et le zoom à deux doigts restent disponibles."
+      ]
+    },
     {
       "version": "1.0.5",
       "displayVersion": "1.0.5",

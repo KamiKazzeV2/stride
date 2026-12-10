@@ -29,9 +29,19 @@ function stridePoseSvg(src,pose,attrs=''){
  const [x,w,total,h]=pose,id='stride-pose-clip-'+(++stridePoseClipId);
  return '<svg class="stride-avatar-pose" xmlns="http://www.w3.org/2000/svg" '+attrs+' viewBox="'+x+' 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" overflow="hidden"><defs><clipPath id="'+id+'"><rect x="'+x+'" y="0" width="'+w+'" height="'+h+'"/></clipPath></defs><image clip-path="url(#'+id+')" href="'+esc(src)+'" x="0" y="0" width="'+total+'" height="'+h+'"/></svg>';
 }
+function strideAvatarPreviewSync(track){
+ strideCarouselSync(track);
+ if(!track.clientWidth)return;
+ const i=Math.max(0,Math.min(track.children.length-1,Math.round(track.scrollLeft/track.clientWidth)));
+ const phase=track.closest('.stride-character-exercise')?.querySelector('[data-stride-preview-phase]');
+ const label=track.children[i]?.querySelector('figcaption')?.textContent;
+ if(phase&&label&&phase.textContent!==label)phase.textContent=label;
+}
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
- return '<div class="stride-mannequin stride-character-exercise"><div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideCarouselSync(this)" onkeydown="strideCarouselKey(event,this)">'+entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('')+'</div>'+(n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'')+'<small class="stride-mannequin-count">1 / '+n+'</small></div>';
+ const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
+ const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
+ return '<div class="stride-mannequin stride-character-exercise"><div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div><div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div><small class="stride-mannequin-count">1 / '+n+'</small></div>';
 }
 function strideOpenAvatarExercise(button){
  const k=button.dataset.avatarKey,entry=strideAvatarAtlasEntry(k);
@@ -68,7 +78,7 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  photo.addEventListener('error',()=>{photo.style.visibility='hidden';err.hidden=false});
  function cleanup(){
   if(closed)return;closed=true;dlg.remove();
-  if(sourceTrack?.isConnected&&sourceTrack.clientWidth){sourceTrack.scrollLeft=index*sourceTrack.clientWidth;strideCarouselSync(sourceTrack)}
+  if(sourceTrack?.isConnected&&sourceTrack.clientWidth){sourceTrack.scrollLeft=index*sourceTrack.clientWidth;strideAvatarPreviewSync(sourceTrack)}
   if(trigger?.isConnected)trigger.focus({preventScroll:true});
  }
  function exit(){if(dlg.open)dlg.close();cleanup()}
@@ -98,6 +108,7 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  stage.addEventListener('touchend',e=>{
   if(touch&&e.changedTouches.length===1&&(!window.visualViewport||window.visualViewport.scale<1.03)){
    const x=e.changedTouches[0].clientX-touch.x,y=e.changedTouches[0].clientY-touch.y;
+   if(y>66&&y>Math.abs(x)*1.4){touch=null;e.preventDefault();exit();return}
    if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){suppressClickUntil=Date.now()+450;show(index+(x<0?1:-1))}
    else if(Math.hypot(x,y)<14&&Date.now()>=suppressClickUntil){suppressClickUntil=Date.now()+450;e.preventDefault();cycle()}
   }touch=null;
