@@ -3,6 +3,13 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:plank':{file:'emerald-plank-r1.webp',rev:1,width:1774,height:887,columns:1,note:"Position unique de maintien, avant-bras et pointes de pieds au sol."},
+ 'emerald-h:strideCorePlay-3':{file:'emerald-strideCorePlay-3-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une pose unique : les deux mains et les deux genoux restent au sol."},
+ 'emerald-h:walkmill':{file:'emerald-walkmill-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une vue de référence de la marche sur la bande inclinée."},
+ 'emerald-h:cardio-1':{file:'emerald-cardio-1-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une vue de référence, pieds sur les deux pédales et appui sur la selle."},
+ 'emerald-h:mobilityShoulder':{file:'emerald-mobilityShoulder-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Trois positions comme dans le Guide, sur des appuis stables."},
+ 'emerald-h:strideWarm-2':{file:'emerald-mobilityShoulder-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Composante cercles de bras de l’échauffement."},
+ 'emerald-h:strideCool-2':{file:'emerald-mobilityShoulder-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Composante mobilité des épaules du retour au calme."},
  'emerald-h:highrow':{file:'emerald-highrow-r1.webp',rev:1,width:1774,height:887,note:"La poitrine reste à l’appui, la charge de travail monte tandis que les disques stockés restent fixes."},
  'emerald-h:cableflylow':{file:'emerald-cableflylow-r2.webp',rev:2,width:1536,height:1024,note:"Câbles reliés aux poulies du bas, appuis fixes et montée des piles."},
  'emerald-h:lyingham':{file:'emerald-lyingham-r2.webp',rev:2,width:2172,height:724,note:"Bassin et mains stables, le même rouleau suit les chevilles."},
@@ -187,16 +194,25 @@ export function mount(panel){
    const toggles=document.createElement('div');toggles.className='img-review-pose';
    const stage=document.createElement('div');stage.className='img-review-stage';
    const frame=document.createElement('div');frame.className='img-review-frame';frame.tabIndex=0;
-   frame.setAttribute('role','group');frame.setAttribute('aria-label','Image interactive : toucher pour alterner les poses');
-   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),clip=document.createElementNS(ns,'svg'),im=document.createElementNS(ns,'image'),height=v.height??(v.file==='emerald-dips-r1.webp'?960:720),width=v.width??1440,half=width/2;
+   const count=v.columns??2;
+   const keys=['left','right','third'].slice(0,count);
+   const names=count===3?['Avant','Milieu','Après']:['Avant','Après'];
+   frame.setAttribute('role','group');
+   frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),clip=document.createElementNS(ns,'svg'),im=document.createElementNS(ns,'image'),height=v.height??(v.file==='emerald-dips-r1.webp'?960:720),width=v.width??1440,frameWidth=width/count;
    svg.setAttribute('aria-hidden','true');im.setAttribute('href','./exercise-images/'+v.file);im.setAttribute('width',String(width));im.setAttribute('height',String(height));clip.setAttribute('height',String(height));clip.setAttribute('overflow','hidden');clip.append(im);svg.append(clip);frame.append(svg);
-   const options=[['left',v.labels?.[0]||'Avant'],['right',v.labels?.[1]||'Après'],['both','Comparer']];
-   const selectPose=()=>{frame.dataset.pose=pose;const w=pose==='both'?width:half;svg.setAttribute('viewBox','0 0 '+w+' '+height);clip.setAttribute('width',String(w));im.setAttribute('x',String(pose==='right'?-half:0));for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));};
+   const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
+   const selectPose=()=>{
+    if(!keys.includes(pose)&&(pose!=='both'||count===1))pose='left';
+    const w=pose==='both'?width:frameWidth;
+    frame.dataset.pose=pose;svg.setAttribute('viewBox','0 0 '+w+' '+height);clip.setAttribute('width',String(w));im.setAttribute('x',String(-frameWidth*Math.max(keys.indexOf(pose),0)));
+    for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
+   };
    for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{pose=key;selectPose()};toggles.append(b);}
    if(v.note||x.images?.length){const b=document.createElement('button');b.type='button';b.textContent='Référence';b.onclick=()=>referenceDialog(x,v);toggles.append(b);}
    const act=kind=>kind==='fix'?fixDialog(x,v):vote(x,v,kind);
    const shortcuts=document.createElement('div');shortcuts.className='img-review-votes';
-   const play=bindReviewGestures(frame,{flip:()=>{pose=pose==='left'?'right':'left';selectPose()},vote:act,preview:(kind,committed)=>{
+   const play=bindReviewGestures(frame,{flip:()=>{if(count>1){pose=keys[(keys.indexOf(pose)+1)%count];selectPose()}},vote:act,preview:(kind,committed)=>{
     for(const b of shortcuts.children){b.dataset.preview=String(b.dataset.action===kind);b.dataset.confirming=String(b.dataset.action===kind&&committed);}
    }});
    for(const [key,label,icon] of [['bad','Incorrect','✕'],['fix','À reprendre','✎'],['ok','Validé','✓']]){
