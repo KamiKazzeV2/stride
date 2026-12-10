@@ -1,4 +1,4 @@
-import {makeExerciseFrames} from './pose-frame.js?v=1.91.1';
+import {makeExerciseFrames} from './pose-frame.js?v=1.91.2';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -20,7 +20,8 @@ const variants={
  'emerald-h:pullover':{file:'emerald-pullover-r4.webp',rev:4,width:1774,height:887,note:"Les appuis et le bâti restent fixes. Oriente le levier vers le bas sans déplacer le buste."},
  'emerald-h:incline':{file:'emerald-incline-r3.webp',rev:3,width:1774,height:887,note:"Même format carré par pose ; le siège et l’axe du bras de levier restent fixes."},
  'emerald-h:dbpress':{file:'emerald-dbpress-r5.webp',rev:5,width:1774,height:887,note:"Vue du côté de la tête : au départ, les coudes sont décollés du buste et les avant-bras restent sous les haltères."},
- 'emerald-h:lat':{file:'emerald-cablelatbar-r3.webp',rev:4,width:1774,height:887,note:"Machine dédiée de tirage vertical : repère le siège et les cale-cuisses intégrés."},
+
+ 'emerald-h:lat':{"file":"emerald-lat-r5.webp","rev":5,"width":1774,"height":887,"note":"Machine assise avec cale-cuisses. Garde les pieds sur le sol, sans appui mobile.","lockBaseFrom":0.845},
  'emerald-h:press':{file:'emerald-press-r5.webp',rev:5,width:1774,height:887,note:"Même mouvement, cadrage carré pour chaque pose. Sépare les deux temps en gardant les pieds bien calés."},
  'emerald-h:ergski':{file:'emerald-ergski-r3.webp',rev:3,width:1774,height:887,note:"Cadrage carré, machine et poulies du haut visibles dans les deux poses."},
  'emerald-h:cableezcurl':{file:'emerald-cableezcurl-r4.webp',rev:4,width:1774,height:887,note:"Machine visible du haut jusqu’au sol ; garde les coudes près du corps."},
@@ -33,7 +34,8 @@ const variants={
  'emerald-h:ergellip':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Deux positions de foulée, pieds toujours sur les pédales et mains sur les leviers."},
  'emerald-h:cardio-2':{file:'emerald-ergellip-r6.webp',rev:6,width:1774,height:887,note:"Même démonstration ; avis de la fiche cardio distinct."},
  'emerald-h:cablecurl':{file:'emerald-cablecurl-r4.webp',rev:4,width:1536,height:1024,note:"Une main sur la poignée, coude près du buste et câble tendu."},
- 'emerald-h:trxrow':{file:'emerald-trxrow-r5.webp',rev:5,width:1774,height:887,note:"Pieds stables, sangles tendues et poitrine ramenée vers les poignées."},
+
+ 'emerald-h:trxrow':{"file":"emerald-trxrow-r6.webp","rev":6,"width":1774,"height":887,"note":"Ancrage devant soi, talons fixes. Ramène les deux poignées vers les côtes sans plier les hanches."},
  'emerald-h:ham':{file:'emerald-ham-r4.webp',rev:4,width:1774,height:887,note:"Le rouleau mobile reste derrière les chevilles pendant la flexion."},
  'emerald-h:cablebarcurl':{file:'emerald-cablebarcurl-r4.webp',rev:4,width:1536,height:1024,note:"Barre droite et poignée centrée, coudes près du corps."},
  'emerald-h:cablekick':{file:'emerald-cablekick-r5.webp',rev:5,width:1774,height:887,note:"Cheville reliée à la poulie basse, appuis et bassin stables."},
@@ -42,10 +44,12 @@ const variants={
  'emerald-h:straightpull':{file:'emerald-straightpull-r4.webp',rev:4,width:1882,height:836,note:"Tirage de la barre vers les cuisses depuis la poulie haute, coudes souples."},
  'emerald-h:crunch':{file:'emerald-crunch-r3.webp',rev:3,width:1774,height:887,note:"Bassin et pieds stables, le coussin suit l’enroulement du tronc."},
  'emerald-h:lateral':{file:'emerald-lateral-r4.webp',rev:4,width:1774,height:887,note:"Deux coussins relevés à hauteur d’épaules, pivots solidaires du châssis."},
- 'emerald-h:stepup':{file:'emerald-stepup-r6.webp',rev:6,width:1774,height:887,note:"Un pied déjà sur la box ; arrivée debout, deux pieds en appui."},
+
+ 'emerald-h:stepup':{"file":"emerald-stepup-r7.webp","rev":7,"width":1774,"height":887,"note":"Marche basse et stable. Un pied déjà posé sur la marche ; à la fin les deux pieds sont visibles sur la plateforme."},
  'emerald-h:adduct':{file:'emerald-adduct-r3.webp',rev:3,width:1536,height:1024,note:"Coussins à l’intérieur des genoux et appuis qui se rapprochent ensemble."},
  'emerald-h:seatedcalf':{file:'emerald-seatedcalf-r2.webp',rev:2,width:1536,height:1024,note:"Avant-pied appuyé ; le levier et le coussin montent avec les talons."},
- 'emerald-h:trxpress':{file:'emerald-trxpress-r4.webp',rev:4,width:1774,height:887,note:"Appuis fixes, ancrage commun derrière soi et bras tendus en fin."},
+
+ 'emerald-h:trxpress':{"file":"emerald-trxpress-r5.webp","rev":5,"width":1774,"height":887,"note":"Ancrage derrière soi, pieds fixes. Fléchis les coudes pour descendre la poitrine entre les poignées."},
  'emerald-h:standingham':{file:'emerald-standingham-r2.webp',rev:2,width:1536,height:1024,note:"Jambe d’appui stable et cheville mobile contre le rouleau."},
  'emerald-h:pal':{file:'emerald-pal-r2.webp',rev:2,width:1774,height:887,note:"Poussée vers l’avant et résistance de côté, buste sans rotation."},
  'emerald-h:cableone':{file:'emerald-cableone-r3.webp',rev:3,width:1774,height:887,note:"Tirage du coude vers les côtes, câble relié à la poignée."},
@@ -88,9 +92,11 @@ const variants={
  'emerald-h:cablefly':{file:'emerald-cablefly-r2.webp',rev:2,width:1774,height:887,note:"Deux poignées distinctes, appuis constants et piles qui montent avec la fermeture."},
  'emerald-h:shoulder':{file:'emerald-shoulder-r1.webp',rev:1,width:1536,height:1024,note:"Pieds et dossier stables, mêmes poignées et disques sur les deux bras guidés."},
  'emerald-h:preacher':{file:'emerald-preacher-r1.webp',rev:1,width:1774,height:887,note:"Même barre EZ et coudes maintenus au contact du pupitre."},
- 'emerald-h:hip':{file:'emerald-hip-r2.webp',rev:2,width:1536,height:1024,note:"Pieds posés sur la même plateforme et coussin solidaire du bras chargé."},
+
+ 'emerald-h:hip':{"file":"emerald-hip-r3.webp","rev":3,"width":1774,"height":887,"note":"Plus d’amplitude au bassin, sans cambrer. Pieds sur le même support ; le coussin suit le levier."},
  'emerald-h:assistdip':{file:'emerald-assistdip-r3.webp',rev:3,width:1536,height:1024,note:"Deux barres parallèles et coussin mobile au milieu, appui des genoux aux deux phases."},
- 'emerald-h:sledpush':{file:'emerald-sledpush-r2.webp',rev:2,width:1774,height:887,note:"Une main par poignée et aucun pied sur la base du traîneau."},
+
+ 'emerald-h:sledpush':{"file":"emerald-sledpush-r3.webp","rev":3,"width":1774,"height":887,"note":"Traîneau sur patins. Les mains restent sur les poignées ; on alterne les appuis au sol."},
  'emerald-h:dbrow':{file:'emerald-dbrow-r1.webp',rev:1,width:1774,height:887,note:"Main et genou stables sur le banc, tirage de l’haltère vers les côtes."},
  'emerald-h:backext':{file:'emerald-backext-r1.webp',rev:1,width:1774,height:887,note:"Les pieds restent calés et le torse remonte de la hanche."},
  'emerald-h:assistpull':{file:'emerald-assistpull-r1.webp',rev:1,width:1536,height:1024,note:"Plateau en appui sous les genoux, barre fixe."},
@@ -148,7 +154,7 @@ export function mount(panel){
  <p class="muted">${catalogue.length} mouvements et variantes du Lab, issus de ${references} fiches.</p>
  <div class="img-review-tools">
  <label>Personnage<select data-pick="avatar"></select></label>
- <label>Statut<select data-pick="filter"><option value="">Tous les statuts</option><option value="present">Images disponibles</option><option value="ready">À vérifier</option><option value="ok">Validé</option><option value="fix">À reprendre</option><option value="bad">Incorrect</option><option value="missing">Non produit</option></select></label>
+ <label>Statut<select data-pick="filter"><option value="">Tous les statuts</option><option value="present">Images disponibles</option><option value="unchecked">À contrôler (non validées)</option><option value="ready">À vérifier</option><option value="ok">Validé</option><option value="fix">À reprendre</option><option value="bad">Incorrect</option><option value="missing">Non produit</option></select></label>
  <label>Rechercher un mouvement<input type="search" data-pick="search" placeholder="Ex. Chest Press"></label>
  <label>Exercice<select data-pick="move"></select></label>
  </div><button type="button" data-select-done>Voir l’exercice</button>
@@ -229,7 +235,7 @@ export function mount(panel){
  }
  function refresh(preferred=move.value||'press'){
   const term=norm(search.value.trim());
-  rows=catalogue.filter(x=>(!term||norm(x.name+' '+x.group).includes(term))&&(!filter.value||(filter.value==='present'?!!asset(x.id):state(x.id)===filter.value)));
+  rows=catalogue.filter(x=>(!term||norm(x.name+' '+x.group).includes(term))&&(!filter.value||(filter.value==='present'?!!asset(x.id):filter.value==='unchecked'?!!asset(x.id)&&state(x.id)!=='ok':state(x.id)===filter.value)));
   move.replaceChildren(...rows.map(x=>new Option(x.name,x.id)));
   if(rows.some(x=>x.id===preferred))move.value=preferred;
   move.disabled=!rows.length;
@@ -292,7 +298,7 @@ export function mount(panel){
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count});
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count,lockBaseFrom:v.lockBaseFrom});
    frame.append(framed.svg);
    const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{

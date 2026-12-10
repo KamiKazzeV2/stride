@@ -7,7 +7,7 @@ function node(name,attrs={}){
 
 // One square per pose on every card. Preserve the subject and equipment;
 // extend only the outermost pixels of the existing background when needed.
-export function makeExerciseFrames({src,width,height,count}){
+export function makeExerciseFrames({src,width,height,count,lockBaseFrom}){
  const sourceWidth=width/count;
  const side=Math.max(sourceWidth,height),padX=(side-sourceWidth)/2,padY=(side-height)/2;
  const svg=node('svg',{'aria-hidden':'true',viewBox:`0 0 ${side} ${side}`});
@@ -21,6 +21,16 @@ export function makeExerciseFrames({src,width,height,count}){
    grad.append(node('stop',{offset,'stop-color':'#0a1612','stop-opacity':opacity}));
   defs.append(grad);
  }
+ const floorLock=Number.isFinite(lockBaseFrom)&&lockBaseFrom>0&&lockBaseFrom<1;
+ const floorY=height*lockBaseFrom;
+ const blend=height*0.014;
+ if(floorLock){
+  const grad=node('linearGradient',{id:'stride-locked-floor-ramp',gradientUnits:'userSpaceOnUse',x1:0,y1:padY+floorY,x2:0,y2:padY+floorY+blend});
+  grad.append(node('stop',{offset:0,'stop-color':'black'}),node('stop',{offset:1,'stop-color':'white'}));
+  const mask=node('mask',{id:'stride-locked-floor',maskUnits:'userSpaceOnUse',x:0,y:0,width:side,height:side});
+  mask.append(node('rect',{x:0,y:padY+floorY,width:side,height:height-floorY,fill:'url(#stride-locked-floor-ramp)'}));
+  defs.append(grad,mask);
+ }
  svg.append(defs);
  const panes=Array.from({length:count},(_,i)=>{
   const left=i*sourceWidth;
@@ -32,7 +42,8 @@ export function makeExerciseFrames({src,width,height,count}){
      'data-panel-part':kind,preserveAspectRatio:'none',overflow:'hidden'});
    boxEl.append(node('image',{href:src,x:0,y:0,width,height}));
    g.append(boxEl);
-   if(kind!=='subject')g.append(node('rect',{x,y,width:w,height:h,fill:`url(#stride-pose-${kind})`}));
+   if(kind.startsWith('edge-'))g.append(node('rect',{x,y,width:w,height:h,fill:`url(#stride-pose-${kind})`}));
+   return boxEl;
   };
   if(padX){
    insert('edge-left',[0,0,padX,height],[left+1,0,1,height]);
@@ -43,6 +54,10 @@ export function makeExerciseFrames({src,width,height,count}){
    insert('edge-bottom',[0,padY+height,sourceWidth,padY],[left,height-2,sourceWidth,1]);
   }
   insert('subject',[padX,padY,sourceWidth,height],[left,0,sourceWidth,height]);
+  if(floorLock&&i>0){
+   const locked=insert('locked-floor',[padX,padY+floorY,sourceWidth,height-floorY],[0,floorY,sourceWidth,height-floorY]);
+   locked.setAttribute('mask','url(#stride-locked-floor)');
+  }
   svg.append(g);return g;
  });
  const select=index=>{
