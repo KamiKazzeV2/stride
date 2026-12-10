@@ -3,6 +3,14 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:strideCoord-2':{file:'emerald-strideCoord-2-r2.webp',rev:2,width:2172,height:724,columns:3,note:"Trois vues du pas latéral sans saut ; le pied d’appui reste en place."},
+ 'emerald-h:strideAgility':{file:'emerald-strideCoord-2-r2.webp',rev:2,width:2172,height:724,columns:3,note:"Repère du pas latéral uniquement, pas de tout le circuit."},
+ 'emerald-h:mobilityAnkle':{file:'emerald-mobilityAnkle-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Variante assise des consignes du Guide ; seul le pied levé tourne."},
+ 'emerald-h:strideWarm-3':{file:'emerald-strideWarm-3-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Composante mobiliser les chevilles debout ; trois orientations du pied."},
+ 'emerald-h:strideCool-3':{file:'emerald-strideWarm-3-r1.webp',rev:1,width:2172,height:724,columns:3,note:"Composante mobilité des chevilles debout du retour au calme."},
+ 'emerald-h:ergair':{file:'emerald-ergair-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Vue à une pose sur le vélo à ventilateur, pieds sur pédales et mains sur les leviers."},
+ 'emerald-h:ergstairs':{file:'emerald-ergstairs-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une pose de montée, deux marches distinctes et buste redressé."},
+ 'emerald-h:ergrow':{file:'emerald-ergrow-r1.webp',rev:1,width:1774,height:887,note:"Le siège coulisse sur son rail et les pieds restent sanglés au support."},
  'emerald-h:plank':{file:'emerald-plank-r1.webp',rev:1,width:1774,height:887,columns:1,note:"Position unique de maintien, avant-bras et pointes de pieds au sol."},
  'emerald-h:strideCorePlay-3':{file:'emerald-strideCorePlay-3-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une pose unique : les deux mains et les deux genoux restent au sol."},
  'emerald-h:walkmill':{file:'emerald-walkmill-r1.webp',rev:1,width:1536,height:1024,columns:1,note:"Une vue de référence de la marche sur la bande inclinée."},
