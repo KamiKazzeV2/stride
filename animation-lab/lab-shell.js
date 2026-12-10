@@ -85,13 +85,13 @@
   }
 
   function mountSilhouettes(panel) {
-    import('./zone-avatars/workshop.js?v=1.92.21').then(module => module.mount(panel)).catch(() => {
+    import('./zone-avatars/workshop.js?v=1.92.22').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Silhouettes. Actualise le Lab pour réessayer.';
     });
   }
 
   function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.92.21').then(module => module.mount(panel)).catch(() => {
+    import('./exercise-images/review.js?v=1.92.22').then(module => module.mount(panel)).catch(() => {
       panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
     });
   }

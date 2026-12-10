@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:dead':{"file":"emerald-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : vue du dessus, le bras et la jambe opposée s'éloignent."},
+ 'emerald-f:stepup':{"file":"emerald-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Step-up : même marche basse, mêmes appuis de référence, deux poses lisibles."},
+ 'emerald-f:barbench':{"file":"emerald-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché à la barre libre : rack fixe, mêmes appuis et barre visible."},
  'emerald-f:adduct':{"file":"emerald-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs : coussins à l’intérieur des cuisses, appuis mobiles et poignées fixes."},
  'emerald-f:abduct':{"file":"emerald-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abducteurs : coussins côté extérieur, pieds sur les repose-pieds mobiles."},
  'emerald-f:shoulder':{"file":"emerald-f-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules guidé : appareil, dossier et pieds fixes, leviers et disques mobiles."},
