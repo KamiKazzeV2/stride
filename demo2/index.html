@@ -2171,11 +2171,12 @@ function strideInstallGymExpansion(){
   .map(([id,entry])=>[id,{images:entry.media.map((name,i)=>({url:'./gym-expansion-art/'+name,label:i===0?'Départ':'Arrivée'}))}]));
  if(!Object.keys(media).length)return;
  const originalAvailable=available,originalPresent=exercisePresent,originalEquivalents=equivalents;
+ const originalBudget=strideSeriesBudget;
  const originalTemplate=sessionTemplate,originalMedia=strideMannequinEntry,originalAbsence=strideQuickAbsent;
  equipmentCatalog.push(...extension.gear);
  for(const [id,entry] of Object.entries(extension.entries)){
   if(!Object.hasOwn(media,id))continue;
-  E[id]=[entry.name,entry.muscles,'10–12',entry.guide.join(' '),'floor'];
+  E[id]=[entry.name,entry.muscles,entry.reps||'10–12',entry.guide.join(' '),'floor'];
   movementPatterns[id]=entry.pattern;
   techniqueGuides[id]=[...entry.guide];
   // Les accessoires alternatifs du pull-over sont confirmés individuellement.
@@ -2198,6 +2199,12 @@ function strideInstallGymExpansion(){
   const list=originalTemplate(p,i);
   if(strideAtHome()||strideJunior())return list;
   return extension.vary(list,{kind:sessionKind(p,i),frequency:Number(p.frequency)||1,eligible:safeAvailable,confirmed:exercisePresent,trial:p.trial,beginner:d.level==='beginner'});
+ };
+ strideSeriesBudget=function(p,pool,now,opts){
+  return originalBudget(p,pool,now,opts).map(row=>{
+   const reps=extension.entries[row.k]?.reps;
+   return reps?{...row,reps}:row;
+  });
  };
  strideQuickAbsent=function(a,k){
   if(k!=='barpullover'||!media[k])return originalAbsence(a,k);
