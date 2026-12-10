@@ -72,9 +72,11 @@ function strideOpenBikePilotZones(trigger){
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
  const pilot=strideBikePilotAvailable(k)?strideBikePilotSide(false)+strideBikePilotSide(true):'';
- const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button>'+pilot+'</div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
+ const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
  const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
- return '<div class="stride-mannequin stride-character-exercise"><div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div><div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div><small class="stride-mannequin-count">1 / '+n+'</small></div>';
+ const track='<div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div>';
+ const preview=pilot?'<div class="stride-bike-pilot-media">'+track+'<div class="stride-bike-pilot-fixed">'+pilot+'</div></div>':track;
+ return '<div class="stride-mannequin stride-character-exercise">'+preview+'<div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div><small class="stride-mannequin-count">1 / '+n+'</small></div>';
 }
 function strideOpenAvatarExercise(button){
  const k=button.dataset.avatarKey,entry=strideAvatarAtlasEntry(k);

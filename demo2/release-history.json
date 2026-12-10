@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.11",
+  "currentVersion": "1.0.12",
   "entries": [
+    {
+      "version": "1.0.12",
+      "displayVersion": "1.0.12",
+      "summary": [
+        "Sur le vélo assis, les silhouettes restent fixes quand on fait défiler les photos Avant et Après."
+      ]
+    },
     {
       "version": "1.0.11",
       "displayVersion": "1.0.11",

@@ -237,11 +237,18 @@ body.training .routevisual .stride-character-exercise figcaption{display:none!im
 .stride-character-exercise:not(.routevisual *) .stride-avatar-preview-controls small{display:none}
 
 /* Demo-only artwork A, shown alongside the unchanged pose preview. */
-.stride-bike-pilot-side{display:none!important}
+.stride-bike-pilot-side,.stride-bike-pilot-fixed{display:none!important}
+.stride-bike-pilot-media{position:relative}
+body.training .routevisual .stride-bike-pilot-fixed{
+ position:absolute;display:block!important;z-index:1;top:0;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,340px);container-type:size;pointer-events:none;
+}
+body.training .routevisual .stride-bike-pilot-fixed .stride-bike-pilot-side{pointer-events:auto}
+
 body.training .routevisual .stride-character-exercise .stride-bike-pilot-side{
- --press-space:max(0px,calc((100cqw - 100cqh * var(--stride-pose-ratio,1)) * .5 - 4px));
+ --bike-side-space:max(0px,calc((100cqw - 100cqh) * .5 - 4px));
  position:absolute;top:50%;transform:translateY(-50%);
- width:min(62px,var(--press-space))!important;height:min(150px,94cqh)!important;
+ width:min(62px,var(--bike-side-space))!important;height:min(150px,94cqh)!important;
  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
  display:grid!important;grid-template-rows:minmax(0,1fr) auto;gap:3px;justify-items:center;
  overflow:hidden;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;
