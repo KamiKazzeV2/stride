@@ -3,6 +3,11 @@ import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const variants={
+ 'emerald-h:trxpress':{file:'emerald-trxpress-r4.webp',rev:4,width:1774,height:887,note:"Appuis fixes, ancrage commun derrière soi et bras tendus en fin."},
+ 'emerald-h:standingham':{file:'emerald-standingham-r2.webp',rev:2,width:1536,height:1024,note:"Jambe d’appui stable et cheville mobile contre le rouleau."},
+ 'emerald-h:pal':{file:'emerald-pal-r2.webp',rev:2,width:1774,height:887,note:"Poussée vers l’avant et résistance de côté, buste sans rotation."},
+ 'emerald-h:cableone':{file:'emerald-cableone-r3.webp',rev:3,width:1774,height:887,note:"Tirage du coude vers les côtes, câble relié à la poignée."},
+ 'emerald-h:pullover':{file:'emerald-pullover-r2.webp',rev:2,width:1774,height:887,note:"Poignées et coussins solidaires du levier, du dessus de la tête au buste."},
  'emerald-h:decline':{file:'emerald-decline-r2.webp',rev:2,width:1774,height:887,note:"Poussée avec dos et pieds stables, blocs de plaques séparés."},
  'emerald-h:belt':{file:'emerald-belt-r2.webp',rev:2,width:1536,height:1024,note:"Ceinture liée à la plateforme et pieds fixes ; le groupe sélectionné suit la descente."},
  'emerald-h:overheadtri':{file:'emerald-overheadtri-r2.webp',rev:2,width:1774,height:887,note:"Corde derrière la tête puis au-dessus, avec pieds stables."},
