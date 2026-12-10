@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:adduct':{"file":"emerald-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs : coussins à l’intérieur des cuisses, appuis mobiles et poignées fixes."},
+ 'emerald-f:abduct':{"file":"emerald-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abducteurs : coussins côté extérieur, pieds sur les repose-pieds mobiles."},
+ 'emerald-f:shoulder':{"file":"emerald-f-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules guidé : appareil, dossier et pieds fixes, leviers et disques mobiles."},
+ 'emerald-f:lowrow':{"file":"emerald-f-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal à la poulie basse : câble et poignée en V, pieds sur le support incliné."},
  'emerald-f:facepull':{"file":"emerald-f-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage visage : même poulie, pieds stables, deux brins de corde et coudes hauts."},
  'emerald-f:tri':{"file":"emerald-f-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde : coudes près du buste et colonne fixe."},
  'emerald-f:lyingham':{"file":"emerald-f-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : banc fixe, rouleau derrière les chevilles."},
