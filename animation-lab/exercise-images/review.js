@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:ergair':{"file":"amethyst-h-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air Bike : mouvement combiné des pédales et des deux poignées, ventilateur visible."},
+ 'amethyst-h:ergstairs':{"file":"amethyst-h-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : appuis sur des marches différentes, machine entière."},
+ 'amethyst-h:walkmill':{"file":"amethyst-h-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Marche sur tapis : pas naturel sur le plateau, console et tapis visibles."},
+ 'amethyst-h:cardio-1':{"file":"amethyst-h-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : pédales et guidon fixe dans une vue complète."},
+ 'amethyst-h:ropewaves':{"file":"amethyst-h-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cordes ondulatoires : ancrage et appuis fixes, les mains donnent l’ondulation."},
+ 'amethyst-h:hammercurl':{"file":"amethyst-h-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : deux haltères, prise neutre et coudes près du corps."},
+ 'amethyst-h:kbgoblet':{"file":"amethyst-h-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell tenue devant le buste, pieds en appui."},
+ 'amethyst-h:kbdead':{"file":"amethyst-h-kbdead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre à la kettlebell : hanches en charnière et charge centrée."},
  'amethyst-h:cableflyhigh':{"file":"amethyst-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : poignées rapprochées devant les hanches, pieds stables."},
  'amethyst-h:triext':{"file":"amethyst-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la machine : bras sur le même support et levier guidé."},
  'amethyst-h:overheadtri':{"file":"amethyst-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Triceps à la corde au-dessus de la tête : appuis et poulie fixes."},
