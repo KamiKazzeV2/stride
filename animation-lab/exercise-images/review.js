@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:smithsquat':{"file":"amethyst-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : rails, barre et pieds en appui."},
+ 'amethyst-f:cablelatbar':{"file":"amethyst-f-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même poulie, barre et appui."},
+ 'amethyst-f:abduct':{"file":"amethyst-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction : coussins extérieurs, base de machine fixe."},
+ 'amethyst-f:hack':{"file":"amethyst-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : chariot sur rails et pieds sur le plateau."},
+ 'amethyst-f:pullover':{"file":"amethyst-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over assis à disques : même siège et même levier."},
  'amethyst-f:smithbench':{"file":"amethyst-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé, barre sur rails et banc stable."},
  'amethyst-f:sideplank':{"file":"amethyst-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral, appui du coude et des pieds stable."},
  'amethyst-f:split-squat':{"file":"amethyst-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare, pied avant en appui et pied arrière sur le banc."},
