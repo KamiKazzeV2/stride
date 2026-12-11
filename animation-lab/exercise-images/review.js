@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:strideRope':{"file":"amethyst-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde à sauter : passage au-dessus puis sous les pieds."},
+ 'amethyst-f:strideDance':{"file":"amethyst-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Deux positions de danse, avec le corps entier visible."},
+ 'amethyst-f:ropewaves':{"file":"amethyst-f-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Les deux brins de corde restent reliés au même ancrage."},
+ 'amethyst-f:strideWarm-3':{"file":"amethyst-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : trois positions du pied levé."},
+ 'amethyst-f:strideCool-3':{"file":"amethyst-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mobilité de cheville debout, avis indépendant."},
+ 'amethyst-f:strideBox':{"file":"amethyst-f-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cardio boxe dans le vide : garde puis bras tendu."},
+ 'amethyst-f:barbench':{"file":"amethyst-f-barbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé couché libre : les deux montants, leurs crochets et le banc restent alignés."},
  'amethyst-f:strideWallPush':{"file":"amethyst-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompes au mur : mains et pieds sur les mêmes appuis."},
  'amethyst-f:strideCircuit-2':{"file":"amethyst-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
  'amethyst-f:strideHinge':{"file":"amethyst-f-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches, pieds fixes et mains derrière la tête."},
@@ -33,7 +40,6 @@ const variants={
  'amethyst-f:kbgoblet':{"file":"amethyst-f-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell tenue devant la poitrine, pieds fixes, debout puis flexion."},
  'amethyst-f:dbrow':{"file":"amethyst-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : même banc et mêmes appuis, bras tendu puis coude tiré vers les côtes."},
  'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
- 'amethyst-f:barbench':{"file":"amethyst-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché libre : même banc horizontal et mêmes supports, barre haute puis près de la poitrine."},
  'amethyst-f:ergstairs':{"file":"amethyst-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : deux marches distinctes et mains sur les rampes, machine entière."},
  'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
  'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : pied avant en appui, puis les deux pieds sur la marche."},
