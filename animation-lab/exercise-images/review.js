@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:pullover':{"file":"amethyst-h-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la machine : mêmes montants, pieds au sol, poignée guidée jusqu’au buste."},
+ 'amethyst-h:incline':{"file":"amethyst-h-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à leviers : même siège et même axe de rotation, appuis conservés."},
+ 'amethyst-h:dbpress':{"file":"amethyst-h-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché aux haltères : même banc et deux charges identiques dans les deux poses."},
+ 'amethyst-h:ergski':{"file":"amethyst-h-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"SkiErg : même portique, deux poignées et pieds stables pendant la tirée."},
+ 'amethyst-h:cableezcurl':{"file":"amethyst-h-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl EZ à la poulie basse : câble relié à la base, coudes près du corps."},
  'amethyst-h:farmcarry':{"file":"amethyst-h-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : mêmes haltères, épaules stables et pas contrôlé."},
  'amethyst-h:sideplank':{"file":"amethyst-h-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Planche latérale : l’avant-bras et les pieds restent en appui quand le bassin monte."},
  'amethyst-h:barpullover':{"file":"amethyst-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre EZ : même banc, pieds au sol et tête soutenue."},
