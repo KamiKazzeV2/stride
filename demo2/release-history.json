@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.11",
+  "currentVersion": "1.0.12",
   "entries": [
+    {
+      "version": "1.0.12",
+      "displayVersion": "1.0.12",
+      "summary": [
+        "Les photos d’exercice alternent toutes les secondes en séance, dans le Guide et en plein écran. Garde le doigt sur la photo pour la figer ; relâche pour reprendre."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.11",
       "displayVersion": "1.0.11",

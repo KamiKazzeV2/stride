@@ -310,3 +310,8 @@ body.training .routevisual .stride-zone-indicator{display:block;text-align:cente
 .stride-video-zone-open span{display:flex;justify-content:center;gap:10px}
 .stride-video-zone-open .stride-bike-pilot-art{width:24px;height:53px}
 .stride-video-zone-open small{display:block}
+
+/* Keep press-to-hold on exercise artwork from invoking iOS image previews. */
+:is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame,
+:is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame *,
+#strideLargeViewer .slv-stage,#strideLargeViewer .slv-stage *{-webkit-touch-callout:none;user-select:none}
