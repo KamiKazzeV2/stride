@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:smithbench':{"file":"amethyst-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé, barre sur rails et banc stable."},
+ 'amethyst-f:sideplank':{"file":"amethyst-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral, appui du coude et des pieds stable."},
+ 'amethyst-f:split-squat':{"file":"amethyst-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare, pied avant en appui et pied arrière sur le banc."},
+ 'amethyst-f:barpullover':{"file":"amethyst-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre sur banc, même poste et deux positions."},
+ 'amethyst-f:farmcarry':{"file":"amethyst-f-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier, un haltère dans chaque main."},
  'amethyst-f:incline':{"file":"amethyst-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à disques, siège fixe et poignées mobiles."},
  'amethyst-f:dbpress':{"file":"amethyst-f-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé haltères, même vue au-dessus de la tête."},
  'amethyst-f:legext':{"file":"amethyst-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des genoux, rouleau devant le bas des tibias."},
