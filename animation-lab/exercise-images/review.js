@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:cablebartri':{"file":"emerald-f-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la barre à la poulie haute, coudes près du buste."},
+ 'emerald-f:triext':{"file":"emerald-f-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps assise, mêmes poignées et coudes en appui."},
+ 'emerald-f:cablekick':{"file":"emerald-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse, sangle de cheville visible."},
+ 'emerald-f:ergellip':{"file":"emerald-f-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Elliptique, appuis sur les deux pédales et deux poignées mobiles."},
+ 'emerald-f:cardio-2':{"file":"emerald-f-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même elliptique que la fiche autonome, avis séparé."},
+ 'emerald-f:ergski':{"file":"emerald-f-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"SkiErg, deux cordons distincts et pieds en appui."},
+ 'emerald-f:ergair':{"file":"emerald-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : deux poignées mobiles et pédales en opposition."},
  'emerald-f:sandbaglift':{"file":"emerald-f-sandbaglift-r1.webp","rev":1,"width":1280,"height":640,"columns":2,"note":"Même sac lesté et mêmes appuis de la prise au redressement."},
  'emerald-f:cablepress':{"file":"emerald-f-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée à deux poulies distinctes, appuis inchangés."},
  'emerald-f:hack':{"file":"emerald-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chariot incliné, pieds sur le même plateau et dos en appui."},
