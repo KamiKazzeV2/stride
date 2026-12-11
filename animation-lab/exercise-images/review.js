@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:mobilityShoulder':{"file":"emerald-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : trois positions de bras, mêmes appuis."},
+ 'emerald-f:strideWarm-3':{"file":"emerald-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : trois orientations du pied, même jambe levée."},
+ 'emerald-f:strideHinge':{"file":"emerald-f-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches : mêmes appuis, dos neutre, mains derrière la tête."},
+ 'emerald-f:strideBox':{"file":"emerald-f-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Boxe dans le vide : garde puis bras tendu, sans déplacer les pieds."},
+ 'emerald-f:strideWarm-2':{"file":"emerald-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement, avis distinct pour cette fiche."},
+ 'emerald-f:strideCool-2':{"file":"emerald-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement, avis distinct pour cette fiche."},
+ 'emerald-f:strideCool-3':{"file":"emerald-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement, avis distinct pour cette fiche."},
  'emerald-f:ergrow':{"file":"emerald-f-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds sur les repose-pieds fixes, siège coulissant et poignée reliée au volant."},
  'emerald-f:wallpress':{"file":"emerald-f-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ballon lesté : mêmes appuis et ballon tenu dans les deux positions."},
  'emerald-f:cableflyhigh':{"file":"emerald-f-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés poulies hautes : deux câbles distincts et bras qui se rapprochent vers le bas."},
