@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:strideCorePlay-2':{"file":"emerald-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis au sol puis bras et jambe opposés en extension."},
+ 'emerald-f:mobilityAnkle':{"file":"emerald-f-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : seul le pied levé tourne."},
+ 'emerald-f:glutebridge':{"file":"emerald-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier, pieds et épaules gardent les mêmes appuis."},
+ 'emerald-f:strideCorePlay-1':{"file":"emerald-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même pont fessier que la fiche autonome, avis séparé."},
+ 'emerald-f:strideAgility':{"file":"emerald-f-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Repère du pas latéral sans saut, trois poses."},
+ 'emerald-f:strideDance':{"file":"emerald-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Deux gestes de danse, mains et chaussures visibles."},
  'emerald-f:mobilityHip':{"file":"emerald-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Balancier de hanche, main sur le montant et pied d’appui fixe."},
  'emerald-f:strideBalance':{"file":"emerald-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre sur une jambe, genou haut et bras ouverts."},
  'emerald-f:strideCircuit-3':{"file":"emerald-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur, réceptions alternées et silhouette entière."},
