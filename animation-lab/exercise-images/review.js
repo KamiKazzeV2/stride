@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'sapphire-h:reverse-lunge':{"file":"sapphire-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste en place, l’autre recule."},
+ 'sapphire-h:sandbaglift':{"file":"sapphire-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même écartement des pieds et même prise."},
+ 'sapphire-h:assistpull':{"file":"sapphire-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : même châssis, le coussin coulisse sur son guide."},
  'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
  'sapphire-h:strideCorePlay-2':{"file":"sapphire-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : extension bras-jambe opposés."},
  'sapphire-h:plank':{"file":"sapphire-h-plank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
