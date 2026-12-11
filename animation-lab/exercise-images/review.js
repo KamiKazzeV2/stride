@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:crunch':{"file":"amethyst-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch assis : on garde l’appui sous les pieds et on enroule le buste."},
+ 'amethyst-f:cablebartri':{"file":"amethyst-f-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la barre courte, à la poulie haute."},
+ 'amethyst-f:cableflylow':{"file":"amethyst-f-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies basses : les poignées montent et se rapprochent devant la poitrine."},
+ 'amethyst-f:cardio-1':{"file":"amethyst-f-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Une pose complète sur le vélo droit, mains au guidon et pieds sur les pédales."},
+ 'amethyst-f:sledpush':{"file":"amethyst-f-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée du traîneau : le même traîneau au départ et pendant l’avancée du genou."},
+ 'amethyst-f:cablefly':{"file":"amethyst-f-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté debout à deux poulies : la position des pieds reste fixe."},
  'amethyst-f:strideCircuit-3':{"file":"amethyst-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur : deux positions alternées, appui changé à chaque pas."},
  'amethyst-f:strideCorePlay-3':{"file":"amethyst-f-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Position à quatre appuis, mains sous les épaules et genoux sous les hanches."},
  'amethyst-f:bird':{"file":"amethyst-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : extension du bras et de la jambe opposés, mains et genoux visibles."},
