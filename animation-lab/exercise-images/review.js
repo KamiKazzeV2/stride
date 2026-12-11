@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:reverse-lunge':{"file":"emerald-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : une jambe recule tandis que le pied avant reste à plat."},
+ 'emerald-f:split-squat':{"file":"emerald-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat."},
+ 'emerald-f:cableone':{"file":"emerald-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras, colonne et câble visibles en entier."},
+ 'emerald-f:bird':{"file":"emerald-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : deux carrés, bras et jambe opposés en extension."},
+ 'emerald-f:plank':{"file":"emerald-f-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Une pose : avant-bras et pointes de pieds sur le tapis."},
+ 'emerald-f:bike':{"file":"emerald-f-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis, deux positions opposées et même dossier."},
  'emerald-f:strideCorePlay-2':{"file":"emerald-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis au sol puis bras et jambe opposés en extension."},
  'emerald-f:mobilityAnkle':{"file":"emerald-f-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : seul le pied levé tourne."},
  'emerald-f:glutebridge':{"file":"emerald-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier, pieds et épaules gardent les mêmes appuis."},
