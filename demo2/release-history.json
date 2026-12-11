@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.12",
+  "currentVersion": "1.0.13",
   "entries": [
+    {
+      "version": "1.0.13",
+      "displayVersion": "1.0.13",
+      "summary": [
+        "En plein écran, les silhouettes de face et de dos restent centrées au-dessus de leur légende et à la même hauteur, même si une légende prend deux lignes."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.12",
       "displayVersion": "1.0.12",

@@ -268,10 +268,10 @@ body.training .routevisual .stride-bike-pilot-media+.stride-avatar-preview-contr
 body #strideBikePilotZones[open]{background:var(--stride-surface,#171d1a)!important;grid-template-rows:auto minmax(0,1fr);touch-action:pinch-zoom!important}
 #strideBikePilotZones .slv-head strong{min-width:0;outline:0!important}
 #strideBikePilotZones .slv-head button{width:44px!important;height:44px!important;flex:0 0 44px}
-.stride-bike-pilot-pair{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,36px);text-align:center;min-height:0}
-.stride-bike-pilot-pair figure{margin:0;min-width:0}
-.stride-bike-pilot-pair svg{width:min(39vw,175px);height:min(64dvh,380px)}
-.stride-bike-pilot-pair figcaption{font-size:clamp(10px,3vw,14px)}
+.stride-bike-pilot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;justify-self:center;width:min(100%,520px);gap:clamp(12px,4vw,36px);text-align:center;min-height:0}
+.stride-bike-pilot-pair figure{display:grid;justify-items:center;gap:4px;margin:0;min-width:0}
+.stride-bike-pilot-pair svg{width:min(100%,39vw,175px);height:min(64dvh,380px)}
+.stride-bike-pilot-pair figcaption{width:100%;margin:0;text-align:center;overflow-wrap:anywhere;font-size:clamp(10px,3vw,14px)}
 
 /* Standardise focus on all controls, including dynamically opened dialogs. */
 html[data-stride-input] :is(button,a[href],input,select,textarea,summary,[tabindex]):focus{
