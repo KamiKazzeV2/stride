@@ -6,6 +6,20 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:strideMarch':{"file":"amethyst-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou levé et bras opposé, alternés."},
+ 'amethyst-h:mobilityAnkle':{"file":"amethyst-h-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : seul le pied libre change d’orientation."},
+ 'amethyst-h:mobilityShoulder':{"file":"amethyst-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : les bras changent de position, pieds stables."},
+ 'amethyst-h:strideSquat':{"file":"amethyst-h-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat sans charge : pieds stables, hanches et genoux se plient."},
+ 'amethyst-h:strideWallPush':{"file":"amethyst-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompe au mur : mains et pieds conservent leurs appuis."},
+ 'amethyst-h:glutebridge':{"file":"amethyst-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds et épaules en appui, le bassin s’élève."},
+ 'amethyst-h:strideWarm-1':{"file":"amethyst-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou levé et bras opposé, alternés. Avis indépendant."},
+ 'amethyst-h:strideCool-1':{"file":"amethyst-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou levé et bras opposé, alternés. Avis indépendant."},
+ 'amethyst-h:strideCoord-1':{"file":"amethyst-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou levé et bras opposé, alternés. Avis indépendant."},
+ 'amethyst-h:strideWarm-2':{"file":"amethyst-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : les bras changent de position, pieds stables. Avis indépendant."},
+ 'amethyst-h:strideCool-2':{"file":"amethyst-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : les bras changent de position, pieds stables. Avis indépendant."},
+ 'amethyst-h:strideCircuit-1':{"file":"amethyst-h-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat sans charge : pieds stables, hanches et genoux se plient. Avis indépendant."},
+ 'amethyst-h:strideCircuit-2':{"file":"amethyst-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompe au mur : mains et pieds conservent leurs appuis. Avis indépendant."},
+ 'amethyst-h:strideCorePlay-1':{"file":"amethyst-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds et épaules en appui, le bassin s’élève. Avis indépendant."},
  'amethyst-h:calf':{"file":"amethyst-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : l’avant des pieds reste sur la plateforme lorsque les talons montent."},
  'amethyst-h:stepup':{"file":"amethyst-h-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche, montée contrôlée et arrivée debout."},
  'amethyst-h:adduct':{"file":"amethyst-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : les cuisses rapprochent les coussins placés à l’intérieur."},
