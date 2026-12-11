@@ -4,27 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
-## V1.0.21
-- En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut. En portrait, la marge au-dessus de l’en-tête ne s’ajoute pas à un espace déjà réservé par l’iPhone. En paysage, les écrans Profil, Salles et Objectifs gardent les actions principales visibles et une seule zone de défilement pour les listes longues. La rotation ne redimensionne plus automatiquement le texte.
-
-## V1.0.20
-- Sur iPhone, la Démo installée garde ses commandes sous la barre d’état en revenant en portrait, même si la marge de paysage est encore annoncée.
-
-## V1.0.19
-- Le haut de l’application conserve une marge compacte en paysage après un aller-retour en portrait, même si iOS renvoie encore la marge de l’encoche du portrait.
-
-## V1.0.18
-- En paysage, l’accueil présente la progression à gauche et le programme et les actions à droite. Les boutons restent visibles sans défilement dans la mise en page standard.
-- En paysage, Parcours, Stats, Journal et Santé gagnent de la place en haut et gardent les icônes et les libellés de navigation visibles en bas.
-
-## V1.0.17
-- En paysage, les visuels sont agrandis et remontés. La progression et le temps restant partagent une ligne. Les plages de répétitions restent sur une seule ligne.
-
-## V1.0.16
-- En paysage, le bilan de séance affiche les trois retours, le commentaire et les boutons de validation sans défilement, y compris pour une séance interrompue.
-
 ## V1.0.15
-- En paysage, la photo et les deux silhouettes sont alignées et gardent les commandes de séance visibles. Le défilement Avant/Après reste dans le cadre central, et les silhouettes utilisent mieux la hauteur disponible en plein écran.
+- En paysage, l’accueil répartit la carte de progression et le programme sur deux colonnes alignées, sans bord dur sur l’image ni défilement superflu. La barre de navigation reste visible.
+- En séance, les photos et silhouettes sont plus grandes et alignées. Le défilement Avant / Après reste dans le cadre central, les silhouettes restent fixes et le bilan de séance tient à l’écran sans défilement.
+- Les écrans secondaires (profil, objectifs et salles) utilisent la largeur et gardent les actions visibles. Seuls les formulaires et listes longs défilent.
+- Sur iPhone, les allers-retours entre portrait et paysage stabilisent les marges et la taille du texte, sans changer les saisies ni empêcher le zoom.
 
 ## V1.0.14
 - Le cadre Répétitions cibles garde le nombre en grand et affiche « par côté » en petit dessous quand nécessaire. Les objectifs de séance ne changent pas.

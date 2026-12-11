@@ -1,60 +1,14 @@
 {
-  "currentVersion": "1.0.21",
+  "currentVersion": "1.0.15",
   "entries": [
-    {
-      "version": "1.0.21",
-      "displayVersion": "1.0.21",
-      "summary": [
-        "En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut. En portrait, la marge au-dessus de l’en-tête ne s’ajoute pas à un espace déjà réservé par l’iPhone. En paysage, les écrans Profil, Salles et Objectifs gardent les actions principales visibles et une seule zone de défilement pour les listes longues. La rotation ne redimensionne plus automatiquement le texte."
-      ],
-      "date": "2026-12-11"
-    },
-    {
-      "version": "1.0.20",
-      "displayVersion": "1.0.20",
-      "summary": [
-        "Sur iPhone, la Démo installée garde ses commandes sous la barre d’état en revenant en portrait, même si la marge de paysage est encore annoncée."
-      ],
-      "date": "2026-12-11"
-    },
-    {
-      "version": "1.0.19",
-      "displayVersion": "1.0.19",
-      "summary": [
-        "Le haut de l’application conserve une marge compacte en paysage après un aller-retour en portrait, même si iOS renvoie encore la marge de l’encoche du portrait."
-      ],
-      "date": "2026-12-11"
-    },
-    {
-      "version": "1.0.18",
-      "displayVersion": "1.0.18",
-      "summary": [
-        "En paysage, l’accueil présente la progression à gauche et le programme et les actions à droite. Les boutons restent visibles sans défilement dans la mise en page standard.",
-        "En paysage, Parcours, Stats, Journal et Santé gagnent de la place en haut et gardent les icônes et les libellés de navigation visibles en bas."
-      ],
-      "date": "2026-12-11"
-    },
-    {
-      "version": "1.0.17",
-      "displayVersion": "1.0.17",
-      "summary": [
-        "En paysage, les visuels sont agrandis et remontés. La progression et le temps restant partagent une ligne. Les plages de répétitions restent sur une seule ligne."
-      ],
-      "date": "2026-12-11"
-    },
-    {
-      "version": "1.0.16",
-      "displayVersion": "1.0.16",
-      "summary": [
-        "En paysage, le bilan de séance affiche les trois retours, le commentaire et les boutons de validation sans défilement, y compris pour une séance interrompue."
-      ],
-      "date": "2026-12-11"
-    },
     {
       "version": "1.0.15",
       "displayVersion": "1.0.15",
       "summary": [
-        "En paysage, la photo et les deux silhouettes sont alignées et gardent les commandes de séance visibles. Le défilement Avant/Après reste dans le cadre central, et les silhouettes utilisent mieux la hauteur disponible en plein écran."
+        "En paysage, l’accueil répartit la carte de progression et le programme sur deux colonnes alignées, sans bord dur sur l’image ni défilement superflu. La barre de navigation reste visible.",
+        "En séance, les photos et silhouettes sont plus grandes et alignées. Le défilement Avant / Après reste dans le cadre central, les silhouettes restent fixes et le bilan de séance tient à l’écran sans défilement.",
+        "Les écrans secondaires (profil, objectifs et salles) utilisent la largeur et gardent les actions visibles. Seuls les formulaires et listes longs défilent.",
+        "Sur iPhone, les allers-retours entre portrait et paysage stabilisent les marges et la taille du texte, sans changer les saisies ni empêcher le zoom."
       ],
       "date": "2026-12-11"
     },
