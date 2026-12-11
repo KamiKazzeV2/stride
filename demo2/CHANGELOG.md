@@ -5,7 +5,7 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
 ## V1.0.21
-- En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut.
+- En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut. En portrait, la marge au-dessus de l’en-tête ne s’ajoute pas à un espace déjà réservé par l’iPhone.
 
 ## V1.0.20
 - Sur iPhone, la Démo installée garde ses commandes sous la barre d’état en revenant en portrait, même si la marge de paysage est encore annoncée.
