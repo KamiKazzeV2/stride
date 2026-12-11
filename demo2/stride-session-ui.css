@@ -438,7 +438,7 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
   grid-column:1;grid-row:3/6;height:100%;min-height:110px;align-self:stretch;border-radius:16px;
  }
  body[data-page=home] .routehome .stridepower[data-wide-art=ready] .lab-wide-art{
-  width:auto;max-width:67%;height:100%;object-position:right bottom;
+  width:auto;max-width:82%;height:100%;object-fit:cover;object-position:right bottom;
  }
  body[data-page=home] .routehome .stridepower>.powerart{width:62%;height:100%}
  @container stride-dashboard (min-height:290px){
