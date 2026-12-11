@@ -53,10 +53,12 @@
   menu.addEventListener('click',event=>{if(event.target===menu)menu.close();});
   const header=document.querySelector('body>.top'),headButton=button('STRIDE Lab',()=>activate('accueil',null,true),'lab-home-button');
   headButton.setAttribute('aria-label','Revenir à l’accueil du Lab');
+  const homeControl=button('Accueil',()=>activate('accueil',null,true),'lab-nav-home');
+  homeControl.id='labHomeControl';homeControl.hidden=true;
   const title=header?.querySelector('h1'),refresh=document.getElementById('refresh');
   if(title)title.replaceChildren(headButton);
-  if(header&&refresh){const controls=el('div','lab-header-controls');refresh.before(controls);controls.append(refresh,openButton);}
-  else nav.append(openButton);
+  if(header&&refresh){const controls=el('div','lab-header-controls');refresh.before(controls);controls.append(homeControl,refresh,openButton);}
+  else nav.append(homeControl,openButton);
   nav.append(menu);
   const avatarLink=new URLSearchParams(location.search).get('avatar');
   const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
@@ -79,7 +81,7 @@
     for(const item of modules){
       const on=item===module;item.button.tabIndex=on?0:-1;item.button.setAttribute('aria-selected',String(on));item.element.hidden=!on;
     }
-    currentKey=key;
+    currentKey=key;homeControl.hidden=key==='accueil';
     if(key!==was){window.scrollTo(0,0);if(focus)requestAnimationFrame(()=>{if(currentKey===key)module.element.focus({preventScroll:true})});}
     if(key==='accueil'){mountDashboard(module.element);return}
     if(module.mount&&!module.mounted){module.mounted=true;module.mount(module.element)}
