@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:rdl':{"file":"amethyst-h-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre roumain : charnière de hanches, dos et appuis stables."},
+ 'amethyst-h:smithsquat':{"file":"amethyst-h-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : les rails, butées et appuis restent en place."},
+ 'amethyst-h:cablelatbar':{"file":"amethyst-h-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même barre reliée à la poulie haute, sans siège."},
+ 'amethyst-h:dbrow':{"file":"amethyst-h-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un haltère : la main et le genou d’appui restent sur le banc."},
+ 'amethyst-h:dbshoulder':{"file":"amethyst-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : deux haltères, même dossier et mêmes appuis."},
+ 'amethyst-h:plank':{"file":"amethyst-h-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Planche : une pose tenue, avant-bras et pointes de pieds sur le tapis."},
  'amethyst-h:bike':{"file":"amethyst-h-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis, deux positions opposées du pédalage."},
  'amethyst-h:ergrow':{"file":"amethyst-h-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds sanglés, siège mobile et poignée reliée au volant."},
  'amethyst-h:legext':{"file":"amethyst-h-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des genoux, même rouleau devant les tibias, siège fixe."},
