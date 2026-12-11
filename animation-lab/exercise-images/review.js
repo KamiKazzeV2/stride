@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:incline':{"file":"amethyst-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à disques, siège fixe et poignées mobiles."},
+ 'amethyst-f:dbpress':{"file":"amethyst-f-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé haltères, même vue au-dessus de la tête."},
+ 'amethyst-f:legext':{"file":"amethyst-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des genoux, rouleau devant le bas des tibias."},
+ 'amethyst-f:shoulder':{"file":"amethyst-f-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules à disques, dossier et pieds fixes."},
+ 'amethyst-f:ham':{"file":"amethyst-f-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Flexion de genou assise, rouleau mobile derrière les chevilles."},
+ 'amethyst-f:pec':{"file":"amethyst-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pec Deck : même siège et mêmes poignées rotatives."},
  'amethyst-f:leg':{"file":"amethyst-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse inclinée, mêmes appuis de pieds et dos soutenu."},
  'amethyst-f:row':{"file":"amethyst-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis, poitrine soutenue et poignée vers les côtes."},
  'amethyst-f:lat':{"file":"amethyst-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à la machine, cuisses sous le coussin et barre devant."},
