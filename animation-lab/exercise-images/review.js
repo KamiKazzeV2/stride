@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:press':{"file":"amethyst-h-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chest press : assise, appuis et pivots fixes, poignées poussées vers l’avant."},
+ 'amethyst-h:lat':{"file":"amethyst-h-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : même barre reliée à la poulie, de la position haute à la poitrine."},
+ 'amethyst-h:row':{"file":"amethyst-h-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis : poitrine soutenue, poignée ramenée aux côtes."},
+ 'amethyst-h:leg':{"file":"amethyst-h-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : le plateau coulisse sur les mêmes rails, pieds sur le plateau."},
  'amethyst-f:sandbaglift':{"file":"amethyst-f-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même prise et même stance, du squat à la position debout."},
  'amethyst-f:reverse-lunge':{"file":"amethyst-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : reculer un pied, garder le pied avant en appui."},
  'amethyst-f:strideCoord-2':{"file":"amethyst-f-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral sans matériel, d’abord bras à l’horizontale puis en V."},
