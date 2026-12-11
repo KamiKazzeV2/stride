@@ -1,6 +1,16 @@
 {
-  "currentVersion": "1.0.10",
+  "currentVersion": "1.0.11",
   "entries": [
+    {
+      "version": "1.0.11",
+      "displayVersion": "1.0.11",
+      "summary": [
+        "Les silhouettes de l’avatar restent visibles sur les exercices à plusieurs mouvements. Touche une silhouette pour afficher les zones d’une variante, sans changer l’exercice en cours.",
+        "Les zones ont été reprises sur la presse, les extensions sur banc, les flexions des jambes et plusieurs mouvements de mobilité. Si la vidéo ou le mouvement ne permet pas de désigner une zone précise, la silhouette reste neutre.",
+        "Le Guide ne change pas."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.10",
       "displayVersion": "1.0.10",

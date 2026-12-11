@@ -296,3 +296,17 @@ html:not([data-stride-input="pointer"]) .stride-mannequin-track:focus-visible{ou
  max-height:100%!important;border-radius:14px!important;overflow:hidden;
  box-shadow:0 6px 16px #0003!important;
 }
+
+/* Exercise silhouettes for explicitly selected submovements and neutral video. */
+.stride-zone-indicator{display:none}
+body.training .routevisual .stride-zone-indicator{display:block;text-align:center;font-size:10px;line-height:1.1;margin:0 auto}
+.stride-zone-modal-content{display:grid;align-content:center;min-height:0;gap:4px;padding-block:4px;overflow:auto}
+.stride-zone-modal-content .stride-bike-pilot-pair svg{height:min(53dvh,350px)}
+.stride-zone-phase-picker{align-self:center;justify-self:center;display:flex;align-items:center;gap:8px;font-size:12px}
+.stride-zone-phase-picker select{max-width:62vw;margin:0}
+.stride-zone-note{margin:0;text-align:center;font-size:12px}
+.stride-zone-note:empty{display:none}
+.stride-video-zone-neutral{text-align:center}
+.stride-video-zone-open span{display:flex;justify-content:center;gap:10px}
+.stride-video-zone-open .stride-bike-pilot-art{width:24px;height:53px}
+.stride-video-zone-open small{display:block}

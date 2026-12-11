@@ -50,12 +50,19 @@ function strideOpenBikePilotZones(trigger){
  const data=strideZoneSelection(trigger?.dataset.zoneKey);
  if(!data)return;
  dlg.setAttribute('aria-labelledby','strideBikePilotZonesTitle');
- const pair=[false,true].map(back=>'<figure>'+strideZoneMarkup(data,back)+'<figcaption>'+(back?'Dos':'Face')+' · '+esc(strideZoneCaption(data,back))+'</figcaption></figure>').join('');
- dlg.innerHTML='<header class="slv-head"><strong id="strideBikePilotZonesTitle" tabindex="-1" autofocus>Zones travaillées · '+esc(strideExerciseTitle(data.key))+'</strong><button type="button" aria-label="Fermer">×</button></header><div class="stride-bike-pilot-pair">'+pair+'</div>';
+ const pair=state=>[false,true].map(back=>'<figure>'+strideZoneMarkup(state,back)+'<figcaption>'+(back?'Dos':'Face')+' · '+esc(strideZoneCaption(state,back))+'</figcaption></figure>').join('');
+ const picker=data.modes?'<label class="stride-zone-phase-picker">Voir un mouvement <select><option value="">'+(data.phase?'Phase prévue':'Choisir…')+'</option>'+data.modes.map(([k,label])=>'<option value="'+esc(k)+'">'+esc(label)+'</option>').join('')+'</select></label>':'';
+ dlg.innerHTML='<header class="slv-head"><strong id="strideBikePilotZonesTitle" tabindex="-1" autofocus>Zones travaillées · '+esc(strideExerciseTitle(data.key))+'</strong><button type="button" aria-label="Fermer">×</button></header><div class="stride-zone-modal-content">'+picker+'<p class="stride-zone-note" aria-live="polite">'+esc(data.label)+'</p><div class="stride-bike-pilot-pair">'+pair(data)+'</div></div>';
+ dlg.querySelector('select')?.addEventListener('change',e=>{
+  const selected=strideZoneSelection(data.key,{preview:e.target.value});
+  if(!selected)return;
+  dlg.querySelector('.stride-zone-note').textContent=selected.label;
+  dlg.querySelector('.stride-bike-pilot-pair').innerHTML=pair(selected);
+ });
  let touch=null;
  dlg.querySelector('button').onclick=()=>dlg.close();
  dlg.addEventListener('close',()=>{dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
- dlg.addEventListener('touchstart',e=>{touch=e.touches.length===1?{id:e.touches[0].identifier,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+ dlg.addEventListener('touchstart',e=>{touch=!e.target.closest?.('select')&&e.touches.length===1?{id:e.touches[0].identifier,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
  dlg.addEventListener('touchmove',e=>{if(e.touches.length!==1)touch=null},{passive:true});
  dlg.addEventListener('touchcancel',()=>{touch=null},{passive:true});
  dlg.addEventListener('touchend',e=>{
@@ -67,12 +74,12 @@ function strideOpenBikePilotZones(trigger){
 }
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
- const zone=strideZoneSelection(k),pilot=zone?strideBikePilotSide(zone,false)+strideBikePilotSide(zone,true):'';
+ const zone=strideZoneSelection(k),pilot=strideZonePanel(zone);
  const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
  const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
  const track='<div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div>';
- const preview=pilot?'<div class="stride-bike-pilot-media">'+track+'<div class="stride-bike-pilot-fixed">'+pilot+'</div></div>':track;
- return '<div class="stride-mannequin stride-character-exercise">'+preview+'<div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div><small class="stride-mannequin-count">1 / '+n+'</small></div>';
+ const preview=pilot?'<div class="stride-bike-pilot-media">'+track+pilot+'</div>':track;
+ return '<div class="stride-mannequin stride-character-exercise">'+preview+'<div class="stride-avatar-preview-controls"><small data-stride-preview-phase aria-live="polite">'+esc(entry.images[0].label)+'</small>'+dots+'</div>'+(zone?.label?'<small class="stride-zone-indicator" data-stride-zone-indicator>'+esc(zone.label)+'</small>':'')+'<small class="stride-mannequin-count">1 / '+n+'</small></div>';
 }
 function strideOpenAvatarExercise(button){
  const k=button.dataset.avatarKey,entry=strideAvatarAtlasEntry(k);
