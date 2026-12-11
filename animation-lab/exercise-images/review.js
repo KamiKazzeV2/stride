@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
+ 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : pied avant en appui, puis les deux pieds sur la marche."},
+ 'amethyst-f:trxpress':{"file":"amethyst-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes ancrages et pieds, coudes fléchis puis tendus."},
+ 'amethyst-f:adduct':{"file":"amethyst-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs assis : coussins à l’intérieur des cuisses, position ouverte puis rapprochée."},
+ 'amethyst-f:pal':{"file":"amethyst-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même poignée, buste de face et appuis fixes."},
+ 'amethyst-f:standingham':{"file":"amethyst-f-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : appui fixe et même rouleau entraîné par la jambe."},
  'amethyst-f:trxrow':{"file":"amethyst-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage en suspension : mêmes ancrages et pieds d’une pose à l’autre."},
  'amethyst-f:kick':{"file":"amethyst-f-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la machine : pied d’appui fixe et même support."},
  'amethyst-f:lateral':{"file":"amethyst-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale assise : bras et coussins visibles sur les deux poses."},
