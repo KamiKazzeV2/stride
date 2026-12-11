@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:cablebarcurl':{"file":"amethyst-h-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la poulie basse : barre courte, coudes stables et câble relié à la base."},
+ 'amethyst-h:kick':{"file":"amethyst-h-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche sur machine : avant-bras sur le support, le rouleau accompagne la jambe."},
+ 'amethyst-h:straightpull':{"file":"amethyst-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus : barre reliée à la poulie haute, mains vers les cuisses."},
+ 'amethyst-h:crunch':{"file":"amethyst-h-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la machine : le buste s’enroule, siège et rouleau de pieds stables."},
+ 'amethyst-h:lateral':{"file":"amethyst-h-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales à la machine : les deux bras poussent les coussins vers l’extérieur."},
+ 'amethyst-h:decline':{"file":"amethyst-h-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé décliné à la machine : mêmes poignées, pieds posés et dossier stable."},
+ 'amethyst-h:hip':{"file":"amethyst-h-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust guidé : pieds sur la plateforme, la ceinture suit la montée du bassin."},
+ 'amethyst-h:belt':{"file":"amethyst-h-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : chaîne encore visible, pieds stables et buste au-dessus des appuis."},
  'amethyst-h:strideMarch':{"file":"amethyst-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : genou levé et bras opposé, alternés."},
  'amethyst-h:mobilityAnkle':{"file":"amethyst-h-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : seul le pied libre change d’orientation."},
  'amethyst-h:mobilityShoulder':{"file":"amethyst-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : les bras changent de position, pieds stables."},
