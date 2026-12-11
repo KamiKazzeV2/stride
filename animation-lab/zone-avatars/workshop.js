@@ -1,4 +1,4 @@
-import {mountSilhouetteReview} from './silhouette-review.js?v=1.92.27';
+import {mountSilhouetteReview,STORAGE_KEY} from './silhouette-review.js?v=1.92.63';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,label])=>[['h','Homme'],['f','Femme']].map(([sex,name])=>[key+'-'+sex,label+' · '+name]));
 const ready={
@@ -36,4 +36,14 @@ function art(id,body,back){
  const paint='<path d="'+d+'"/><path d="'+d+'" transform="translate(205 0) scale(-1 1)"/>';
  return '<svg viewBox="0 0 205 500" aria-hidden="true"><defs><mask id="'+mask+'" x="0" y="0" width="205" height="500" maskUnits="userSpaceOnUse" style="mask-type:alpha">'+unlit+'</mask>'+grad+'</defs>'+image+'<g mask="url(#'+mask+')" fill="'+color+'" fill-opacity="'+opacity+'"'+outline+'>'+paint+'</g></svg>';
 }
-export function mount(panel){mountSilhouetteReview(panel,{roster,ready,art});}
+export function getOverview(){
+ let reviews={};try{reviews=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{}}catch{}
+ const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
+ for(const [id] of roster){
+  if(!ready[id]){counts.missing++;continue}
+  const status=reviews[id+':silhouette:r'+(ready[id].reviewRevision||1)]?.status;
+  counts[['ok','bad','fix'].includes(status)?status:'ready']++;
+ }
+ return {...counts,total:roster.length};
+}
+export function mount(panel){return mountSilhouetteReview(panel,{roster,ready,art});}

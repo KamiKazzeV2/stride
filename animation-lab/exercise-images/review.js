@@ -358,6 +358,21 @@ const OWNER=KEY+':paired-owner';
 const photoReviews=rows=>Object.fromEntries(Object.entries(rows||{}).filter(([key])=>!(/^[a-z]+-[hf]:silhouette:r[1-9][0-9]{0,5}$/).test(key)));
 const statuses={ok:'Validé',fix:'À reprendre',bad:'Incorrect',ready:'À vérifier',missing:'Non produit'};
 const norm=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+const POSITION=KEY+':position';
+function readLocal(key,fallback){
+ try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:fallback}catch{return fallback}
+}
+const publishedState=(reviews,id,v)=>v?(Object.hasOwn(statuses,reviews[id+':r'+v.rev]?.status)&&reviews[id+':r'+v.rev].status!=='missing'?reviews[id+':r'+v.rev].status:'ready'):'missing';
+export function getOverview(){
+ const catalogue=JSON.parse(document.getElementById('catalog').textContent);
+ const reviews=readLocal(KEY,{});
+ const avatars=roster.map(([id,label])=>{
+  const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
+  for(const entry of catalogue){const key=id+':'+entry.id;counts[publishedState(reviews,key,variants[key])]++}
+  return {id,label,...counts,total:catalogue.length,available:catalogue.length-counts.missing};
+ });
+ return {avatars,last:readLocal(POSITION,null)};
+}
 export function mount(panel){
  const catalogue=JSON.parse(document.getElementById('catalog').textContent);
  const references=new Set(catalogue.map(x=>x.ref)).size;
@@ -442,7 +457,13 @@ export function mount(panel){
  avatar.replaceChildren(...roster.map(([key,label])=>new Option(label,key)));
  const asset=id=>variants[avatar.value+':'+id];
  const reviewKey=(id,v)=>avatar.value+':'+id+':r'+v.rev;
- const state=id=>{const v=asset(id);return v?(reviews[reviewKey(id,v)]?.status||'ready'):'missing'};
+ const state=id=>publishedState(reviews,avatar.value+':'+id,asset(id));
+ const resume=readLocal(POSITION,null);
+ if(resume&&roster.some(([key])=>key===resume.avatar)){
+  avatar.value=resume.avatar;
+  if([...filter.options].some(o=>o.value===resume.filter))filter.value=resume.filter;
+  if(typeof resume.search==='string')search.value=resume.search;
+ }
  const summaryButtons=[...panel.querySelectorAll('[data-stat]')];
  for(const button of summaryButtons)button.onclick=()=>{
   filter.value=filter.value===button.dataset.stat?'':button.dataset.stat;
@@ -511,6 +532,7 @@ export function mount(panel){
  }
  function render(){
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
+  try{localStorage.setItem(POSITION,JSON.stringify({avatar:avatar.value,filter:filter.value,search:search.value,id:x?.id||''}))}catch{}
   const active=!!(filter.value||search.value.trim());
   q('.img-review-active-filter').hidden=!(active||loopNotice);
   q('[data-clear-filters]').hidden=!active;
@@ -586,5 +608,10 @@ export function mount(panel){
   move.selectedIndex=(target+rows.length)%rows.length;pose='left';render();
  };
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
- refresh('press');queueSync(0);
+ refresh(resume?.id||'press');queueSync(0);
+ return {open(selection={}){
+  if(!roster.some(([key])=>key===selection.avatar))return;
+  avatar.value=selection.avatar;filter.value=[...filter.options].some(o=>o.value===selection.filter)?selection.filter:'';
+  search.value='';pose='left';refresh(selection.id);
+ }};
 }

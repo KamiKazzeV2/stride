@@ -209,4 +209,8 @@ export function mountSilhouetteReview(panel,{roster,ready,art}){
   for(const a of actions)a.onclick=()=>play(a.dataset.action);
  }
  draw();
+ return {open(selection={}){
+  if(['ok','bad','fix','ready'].includes(selection.filter))changeFilter(selection.filter);
+ }};
+
 }

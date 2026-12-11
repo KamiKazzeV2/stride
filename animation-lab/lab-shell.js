@@ -4,96 +4,181 @@
   const nav = document.getElementById('labNav');
   if (!nav) return;
 
-  const silhouettes=document.createElement('section');
-  silhouettes.id='labSilhouettes';
-  silhouettes.className='panel';
-  silhouettes.hidden=true;
-  document.getElementById('labHomeCards')?.after(silhouettes);
-
-  // Add a module here and a matching section to index.html to extend the Lab.
-  // Mounts stay in the DOM so animation reviews and the avatar slider are never reset by switching tabs.
-  const modules = [
-    { key: 'animations', label: 'Animations', panel: 'labAnimations' },
-    { key: 'avatars', label: 'Évolution des avatars', panel: 'labAvatars', mount: mountAvatars },
-    { key: 'cartes', label: 'Cartes d’accueil', panel: 'labHomeCards', mount: mountHomeCards },
-    { key: 'images', label: 'Images d’exercices', panel: 'labExerciseImages', mount: mountExerciseImages },
-    { key: 'silhouettes', label: 'Silhouettes', panel: 'labSilhouettes', mount: mountSilhouettes },
-  ].map(module => ({ ...module, element: document.getElementById(module.panel) }));
-  if (modules.some(module => !module.element)) return;
-
-  const tabs = document.createElement('div');
-  tabs.className = 'lab-module-tabs';
-  tabs.setAttribute('role', 'tablist');
-  tabs.setAttribute('aria-label', 'Ateliers STRIDE');
-
-  for (const [index, module] of modules.entries()) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'lab-tab-' + module.key;
-    button.className = 'lab-module-tab';
-    button.textContent = module.label;
-    button.tabIndex = index === 0 ? 0 : -1;
-    button.setAttribute('role', 'tab');
-    button.setAttribute('aria-controls', module.panel);
-    button.setAttribute('aria-selected', String(index === 0));
-    button.addEventListener('click', () => activate(index));
-    button.addEventListener('keydown', event => navigate(event, index));
-
-    module.button = button;
-    module.element.setAttribute('role', 'tabpanel');
-    module.element.setAttribute('aria-labelledby', button.id);
-    module.element.tabIndex = 0;
-    module.element.classList.add('lab-module-panel');
-    tabs.append(button);
+  const fragment=document.createDocumentFragment();
+  for(const id of ['labDashboard','labSilhouettes']){
+    const el=document.createElement('section');el.id=id;el.className='panel';el.hidden=true;fragment.append(el);
   }
+  nav.after(fragment);
+  const el=(tag,cls,label)=>{
+    const node=document.createElement(tag);if(cls)node.className=cls;if(label!==undefined)node.textContent=label;return node;
+  };
+  const button=(label,fn,cls)=>{
+    const node=el('button',cls,label);node.type='button';node.addEventListener('click',fn);return node;
+  };
+  const modules = [
+    { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
+    { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
+    { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },
+    { key:'animations', label:'Animations', panel:'labAnimations' },
+    { key:'avatars', label:'Évolution des avatars', panel:'labAvatars', mount:mountAvatars },
+    { key:'cartes', label:'Cartes d’accueil', panel:'labHomeCards', mount:mountHomeCards },
+  ].map(item=>({...item,element:document.getElementById(item.panel)}));
+  if(modules.some(item=>!item.element))return;
 
-  nav.append(tabs);
+  const menu=el('dialog','lab-menu-dialog');menu.id='lab-menu-dialog';menu.setAttribute('aria-labelledby','lab-menu-title');
+  const menuHead=el('div','lab-menu-heading'),menuTitle=el('h2','', 'Ateliers du Lab');menuTitle.id='lab-menu-title';
+  const close=button('×',()=>menu.close(),'lab-nav-icon');close.setAttribute('aria-label','Fermer le menu');
+  menuHead.append(menuTitle,close);menu.append(menuHead);
+  const tabs=el('div','lab-module-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ateliers STRIDE');tabs.setAttribute('aria-orientation','vertical');
+  for(const [index,module] of modules.entries()){
+    const item=button(module.label,()=>{
+      if(menu.open){suppressRestore=true;menu.close();}
+      activate(module.key,null,!!suppressRestore);
+      suppressRestore=false;
+    },'lab-module-tab');
+    item.id='lab-tab-'+module.key;item.setAttribute('role','tab');item.setAttribute('aria-controls',module.panel);
+    item.addEventListener('keydown',event=>navigate(event,index));
+    module.button=item;module.element.setAttribute('role','tabpanel');module.element.setAttribute('aria-labelledby',item.id);
+    module.element.tabIndex=-1;module.element.classList.add('lab-module-panel');
+    tabs.append(item);
+  }
+  menu.append(tabs);
+  const openButton=button('☰',()=>{menu.showModal();modules.find(m=>m.key===currentKey)?.button.focus()},'lab-nav-icon');
+  openButton.id='labMenuButton';openButton.setAttribute('aria-label','Ouvrir le menu du Lab');openButton.setAttribute('aria-controls',menu.id);
+  openButton.setAttribute('aria-haspopup','dialog');
+  let suppressRestore=false;
+  menu.addEventListener('close',()=>openButton.setAttribute('aria-expanded','false'));
+  openButton.addEventListener('click',()=>openButton.setAttribute('aria-expanded','true'));
+  openButton.setAttribute('aria-expanded','false');
+  menu.addEventListener('click',event=>{if(event.target===menu)menu.close();});
+  const header=document.querySelector('body>.top'),headButton=button('STRIDE Lab',()=>activate('accueil',null,true),'lab-home-button');
+  headButton.setAttribute('aria-label','Revenir à l’accueil du Lab');
+  const title=header?.querySelector('h1'),refresh=document.getElementById('refresh');
+  if(title)title.replaceChildren(headButton);
+  if(header&&refresh){const controls=el('div','lab-header-controls');refresh.before(controls);controls.append(refresh,openButton);}
+  else nav.append(openButton);
+  nav.append(menu);
   const avatarLink=new URLSearchParams(location.search).get('avatar');
   const openAvatar=/^(?:(?:obsidienne|opale|spectrolite)-(?:homme|femme)|spectrolite|rubis-homme)$/.test(avatarLink||'');
-  const atelier = new URLSearchParams(location.search).get('atelier');
-  const initialWorkshop = modules.some(module => module.key === atelier) ? atelier : openAvatar ? 'avatars' : 'images';
-  activate(modules.findIndex(module => module.key === initialWorkshop));
+  const atelier=new URLSearchParams(location.search).get('atelier');
+  const initialWorkshop=modules.some(module=>module.key===atelier)?atelier:openAvatar?'avatars':'accueil';
+  let currentKey='',dashPaint=0;
+  let imageModule,silhouetteModule;
+  function loadExerciseImages(){
+    return imageModule??=import('./exercise-images/review.js?v=1.92.63').catch(err=>{imageModule=null;throw err});
+  }
+  function loadSilhouettes(){
+    return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
+  }
+  activate(initialWorkshop);
 
-  function activate(selected) {
-    for (const [index, module] of modules.entries()) {
-      const current = index === selected;
-      module.button.tabIndex = current ? 0 : -1;
-      module.button.setAttribute('aria-selected', String(current));
-      module.element.hidden = !current;
+  function activate(key,selection,focus=false){
+    const was=currentKey;
+    const module=modules.find(m=>m.key===key);if(!module)return;
+    document.documentElement.classList.toggle('lab-image-deck',key==='images');
+    document.documentElement.classList.toggle('lab-dashboard-mode',key==='accueil');
+    for(const item of modules){
+      const on=item===module;item.button.tabIndex=on?0:-1;item.button.setAttribute('aria-selected',String(on));item.element.hidden=!on;
     }
-    const module = modules[selected];
-    document.documentElement.classList.toggle('lab-image-deck', module.key === 'images');
-    if (module.mount && !module.mounted) {
-      module.mount(module.element);
-      module.mounted = true;
+    currentKey=key;
+    if(key!==was){window.scrollTo(0,0);if(focus)requestAnimationFrame(()=>{if(currentKey===key)module.element.focus({preventScroll:true})});}
+    if(key==='accueil'){mountDashboard(module.element);return}
+    if(module.mount&&!module.mounted){module.mounted=true;module.mount(module.element)}
+    if(module.load){
+      if(!module.api&&!module.loading){
+        module.element.textContent='Chargement de l’atelier…';
+        module.loading=module.load().then(file=>{module.api=file.mount(module.element);return module.api}).catch(()=>{
+          module.element.textContent='Impossible de charger cet atelier. Réessaie ou actualise le Lab.';return null;
+        }).finally(()=>{module.loading=null;});
+      }
+      if(selection)Promise.resolve(module.loading||module.api).then(api=>{if(currentKey===key)api?.open(selection)});
     }
   }
 
-  function navigate(event, index) {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % modules.length;
-    else if (event.key === 'ArrowLeft') next = (index + modules.length - 1) % modules.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = modules.length - 1;
-    else return;
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-    event.preventDefault();
-    // Enter/Space activate the focused native button; arrow keys only move focus.
-    for (const [i, module] of modules.entries()) module.button.tabIndex = i === next ? 0 : -1;
-    modules[next].button.focus();
+  function navigate(event,index){
+    const dir=['ArrowDown','ArrowRight'].includes(event.key)?1:['ArrowUp','ArrowLeft'].includes(event.key)?-1:0;
+    const next=dir?(index+dir+modules.length)%modules.length:event.key==='Home'?0:event.key==='End'?modules.length-1:-1;
+    if(next<0||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    event.preventDefault();modules.forEach((item,i)=>item.button.tabIndex=i===next?0:-1);modules[next].button.focus();
   }
-
-  function mountSilhouettes(panel) {
-    import('./zone-avatars/workshop.js?v=1.92.30').then(module => module.mount(panel)).catch(() => {
-      panel.textContent = 'Impossible de charger l’atelier Silhouettes. Actualise le Lab pour réessayer.';
-    });
-  }
-
-  function mountExerciseImages(panel) {
-    import('./exercise-images/review.js?v=1.92.62').then(module => module.mount(panel)).catch(() => {
-      panel.textContent = 'Impossible de charger l’atelier Images d’exercices. Actualise le Lab pour réessayer.';
-    });
+  const actionLabels={ready:'À vérifier',fix:'À reprendre',bad:'Refusées',ok:'Validées'};
+  const shade={emerald:'#8bd5b2',amethyst:'#c3a0f4',sapphire:'#86c8f7',rose:'#eba4c9',gold:'#f2cf7d',amber:'#eead73',ruby:'#f19a99',obsidian:'#a8aebd',opal:'#deede7',spectrolite:'#b2c4fa'};
+  const fmt=value=>new Intl.NumberFormat('fr-FR').format(value);
+  function mountDashboard(panel){
+    const draw=++dashPaint,expanded=panel.querySelector('.lab-dash-all')?.open;
+    const top=el('div','lab-dash-intro');
+    top.append(el('span','lab-dash-kicker','CENTRE DE REVUE'),el('h2','','Vue d’ensemble'),el('p','muted','Les visuels en cours et ce qu’il te reste à vérifier.'));
+    const task=el('section','lab-dash-section'),title=el('h3','','Images d’exercices');title.id='lab-dash-images-title';
+    task.setAttribute('aria-labelledby',title.id);
+    const taskActions=el('div','lab-dash-title');taskActions.append(title,button('Ouvrir l’atelier',()=>activate('images',null,true),'lab-dash-secondary'));
+    const imgContent=el('div','lab-dash-content','Chargement des fiches…');task.append(taskActions,imgContent);
+    const zones=el('section','lab-dash-section');const zonesTitle=el('h3','','Silhouettes'),zonesHead=el('div','lab-dash-title');
+    zonesHead.append(zonesTitle,button('Ouvrir l’atelier',()=>activate('silhouettes',null,true),'lab-dash-secondary'));
+    const zoneContent=el('div','lab-dash-content','Chargement des silhouettes…');zones.append(zonesHead,zoneContent);
+    const rosterSection=el('section','lab-dash-section lab-dash-roster');
+    rosterSection.append(el('h3','','Par personnage'));
+    const rosterContent=el('div','lab-dash-content','Chargement des personnages…');rosterSection.append(rosterContent);
+    const navSection=el('section','lab-dash-section lab-dash-other');navSection.append(el('h3','','Autres ateliers'));
+    const other=el('div','lab-dash-actions');
+    for(const item of modules.filter(m=>['animations','avatars','cartes'].includes(m.key)))other.append(button(item.label,()=>activate(item.key,null,true),'lab-dash-secondary'));
+    navSection.append(other);
+    panel.replaceChildren(top,task,zones,rosterSection,navSection);
+    function summary(area,counts,open){
+      const actions=el('div','lab-dash-actions');
+      for(const state of ['ready','fix','bad','ok']){
+        const label=actionLabels[state],control=button('',()=>open(state),'lab-dash-stat');
+        control.dataset.dashStatus=state;
+        control.append(el('strong','',fmt(counts[state])),el('span','',label));
+        control.disabled=!counts[state];
+        actions.append(control);
+      }
+      area.append(actions);
+    }
+    function row(data){
+      const item=el('article','lab-dash-row');item.style.setProperty('--persona',shade[data.id.split('-')[0]]||'#8bd5b2');
+      item.dataset.avatar=data.id;
+      const title=el('strong','',data.label),line=el('div','lab-dash-person-title');line.append(title,el('small','muted',data.available+' / '+data.total+' produites'));
+      const bar=el('progress','lab-dash-progress');bar.max=data.total;bar.value=data.available;bar.setAttribute('aria-label','Production : '+data.label);
+      const actions=el('div','lab-dash-actions');
+      if(!data.available)actions.append(el('small','muted','Pas encore d’images'));
+      else for(const state of ['ready','fix','bad','ok']){
+        if(!data[state])continue;
+        const label=data[state]===1&&state==='ok'?'validée':data[state]===1&&state==='bad'?'refusée':actionLabels[state].toLowerCase();
+        const b=button(fmt(data[state])+' '+label,()=>activate('images',{avatar:data.id,filter:state},true),'lab-dash-chip');b.dataset.dashStatus=state;actions.append(b);
+      }
+      item.append(line,bar,actions);return item;
+    }
+    loadExerciseImages().then(file=>{
+      if(draw!==dashPaint)return;
+      const {avatars,last}=file.getOverview();
+      const rank=a=>a.ready?0:a.fix||a.bad?1:a.missing?2:3;
+      const ordered=[...avatars].sort((a,b)=>rank(a)-rank(b)||b.available-a.available);
+      const active=[...ordered.filter(a=>a.available>0)].sort((a,b)=>Number(b.missing>0)-Number(a.missing>0)||rank(a)-rank(b)||b.available-a.available);
+      const counts=Object.fromEntries(['ok','fix','bad','ready','available','total'].map(k=>[k,avatars.reduce((n,a)=>n+a[k],0)]));
+      imgContent.replaceChildren(el('p','muted',fmt(counts.available)+' / '+fmt(counts.total)+' fiches produites · Avis de cet appareil'));
+      summary(imgContent,counts,state=>{
+        const target=ordered.find(a=>a[state]);
+        if(target)activate('images',{avatar:target.id,filter:state},true);
+      });
+      const resume=avatars.find(a=>a.available>0&&a.id===last?.avatar);
+      if(resume&&last.id){
+        const back=button('Reprendre · '+resume.label,()=>activate('images',null,true),'lab-dash-resume');
+        imgContent.append(back);
+      }
+      const list=el('div','lab-dash-list');for(const data of active)list.append(row(data));rosterContent.replaceChildren(list);
+      const pending=ordered.filter(a=>!a.available);
+      if(pending.length){
+        const all=el('details','lab-dash-all');all.open=!!expanded;
+        const label=el('summary','',pending.length+' autres personnages · pas encore d’images');all.append(label);
+        const queue=el('div','lab-dash-list');for(const data of pending)queue.append(row(data));all.append(queue);rosterContent.append(all);
+      }
+    }).catch(()=>{if(draw===dashPaint){imgContent.textContent='Les compteurs des images sont indisponibles. L’atelier reste accessible.';rosterContent.textContent='Liste indisponible.';}});
+    loadSilhouettes().then(file=>{
+      if(draw!==dashPaint)return;
+      const overview=file.getOverview();
+      zoneContent.replaceChildren(el('p','muted',(overview.total-overview.missing)+' / '+overview.total+' silhouettes disponibles'));
+      summary(zoneContent,overview,filter=>activate('silhouettes',{filter},true));
+    }).catch(()=>{if(draw===dashPaint)zoneContent.textContent='Les compteurs des silhouettes sont indisponibles.';});
   }
 
   function mountHomeCards(panel) {
