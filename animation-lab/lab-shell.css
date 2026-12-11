@@ -285,3 +285,13 @@ body>header.top{gap:10px;justify-content:space-between}
 .lab-dash-entry .lab-dash-title{justify-content:flex-start}
 .lab-dash-entry .lab-dash-content{margin-top:6px}
 .lab-dashboard-mode body>.top #animationVersion,.lab-dashboard-mode body>.top small[aria-hidden]{display:none}
+.lab-dash-fold>.lab-dash-fold-title{display:flex;flex-wrap:nowrap;justify-content:initial;min-height:44px;list-style:none;cursor:pointer;gap:7px}
+.lab-dash-fold-title::-webkit-details-marker{display:none}
+.lab-dash-fold-title::before{content:'';width:7px;height:7px;border-right:2px solid #aac2b5;border-bottom:2px solid #aac2b5;transform:rotate(-45deg);margin:0 3px;flex:none}
+.lab-dash-fold[open]>.lab-dash-fold-title::before{transform:rotate(45deg);translate:0 -2px}
+.lab-dash-fold-title:focus-visible{outline:2px solid #a8eac4;outline-offset:1px;border-radius:4px}
+.lab-dash-fold-title :is(h3,strong){flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-dash-fold-title .lab-dash-badge{flex:none;white-space:nowrap;max-width:49%;overflow:hidden;text-overflow:ellipsis}
+.lab-dash-fold:not([open]){padding-block:3px}
+.lab-dash-entry[open]>.lab-dash-secondary{margin-top:4px}
+@media(max-width:350px){.lab-dash-fold-title{font-size:.87rem}.lab-dash-fold-title .lab-dash-badge{font-size:.66rem}}

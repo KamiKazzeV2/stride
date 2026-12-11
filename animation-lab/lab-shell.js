@@ -107,15 +107,33 @@
   // Change this once a new workshop takes over; the previous one stays accessible.
   const dashboardFocus='images';
   const workshopStates={animations:'En pause',avatars:'Terminé',cartes:'Terminé'};
+  const foldStorageKey='stride-lab-dashboard-workshops-v1';
+  const workshopFold=new Map();
+  function foldable(key,classes,defaultOpen){
+    const details=el('details',classes+' lab-dash-fold');details.dataset.workshop=key;
+    if(!workshopFold.has(key)){
+      let value;
+      try{value=JSON.parse(localStorage.getItem(foldStorageKey)||'{}')?.[key];}catch{}
+      workshopFold.set(key,typeof value==='boolean'?value:defaultOpen);
+    }
+    details.open=workshopFold.get(key);
+    // Persist the native disclosure after keyboard, pointer, or touch activation.
+    details.addEventListener('toggle',()=>{
+      if(!details.isConnected||workshopFold.get(key)===details.open)return;
+      workshopFold.set(key,details.open);
+      try{localStorage.setItem(foldStorageKey,JSON.stringify(Object.fromEntries(workshopFold)));}catch{}
+    });
+    return details;
+  }
   function mountDashboard(panel){
     const draw=++dashPaint;
     const top=el('div','lab-dash-intro');
     top.append(el('span','lab-dash-kicker','CENTRE DE REVUE'),el('h2','','Vue d’ensemble'));
-    const focus=el('section','lab-dash-section lab-dash-focus');focus.dataset.workshop=dashboardFocus;
+    const focus=foldable(dashboardFocus,'lab-dash-section lab-dash-focus',true);
     const focusTitle=el('h3','',modules.find(item=>item.key===dashboardFocus).label);focusTitle.id='lab-dash-focus-title';
     focus.setAttribute('aria-labelledby',focusTitle.id);
     const focusState=el('span','lab-dash-badge','En cours');focusState.dataset.state='current';
-    const focusHead=el('div','lab-dash-title');focusHead.append(focusTitle,focusState);
+    const focusHead=el('summary','lab-dash-title lab-dash-fold-title');focusHead.append(focusTitle,focusState);
     const gauges=el('div','lab-dash-gauges','Chargement des jauges…');
     focus.append(focusHead,gauges);
     const navSection=el('section','lab-dash-section lab-dash-other');navSection.append(el('h3','','Autres ateliers'));
@@ -123,13 +141,13 @@
     panel.replaceChildren(top,focus,navSection);
 
     function entry(key,title,status,toOpen){
-      const section=el('article','lab-dash-entry');section.dataset.workshop=key;
+      const section=foldable(key,'lab-dash-entry',false);
       const label=el('strong','',title);
-      const entryHead=el('div','lab-dash-title');entryHead.append(label);
+      const entryHead=el('summary','lab-dash-title lab-dash-fold-title');entryHead.append(label);
       const badge=el('span','lab-dash-badge',status);badge.dataset.state=status==='Terminé'?'complete':status==='En pause'?'paused':'review';
       const open=button('Ouvrir l’atelier',toOpen,'lab-dash-secondary');
       open.setAttribute('aria-label','Ouvrir l’atelier : '+title);
-      entryHead.append(badge,open);section.append(entryHead);return {section,badge};
+      entryHead.append(badge);section.append(entryHead,open);return {section,badge};
     }
     const imgContent=el('div','lab-dash-content','Chargement des fiches…');
     const rosterContent=el('div','lab-dash-content lab-dash-roster');
