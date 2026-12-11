@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:trxrow':{"file":"amethyst-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage en suspension : mêmes ancrages et pieds d’une pose à l’autre."},
+ 'amethyst-f:kick':{"file":"amethyst-f-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la machine : pied d’appui fixe et même support."},
+ 'amethyst-f:lateral':{"file":"amethyst-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale assise : bras et coussins visibles sur les deux poses."},
  'amethyst-f:ergellip':{"file":"amethyst-f-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Elliptique : poignées et pédales en deux positions opposées."},
  'amethyst-f:decline':{"file":"amethyst-f-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé décliné : même machine, mêmes appuis de pieds et de dos."},
  'amethyst-f:ergair':{"file":"amethyst-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : cadre et ventilateur visibles, mains aux poignées."},
