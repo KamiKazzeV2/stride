@@ -33,7 +33,7 @@
   for(const [index,module] of modules.entries()){
     const item=button(module.label,()=>{
       if(menu.open){suppressRestore=true;menu.close();}
-      activate(module.key,null,!!suppressRestore);
+      activate(module.key,module.key==='images'?{next:true}:null,!!suppressRestore);
       suppressRestore=false;
     },'lab-module-tab');
     item.id='lab-tab-'+module.key;item.setAttribute('role','tab');item.setAttribute('aria-controls',module.panel);
@@ -65,7 +65,7 @@
   let currentKey='',dashPaint=0;
   let imageModule,silhouetteModule;
   function loadExerciseImages(){
-    return imageModule??=import('./exercise-images/review.js?v=1.92.64').catch(err=>{imageModule=null;throw err});
+    return imageModule??=import('./exercise-images/review.js?v=1.92.65').catch(err=>{imageModule=null;throw err});
   }
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
@@ -110,7 +110,7 @@
     top.append(el('span','lab-dash-kicker','CENTRE DE REVUE'),el('h2','','Vue d’ensemble'),el('p','muted','Les visuels en cours et ce qu’il te reste à vérifier.'));
     const task=el('section','lab-dash-section'),title=el('h3','','Images d’exercices');title.id='lab-dash-images-title';
     task.setAttribute('aria-labelledby',title.id);
-    const taskActions=el('div','lab-dash-title');taskActions.append(title,button('Ouvrir l’atelier',()=>activate('images',null,true),'lab-dash-secondary'));
+    const taskActions=el('div','lab-dash-title');taskActions.append(title,button('Ouvrir l’atelier',()=>activate('images',{next:true},true),'lab-dash-secondary'));
     const imgContent=el('div','lab-dash-content','Chargement des fiches…');task.append(taskActions,imgContent);
     const zones=el('section','lab-dash-section');const zonesTitle=el('h3','','Silhouettes'),zonesHead=el('div','lab-dash-title');
     zonesHead.append(zonesTitle,button('Ouvrir l’atelier',()=>activate('silhouettes',null,true),'lab-dash-secondary'));

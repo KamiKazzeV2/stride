@@ -446,7 +446,10 @@ export function mount(panel){
   }catch{result={reviews:snapshot,state:'offline',message:'Synchronisation indisponible · les avis restent sur cet appareil.'};}
   if(result.state==='synced'){
    const current=reviews,merged=mergeImageReviews(current,photoReviews(result.reviews)),before=JSON.stringify(current),after=JSON.stringify(merged);
-   if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]'))refresh();else updateSummary();}catch{}}
+   if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]')){
+     if(filter.value==='ready'&&!search.value.trim()&&!hasReady(avatar.value)){const next=nextPending(avatar.value,false);if(next)avatar.value=next;}
+     refresh();
+    }else updateSummary();}catch{}}
    for(const key of keys)if(current[key]===snapshot[key])dirty.delete(key);
    firstSync=false;
   }
@@ -464,6 +467,26 @@ export function mount(panel){
  const asset=id=>variants[avatar.value+':'+id];
  const reviewKey=(id,v)=>avatar.value+':'+id+':r'+v.rev;
  const state=id=>publishedState(reviews,avatar.value+':'+id,asset(id));
+ function hasReady(person){
+  return catalogue.some(({id})=>{const key=person+':'+id;return publishedState(reviews,key,variants[key])==='ready'});
+ }
+ const reviewOrder=roster.map(([person])=>({person,available:catalogue.filter(({id})=>!!variants[person+':'+id]).length})).sort((a,b)=>b.available-a.available);
+ function nextPending(after='',includeCurrent=true){
+  const index=reviewOrder.findIndex(({person})=>person===after);
+  const start=index<0?0:index+(includeCurrent?0:1);
+  for(let i=0;i<reviewOrder.length;i++){
+   const {person}=reviewOrder[(start+i)%reviewOrder.length];
+   if(hasReady(person))return person;
+  }
+  return null;
+ }
+ function openPending(){
+  const current=filter.value==='ready'&&!search.value.trim()&&hasReady(avatar.value)?avatar.value:'';
+  const next=nextPending(current);
+  if(next)avatar.value=next;
+  filter.value='ready';search.value='';pose='left';refresh(current?move.value:undefined);
+ }
+
  const resume=readLocal(POSITION,null);
  if(resume&&roster.some(([key])=>key===resume.avatar)){
   avatar.value=resume.avatar;
@@ -511,21 +534,31 @@ export function mount(panel){
  function vote(x,v,status,note){
   const key=reviewKey(x.id,v),prev=reviews[key];
   if(!saveEntry(key,status,note??prev?.note??''))return;
-  undo={key,prev,avatar:avatar.value,id:x.id};feedback.hidden=false;
+  undo={key,prev,avatar:avatar.value,id:x.id,filter:filter.value,search:search.value};feedback.hidden=false;
   feedback.dataset.action=status;
   const eligible=rows.filter(row=>row.id!==x.id&&asset(row.id));
   const pending=eligible.filter(row=>state(row.id)==='ready');
   const rest=pending.length?pending:!['','present','ready'].includes(filter.value)?eligible:[];
-  q('[data-part=feedback]').textContent=(status==='ok'?'✓ ':status==='bad'?'✕ ':'✎ ')+statuses[status]+' · '+x.name;
+  const feedbackLabel=(status==='ok'?'✓ ':status==='bad'?'✕ ':'✎ ')+statuses[status]+' · '+x.name;
+  q('[data-part=feedback]').textContent=feedbackLabel;
+  if(filter.value==='ready'&&!search.value.trim()&&!hasReady(avatar.value)){
+   const nextPerson=nextPending(avatar.value,false);
+   if(nextPerson){
+    avatar.value=nextPerson;pose='left';
+    q('[data-part=feedback]').textContent=feedbackLabel+' · Personnage suivant';
+    refresh(undefined,'Personnage suivant');
+    return;
+   }
+  }
   const current=catalogue.indexOf(x),following=rest.find(row=>catalogue.indexOf(row)>current),next=following||rest[0];
   pose='left';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
 
  }
  q('[data-undo]').onclick=()=>{
   if(!undo)return;
-  const {key,prev,id,avatar:person}=undo;
+  const {key,prev,id,avatar:person,filter:previousFilter,search:previousSearch}=undo;
   if(!saveEntry(key,prev?.status||'ready',prev?.note||''))return;
-  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='left';if(!rows.some(x=>x.id===id)){filter.value='';search.value='';}refresh(id);
+  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='left';filter.value=previousFilter;search.value=previousSearch;refresh(id);
  };
  function fixDialog(x,v){
   if(panel.querySelector('.img-fix-comment'))return;
@@ -542,7 +575,7 @@ export function mount(panel){
   const active=!!(filter.value||search.value.trim());
   q('.img-review-active-filter').hidden=!(active||loopNotice);
   q('[data-clear-filters]').hidden=!active;
-  q('[data-part=visible-count]').textContent=loopNotice?'↻ '+loopNotice:rows.length+' résultat'+(rows.length===1?'':'s');
+  q('[data-part=visible-count]').textContent=loopNotice?(loopNotice==='Personnage suivant'?loopNotice:'↻ '+loopNotice):rows.length+' résultat'+(rows.length===1?'':'s');
   stepBack.disabled=stepForward.disabled=index<0||rows.length<2;
   const atFirst=index===0&&rows.length>1,atLast=index===rows.length-1&&rows.length>1;
   stepBack.textContent=atFirst?'← Dernière':'← Précédent';
@@ -550,7 +583,7 @@ export function mount(panel){
   stepForward.textContent=atLast?'Retour au début ↻':'Suivant →';
   stepForward.setAttribute('aria-label',atLast?'Revenir au premier exercice de la liste':'Exercice suivant');
   detail.replaceChildren();
-  if(!x){const empty=document.createElement('p');empty.className='img-review-empty muted';empty.textContent=filter.value==='ready'&&!search.value.trim()?'Aucune image à vérifier pour ce personnage.':'Aucun exercice ne correspond à ces filtres.';detail.append(empty);return;}
+  if(!x){const empty=document.createElement('p');empty.className='img-review-empty muted';empty.textContent=filter.value==='ready'&&!search.value.trim()?(nextPending()?'Aucune image à vérifier pour ce personnage.':'Toutes les images disponibles ont reçu un avis.'):'Aucun exercice ne correspond à ces filtres.';detail.append(empty);return;}
   const heading=document.createElement('h3');heading.textContent=x.name;heading.title=x.name;
   const progress=document.createElement('small');progress.className='muted';progress.dataset.action=state(x.id);progress.textContent=statuses[state(x.id)]||statuses.ready;
   const position=document.createElement('small');position.className='img-review-position';position.dataset.part='position';
@@ -616,6 +649,7 @@ export function mount(panel){
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  refresh(resume?.id||'press');queueSync(0);
  return {open(selection={}){
+  if(selection.next){openPending();return}
   if(!roster.some(([key])=>key===selection.avatar))return;
   avatar.value=selection.avatar;filter.value=[...filter.options].some(o=>o.value===selection.filter)?selection.filter:'';
   search.value='';pose='left';refresh(selection.id);
