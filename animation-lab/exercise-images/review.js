@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:bike':{"file":"amethyst-h-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis, deux positions opposées du pédalage."},
+ 'amethyst-h:ergrow':{"file":"amethyst-h-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds sanglés, siège mobile et poignée reliée au volant."},
+ 'amethyst-h:legext':{"file":"amethyst-h-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des genoux, même rouleau devant les tibias, siège fixe."},
+ 'amethyst-h:assistdip':{"file":"amethyst-h-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés : poignées parallèles et coussin au milieu sous les genoux."},
+ 'amethyst-h:barbench':{"file":"amethyst-h-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché libre : les deux montants, leurs crochets et le banc restent alignés."},
+ 'amethyst-h:smithbench':{"file":"amethyst-h-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : mêmes butées fixes visibles en haut et en bas."},
  'amethyst-h:press':{"file":"amethyst-h-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chest press : assise, appuis et pivots fixes, poignées poussées vers l’avant."},
  'amethyst-h:lat':{"file":"amethyst-h-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : même barre reliée à la poulie, de la position haute à la poitrine."},
  'amethyst-h:row':{"file":"amethyst-h-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis : poitrine soutenue, poignée ramenée aux côtes."},
