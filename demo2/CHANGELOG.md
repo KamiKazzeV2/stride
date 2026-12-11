@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.16
+- Dans Objectifs, prépare une séance ponctuelle avec son propre objectif, son intensité et ses restrictions. À l’accueil, choisis la durée et lance-la avec « C’est parti ».
+- La séance ponctuelle a sa propre transformation à 100 % et une entrée identifiée dans le Journal. « Revenir à mon programme » restaure la carte habituelle, sans avancer le programme.
+
 ## V1.0.15
 - En paysage, l’accueil répartit la carte de progression et le programme sur deux colonnes alignées, sans bord dur sur l’image ni défilement superflu. La barre de navigation reste visible.
 - En séance, les photos et silhouettes sont plus grandes et alignées. Le défilement Avant / Après reste dans le cadre central, les silhouettes restent fixes et le bilan de séance tient à l’écran sans défilement.

@@ -583,3 +583,15 @@ html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
  #goaldialog label:has(input[type=checkbox]){min-height:32px}
  #goaldialog input[type=checkbox]{display:inline-block;width:20px!important;height:20px;min-height:0;margin:0 6px 0 0!important;vertical-align:middle}
 }
+
+/* Séance ponctuelle : mêmes commandes que la séance du programme. */
+.stride-once-check{display:flex;align-items:center;gap:.45rem}
+.stride-once-check input[type=checkbox]{inline-size:1.15rem;block-size:1.15rem;min-block-size:0;flex:none}
+.stride-once-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.stride-once-badge{align-self:flex-start;border:1px solid currentColor;border-radius:.5rem;padding:.1rem .35rem;font-size:.73rem}
+.stride-once-program>span{display:grid;gap:.28rem}
+.stride-once-entry{margin-block:.35rem .7rem}
+@media (orientation:landscape) and (max-height:520px){
+ #strideOnceDialog{max-block-size:calc(100dvh - 16px);min-inline-size:min(570px,90vw);overflow:auto}
+ #strideOnceDialog .stride-once-actions{position:sticky;bottom:0;background:inherit;padding-block:.3rem}
+}
