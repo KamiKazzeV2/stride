@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:calf':{"file":"amethyst-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : l’avant des pieds reste sur la plateforme lorsque les talons montent."},
+ 'amethyst-h:stepup':{"file":"amethyst-h-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche, montée contrôlée et arrivée debout."},
+ 'amethyst-h:adduct':{"file":"amethyst-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : les cuisses rapprochent les coussins placés à l’intérieur."},
+ 'amethyst-h:trxpress':{"file":"amethyst-h-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes sangles et mêmes appuis pendant la flexion des coudes."},
+ 'amethyst-h:standingham':{"file":"amethyst-h-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : jambe d’appui stable, le rouleau suit l’autre cheville."},
+ 'amethyst-h:pal':{"file":"amethyst-h-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : pression devant le buste sans rotation, câble à hauteur de poitrine."},
+ 'amethyst-h:cablekick':{"file":"amethyst-h-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse : sangle fixée et pied d’appui stable."},
  'amethyst-h:curl':{"file":"amethyst-h-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl biceps à la machine : bras appuyés, pieds stables, même levier à poignée."},
  'amethyst-h:lowrow':{"file":"amethyst-h-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal à la poulie basse : pieds sur la plateforme et câble relié à la poignée."},
  'amethyst-h:facepull':{"file":"amethyst-h-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : les deux extrémités de la corde arrivent de chaque côté du visage."},
