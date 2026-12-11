@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:leg':{"file":"amethyst-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse inclinée, mêmes appuis de pieds et dos soutenu."},
+ 'amethyst-f:row':{"file":"amethyst-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis, poitrine soutenue et poignée vers les côtes."},
+ 'amethyst-f:lat':{"file":"amethyst-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à la machine, cuisses sous le coussin et barre devant."},
+ 'amethyst-f:rdl':{"file":"amethyst-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain, déplacement des hanches et barre proche des jambes."},
+ 'amethyst-f:assistdip':{"file":"amethyst-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés, barres parallèles et plateforme sous les genoux."},
  'emerald-f:reverse-lunge':{"file":"emerald-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : une jambe recule tandis que le pied avant reste à plat."},
  'emerald-f:split-squat':{"file":"emerald-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat."},
  'emerald-f:cableone':{"file":"emerald-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras, colonne et câble visibles en entier."},
