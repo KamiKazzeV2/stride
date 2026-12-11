@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:mobilityHip':{"file":"emerald-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Balancier de hanche, main sur le montant et pied d’appui fixe."},
+ 'emerald-f:strideBalance':{"file":"emerald-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre sur une jambe, genou haut et bras ouverts."},
+ 'emerald-f:strideCircuit-3':{"file":"emerald-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur, réceptions alternées et silhouette entière."},
+ 'emerald-f:strideCoord-2':{"file":"emerald-f-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas de côté sans saut, pieds joints, bras ouverts puis levés en V."},
+ 'emerald-f:ropewaves':{"file":"emerald-f-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Deux brins attachés au même anneau et appuis fixes."},
+ 'emerald-f:strideRope':{"file":"emerald-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde entière et passage sous les deux pieds."},
  'emerald-f:cablebartri':{"file":"emerald-f-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la barre à la poulie haute, coudes près du buste."},
  'emerald-f:triext':{"file":"emerald-f-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps assise, mêmes poignées et coudes en appui."},
  'emerald-f:cablekick':{"file":"emerald-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse, sangle de cheville visible."},
