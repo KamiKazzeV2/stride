@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.13",
+  "currentVersion": "1.0.14",
   "entries": [
+    {
+      "version": "1.0.14",
+      "displayVersion": "1.0.14",
+      "summary": [
+        "Le cadre Répétitions cibles garde le nombre en grand et affiche « par côté » en petit dessous quand nécessaire. Les objectifs de séance ne changent pas."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.13",
       "displayVersion": "1.0.13",

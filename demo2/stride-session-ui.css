@@ -315,3 +315,10 @@ body.training .routevisual .stride-zone-indicator{display:block;text-align:cente
 :is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame,
 :is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame *,
 #strideLargeViewer .slv-stage,#strideLargeViewer .slv-stage *{-webkit-touch-callout:none;user-select:none}
+
+/* Keep the prescription legible inside its tile at every phone width. */
+body.training .stride-target-box.stride-rep-target{text-align:center;gap:2px}
+body.training .stride-rep-target>small,body.training .stride-rep-target strong,body.training .stride-rep-target .stride-rep-unit{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.training .stride-rep-target .stride-rep-unit{display:block;color:var(--stride-muted,#a1b0aa);font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:650}
+body.training .stride-rep-target strong.stride-rep-fallback{font-size:clamp(15px,4vw,25px)}
+body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;max-width:100%;gap:1px}

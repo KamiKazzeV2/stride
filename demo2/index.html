@@ -1876,7 +1876,10 @@ function strideAdjustSets(delta,approval=null){
 }
 function strideLargeTargets(a,k){
  const adjustable=!strideJunior()&&!!a.prescription?.[k];
- return '<div class="stride-target-grid"><div class="stride-target-box"><small>SÉRIE</small><div class="stride-target-count">'+(adjustable?'<button type="button" aria-label="Retirer une série" onclick="strideAdjustSets(-1)">−</button>':'')+'<strong>'+(a.s+1)+'<span> / '+exerciseDose(k).sets+'</span></strong>'+(adjustable?'<button type="button" aria-label="Ajouter une série" onclick="strideAdjustSets(1)">+</button>':'')+'</div></div><div class="stride-target-box"><small>RÉPÉTITIONS CIBLES</small><strong>'+esc(repTarget(k))+'</strong></div></div>';
+ const target=String(repTarget(k)).trim();
+ const parts=target.match(/^(\d+(?:\s*[–—-]\s*\d+)?)(?:\s+(.+))?$/u);
+ const repContent=parts?'<strong class="stride-rep-number">'+esc(parts[1])+'</strong>'+(parts[2]?'<span class="stride-rep-unit">'+esc(parts[2])+'</span>':''):'<strong class="stride-rep-fallback">'+esc(target)+'</strong>';
+ return '<div class="stride-target-grid"><div class="stride-target-box"><small>SÉRIE</small><div class="stride-target-count">'+(adjustable?'<button type="button" aria-label="Retirer une série" onclick="strideAdjustSets(-1)">−</button>':'')+'<strong>'+(a.s+1)+'<span> / '+exerciseDose(k).sets+'</span></strong>'+(adjustable?'<button type="button" aria-label="Ajouter une série" onclick="strideAdjustSets(1)">+</button>':'')+'</div></div><div class="stride-target-box stride-rep-target"><small>RÉPÉTITIONS CIBLES</small><span class="stride-rep-value">'+repContent+'</span></div></div>';
 }
 function strideSeriesControls(){return strideJunior()||!d.active?.prescription?.[d.active.plan[d.active.i]]?'':'<div class="stride-series-adjust"><button type="button" aria-label="Retirer une série" onclick="strideAdjustSets(-1)">−</button><small>Adapter les séries</small><button type="button" aria-label="Ajouter une série" onclick="strideAdjustSets(1)">+</button></div>'}
 
