@@ -6,6 +6,15 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'sapphire-f:bird':{"file":"sapphire-f-bird-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:cablecrunch':{"file":"sapphire-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:cableone':{"file":"sapphire-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:dead':{"file":"sapphire-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:lat':{"file":"sapphire-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:sandbaglift':{"file":"sapphire-f-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:strideBalance':{"file":"sapphire-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:strideCorePlay-2':{"file":"sapphire-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:strideDance':{"file":"sapphire-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:adduct':{"file":"sapphire-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:barpullover':{"file":"sapphire-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:belt':{"file":"sapphire-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
