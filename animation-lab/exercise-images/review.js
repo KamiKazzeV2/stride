@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:dblateral':{"file":"amethyst-f-dblateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales debout : mêmes appuis, bras le long du corps puis levés sur les côtés."},
+ 'amethyst-f:hammercurl':{"file":"amethyst-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même paire d’haltères et même placement de pieds."},
+ 'amethyst-f:kbdead':{"file":"amethyst-f-kbdead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre kettlebell : même appui au sol, la charge monte en même temps que le redressement."},
+ 'amethyst-f:wallpress':{"file":"amethyst-f-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée au ballon : ballon à hauteur de poitrine puis au-dessus de la tête, pieds immobiles."},
  'amethyst-f:kbgoblet':{"file":"amethyst-f-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell tenue devant la poitrine, pieds fixes, debout puis flexion."},
  'amethyst-f:dbrow':{"file":"amethyst-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : même banc et mêmes appuis, bras tendu puis coude tiré vers les côtes."},
  'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
