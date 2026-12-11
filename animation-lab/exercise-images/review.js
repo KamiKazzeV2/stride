@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:rear':{"file":"emerald-f-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté inversé à la machine, assise et appuis fixes."},
+ 'emerald-f:assistpull':{"file":"emerald-f-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée, mains fixes et plateforme solidaire des genoux."},
+ 'emerald-f:sledpush':{"file":"emerald-f-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée du traîneau, mains fixes et appuis alternés."},
+ 'emerald-f:cablefly':{"file":"emerald-f-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté à la poulie haute, deux poignées et appuis stables."},
+ 'emerald-f:preacher':{"file":"emerald-f-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl au pupitre, barre EZ et coudes en appui."},
+ 'emerald-f:kbdead':{"file":"emerald-f-kbdead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre kettlebell, charnière de hanches et appuis fixes."},
  'emerald-f:ham':{"file":"emerald-f-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : coussin fixe sur les cuisses, rouleau mobile derrière les chevilles."},
  'emerald-f:dbpress':{"file":"emerald-f-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé haltères : même banc, pieds fixes, haltères remontés au-dessus des pectoraux."},
  'emerald-f:kick':{"file":"emerald-f-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Kickback machine : pied d’appui fixe, jambe mobile en arrière sur le rouleau."},
