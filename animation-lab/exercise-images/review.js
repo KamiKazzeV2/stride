@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:reverse-lunge':{"file":"amethyst-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste au même endroit et l’autre recule."},
+ 'amethyst-h:cableone':{"file":"amethyst-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras à la poulie : tour complète et mêmes appuis, poignée ramenée à la taille."},
+ 'amethyst-h:bird':{"file":"amethyst-h-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis d’une main et du genou opposé pendant l’allongement."},
+ 'amethyst-h:strideCorePlay-2':{"file":"amethyst-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : bras et jambe opposés s’allongent, appuis visibles."},
+ 'amethyst-h:sandbaglift':{"file":"amethyst-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même charge, pieds appuyés et prise à deux mains."},
+ 'amethyst-h:strideCircuit-3':{"file":"amethyst-h-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur : alternance gauche/droite, pieds et mains visibles."},
+ 'amethyst-h:strideAgility':{"file":"amethyst-h-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral : trois positions de bras et mêmes repères de sol."},
  'amethyst-h:highrow':{"file":"amethyst-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut à leviers : même siège et mêmes axes, leviers ramenés vers le buste."},
  'amethyst-h:lyingham':{"file":"amethyst-h-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl allongé : bassin sur le banc, le rouleau accompagne les chevilles."},
  'amethyst-h:cablefly':{"file":"amethyst-h-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés à la poulie : les deux câbles partent des poulies hautes et restent visibles."},
