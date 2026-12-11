@@ -518,3 +518,20 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
   padding-top:max(var(--stride-portrait-status-floor),env(safe-area-inset-top,0px))!important;
  }
 }
+
+/* Align the two dashboard columns as a single composition in landscape. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body[data-page=home] #app>.routehome{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-page=home] .routehome .routegreeting{
+  grid-column:1/-1;grid-row:2;display:flex;flex-direction:row-reverse;justify-content:space-between;
+  align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0;
+ }
+ body[data-page=home] .routehome>.stridepower{grid-row:3/7;justify-self:stretch}
+ body[data-page=home] .routehome:not(:has(>.stride-duration-preview:not(:empty)))>.stridepower{grid-row:3/6}
+ body[data-page=home] .routehome>.routeprogram{grid-row:3}
+ body[data-page=home] .routehome>.routequick{grid-row:4}
+ body[data-page=home] .routehome>.routelaunch{grid-row:5}
+ body[data-page=home] .routehome>.stride-duration-preview{grid-row:6}
+ body[data-page=home] .routehome>.stride-duration-preview:empty{display:none}
+ body[data-page=home] .routehome>button:last-child:not(.routeprogram){grid-row:7}
+}

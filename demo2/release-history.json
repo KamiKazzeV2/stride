@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.20",
+  "currentVersion": "1.0.21",
   "entries": [
+    {
+      "version": "1.0.21",
+      "displayVersion": "1.0.21",
+      "summary": [
+        "En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.20",
       "displayVersion": "1.0.20",
