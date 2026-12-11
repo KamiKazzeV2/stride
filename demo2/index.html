@@ -513,7 +513,6 @@ function strideOnceDialog(){
  '<label>Intensité<select id="onceEffort"><option value="normal">Habituelle</option><option value="easy" '+(q.easy?'selected':'')+'>Douce</option></select></label>'+
  check('onceNoArm','Sans appui ni charge sur les bras',q.noArm)+
  check('onceNoJump','Sans sauts ni impacts',q.noJump)+
- check('onceStop','J’ai une consigne de ne pas faire de sport',false)+
  '<label>Précisions pour le coach<textarea id="onceNotes" rows="2" maxlength="220" placeholder="Ex. : bas du corps tranquille, sans sauts">'+esc(q.notes||'')+'</textarea></label>'+
  (strideJunior()?'':'<button type="button" id="onceAI" onclick="strideInterpretOnce()">Analyser avec le coach IA</button>')+
  '<p id="onceStatus" role="status" hidden></p>'+
@@ -524,7 +523,7 @@ function strideOnceDialog(){
  document.body.appendChild(dlg);dlg.showModal();
 }
 function strideOnceRead(t,q,applyGoal=false){
- if(/\b(?:pas (?:de |d |du )?(?:sport|entrainement|effort)|(?:sport|entrainement) interdit|ne pas (?:faire|reprendre)|repos (?:strict|complet)|(?:contre indication|interdiction) (?:au |de )?(?:sport|effort))\b/.test(t))return 'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.';
+ if(/\b(?:pas (?:de |d |du )?(?:sport|entrainement|effort)|(?:sport|entrainement) interdit|(?:ne )?pas (?:faire|reprendre|pratiquer) (?:de |d |du |le |l )?(?:sport|entrainement|effort)|repos (?:strict|complet)|(?:contre indication|interdiction) (?:au |de )?(?:sport|effort))\b/.test(t))return 'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.';
  if(/\b(?:douleur thoracique|malaise|essoufflement inhabituel)\b/.test(t))return 'Ne lance pas de séance avec ces symptômes. Demande un avis médical.';
  if(t){
   if(applyGoal){
@@ -550,14 +549,14 @@ async function strideInterpretOnce(){
  const dlg=document.getElementById('strideOnceDialog');if(!dlg||strideJunior())return;
  const find=id=>dlg.querySelector('#'+id),field=find('onceNotes'),status=find('onceStatus'),button=find('onceAI'),owner=profiles.current;
  if(!button||button.disabled)return;
- const text=field.value.trim(),fields=['onceFocus','onceEffort','onceNoArm','onceNoJump','onceStop'].map(find);
+ const text=field.value.trim(),fields=['onceFocus','onceEffort','onceNoArm','onceNoJump'].map(find);
  const initial=()=>fields.map(el=>el.type==='checkbox'?el.checked:el.value).join('|'), before=initial();
  const current=()=>dlg.isConnected&&profiles.current===owner&&field.value.trim()===text&&before===initial();
  const set=msg=>{if(current()){status.hidden=false;status.textContent=msg;}};
  if(!text){set('Décris ta séance, par exemple « travailler les jambes tranquillement, sans sauts ».');return;}
  const q={focus:'',easy:find('onceEffort').value==='easy',noArm:find('onceNoArm').checked,noJump:find('onceNoJump').checked};
  const plain=strideOncePlain(text);
- const blocked=find('onceStop').checked?'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.':strideOnceRead(plain,q,true);
+ const blocked=strideOnceRead(plain,q,true);
  if(blocked){set(blocked);return;}
  if(strideGoalRequiresReview(text)){
   set('Le coach ne déduit pas de restriction à partir d’une situation de santé. Indique uniquement ce que tu veux travailler et les mouvements à éviter que tu connais.');
@@ -586,7 +585,7 @@ function strideSaveOnce(){
  const dlg=document.getElementById('strideOnceDialog');if(!dlg||d.active||d.program?.trial)return;
  const field=id=>dlg.querySelector('#'+id), notes=field('onceNotes').value.trim().slice(0,220);
  const q={id:'once-'+Date.now(),focus:field('onceFocus').value,easy:field('onceEffort').value==='easy',noArm:field('onceNoArm').checked,noJump:field('onceNoJump').checked,notes};
- const msg=field('onceStop').checked?'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.':strideOnceRead(strideOncePlain(notes),q,dlg.dataset.onceFocusEdited!=='yes');
+ const msg=strideOnceRead(strideOncePlain(notes),q,dlg.dataset.onceFocusEdited!=='yes');
  if(msg){field('onceStatus').hidden=false;field('onceStatus').textContent=msg;return;}
  q.duration=d.strideOnce?.duration||d.lastDuration||((strideAtHome()||strideJunior())?strideDefaultDuration():60);
  d.strideOnce=q;dlg.remove();save();show('home');
