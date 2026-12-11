@@ -5,7 +5,7 @@
       "version": "1.0.21",
       "displayVersion": "1.0.21",
       "summary": [
-        "En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut. En portrait, la marge au-dessus de l’en-tête ne s’ajoute pas à un espace déjà réservé par l’iPhone."
+        "En paysage, le titre est commun aux deux colonnes : la carte de progression s’aligne avec le programme et les boutons. L’image de la carte remplit toute la hauteur sans bord visible en haut. En portrait, la marge au-dessus de l’en-tête ne s’ajoute pas à un espace déjà réservé par l’iPhone. En paysage, les écrans Profil, Salles et Objectifs gardent les actions principales visibles et une seule zone de défilement pour les listes longues. La rotation ne redimensionne plus automatiquement le texte."
       ],
       "date": "2026-12-11"
     },

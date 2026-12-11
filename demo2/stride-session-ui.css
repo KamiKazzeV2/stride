@@ -535,3 +535,51 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
  body[data-page=home] .routehome>.stride-duration-preview:empty{display:none}
  body[data-page=home] .routehome>button:last-child:not(.routeprogram){grid-row:7}
 }
+
+/* Use authored font sizes on rotation, without disabling pinch zoom. */
+html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+.stride-secondary-body,.stride-secondary-footer{display:contents}
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ html body dialog:is(#profilepicker,#createprofile,#goaldialog,#dashsettings,#inventorydialog,#gymCreateDialog,#strideGymManage,#strideConfirmGym,#strideEquipmentDialog)[open]{
+  position:fixed;inset:0;margin:auto!important;
+  width:min(calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))),1000px)!important;
+  max-width:none!important;height:auto;max-height:calc(100dvh - max(6px,env(safe-area-inset-bottom)) - 6px)!important;
+  display:flex!important;flex-direction:column;justify-content:flex-start;gap:4px;
+  padding:8px 12px!important;overflow:hidden!important;box-sizing:border-box;
+ }
+ dialog[data-stride-secondary-watching]>h2{
+  margin:0!important;font-size:clamp(18px,3vw,24px)!important;line-height:1.13;
+  flex:0 0 auto;overflow-wrap:anywhere;outline:none;
+ }
+ dialog[data-stride-secondary-watching]>.stride-secondary-body{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
+  flex:1 1 auto;min-height:0;gap:5px 10px;overflow:auto;overscroll-behavior:contain;
+  padding:1px 3px 4px 1px;scroll-padding-block:5px;
+ }
+ .stride-secondary-body>*{grid-column:1/-1;min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .stride-secondary-body>:is(label,button){grid-column:auto}
+ .stride-secondary-body :is(p,small,label,legend,summary){margin:0!important;font-size:13px;line-height:1.22}
+ .stride-secondary-body label{display:grid;gap:3px;min-width:0}
+ .stride-secondary-body :is(input:not([type=checkbox],[type=radio]),select,textarea){
+  width:100%!important;min-width:0;max-width:100%;min-height:44px;
+  margin:2px 0!important;padding:5px 8px!important;font-size:16px!important;
+ }
+ .stride-secondary-body :is(input[type=checkbox],input[type=radio]){
+  display:inline-block;width:19px!important;height:19px;min-height:0;margin:0 4px 0 0!important;vertical-align:middle;
+ }
+ .stride-secondary-body fieldset{margin:0;min-width:0;padding:5px 8px}
+ .stride-secondary-body fieldset label:has(input:is([type=checkbox],[type=radio])){display:block!important;padding:4px 0}
+ .stride-secondary-body button,.stride-secondary-footer button{min-height:44px;margin:0!important;padding:4px 7px!important;font-size:14px!important;line-height:1.13;white-space:normal}
+ .stride-secondary-footer{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:0 0 auto;padding-top:4px}
+ #goaldialog .stride-secondary-body>:is(#goaltext,#aibutton),#goaldialog .stride-secondary-body>label:has(#focus,#secondaryPicker){grid-column:1/-1}
+ #goaldialog #goaltext{height:clamp(62px,22dvh,100px)}
+ #inventorydialog .stride-secondary-body>div{max-height:none!important;overflow:visible!important}
+ #inventorydialog .stride-secondary-body>div>div{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:5px 10px;padding-block:2px!important}
+ #inventorydialog .stride-secondary-body>div>div>b{min-width:0;font-size:14px;overflow-wrap:anywhere}
+ :is(#createprofile,#profilepicker) .stride-secondary-body>.profileavatar{width:48px;height:48px;margin:0 auto}
+}
+@media (orientation:portrait){
+ body:not(.training) dialog[data-stride-secondary-watching]>.stride-secondary-footer>button:last-child{margin-top:auto}
+ #goaldialog label:has(input[type=checkbox]){min-height:32px}
+ #goaldialog input[type=checkbox]{display:inline-block;width:20px!important;height:20px;min-height:0;margin:0 6px 0 0!important;vertical-align:middle}
+}

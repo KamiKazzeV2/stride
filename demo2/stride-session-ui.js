@@ -236,10 +236,41 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
 // Keep Safari's programmatic focus from leaving a ring after touch; Tab restores it.
 document.addEventListener('pointerdown',()=>{document.documentElement.dataset.strideInput='pointer'},{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.dataset.strideInput='keyboard'},{capture:true});
+// Lay out the existing controls without duplicating them or resetting field values.
+function strideInstallSecondaryDialogs(){
+ const selector=':is(#profilepicker,#createprofile,#goaldialog,#dashsettings,#inventorydialog,#gymCreateDialog,#strideGymManage,#strideConfirmGym,#strideEquipmentDialog)';
+ const watch=dialog=>{
+  if(!dialog.matches?.(selector)||dialog.dataset.strideSecondaryWatching)return;
+  dialog.dataset.strideSecondaryWatching='true';
+  const fit=()=>{
+   if(!dialog.isConnected||!dialog.open||dialog.querySelector(':scope > .stride-secondary-body'))return;
+   const title=dialog.querySelector(':scope > h2');if(!title)return;
+   const children=[...dialog.children],footer=document.createElement('div'),form=document.createElement('div');
+   form.className='stride-secondary-body';footer.className='stride-secondary-footer';
+   const last=children.at(-1),first=children.at(-2);
+   if(last?.matches('button'))footer.prepend(last);
+   if(first?.matches('button.primary,button[onclick^="save"]')&&dialog.id!=='inventorydialog')footer.prepend(first);
+   const intro=children[0]!==title&&children[0]?.matches('small')?children[0]:null;
+   for(const node of children)if(node!==title&&node!==intro&&node.parentNode===dialog)form.append(node);
+   dialog.append(form);if(footer.childElementCount)dialog.append(footer);
+   if(matchMedia('(orientation:landscape) and (min-width:550px) and (max-height:540px)').matches&&document.activeElement?.tagName!=='TEXTAREA'){
+    title.tabIndex=-1;title.focus({preventScroll:true});form.scrollTop=0;dialog.scrollTop=0;
+   }
+  };
+  new MutationObserver(fit).observe(dialog,{childList:true,attributes:true,attributeFilter:['open']});
+  fit();
+ };
+ const start=()=>{
+  new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(watch))).observe(document.body,{childList:true});
+  document.querySelectorAll(selector).forEach(watch);
+ };
+ start();
+}
 function strideInstallExerciseGallery(){
  // Supersede the legacy scroll-snap modal without altering the versioned illustration catalogue.
  window.strideLargeCarouselV1=true;
  strideBindPoseLoop();
+ strideInstallSecondaryDialogs();
  if(window.STRIDE_DEMO_EXERCISE_ATLAS){
   const legacyEntry=strideMannequinEntry,legacyCard=strideMediaCard,legacyThumb=strideMediaThumb;
   strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||legacyEntry(k);
