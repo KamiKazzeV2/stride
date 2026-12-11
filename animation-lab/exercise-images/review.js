@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:sandbaglift':{"file":"emerald-f-sandbaglift-r1.webp","rev":1,"width":1280,"height":640,"columns":2,"note":"Même sac lesté et mêmes appuis de la prise au redressement."},
+ 'emerald-f:cablepress':{"file":"emerald-f-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée à deux poulies distinctes, appuis inchangés."},
+ 'emerald-f:hack':{"file":"emerald-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chariot incliné, pieds sur le même plateau et dos en appui."},
+ 'emerald-f:smithsquat':{"file":"emerald-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la barre guidée, pieds fixes et barre le long des rails."},
+ 'emerald-f:farmcarry':{"file":"emerald-f-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche avec deux haltères, même prise et buste stable."},
+ 'emerald-f:cablelatbar':{"file":"emerald-f-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même barre, câble haut et appuis fixes."},
  'emerald-f:cableezcurl':{"file":"emerald-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la poulie basse avec barre EZ, coudes près du buste."},
  'emerald-f:straightpull':{"file":"emerald-f-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus, barre entre les mains et même appui au sol."},
  'emerald-f:cablelat':{"file":"emerald-f-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale unilatérale, poignée et câble unique."},
