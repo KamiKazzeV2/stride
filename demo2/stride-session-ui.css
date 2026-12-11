@@ -326,7 +326,7 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
 /* Landscape: the photo and the two fixed silhouettes share one visual height. */
 @media (orientation:landscape) and (min-width:550px) and (max-height:540px){
  body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media{
-  --stride-land-pose:min(36dvh,var(--stride-fit-frame,180px),43cqw);
+  --stride-land-pose:min(50dvh,var(--stride-fit-frame,212px),50cqw);
   container-type:inline-size;
  }
  body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media>.stride-mannequin-track{
@@ -336,7 +336,7 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
   height:var(--stride-land-pose)!important;max-height:none!important;
  }
  body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-fixed{
-  width:min(100%,calc(var(--stride-land-pose) * 1.82 + clamp(24px,6vw,52px)));
+  width:min(100%,calc(var(--stride-land-pose) * 1.82 + clamp(16px,3vw,30px)));
  }
  body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-side{
   width:calc(100cqh * .41)!important;height:calc(100cqh + 28px)!important;
@@ -380,4 +380,28 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
  #feedbackdialog .stride-feedback-actions button{
   height:auto;min-width:0;min-height:44px;margin:0!important;padding:4px 7px!important;font-size:clamp(12px,2.1vw,16px)!important;line-height:1.15;white-space:normal;
  }
+}
+
+
+/* Lift the artwork in landscape and use the free width alongside progress. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media){
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-areas:"head head" "progress remaining" "visual controls" "instruction controls";
+  grid-template-rows:auto auto auto auto;align-content:start;
+ }
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media)>.routeprogress,
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media)>.stride-remaining{align-self:center}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,1fr);
+  grid-template-areas:"category help" "title help";grid-auto-rows:auto;align-items:center;gap:0 6px;
+ }
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>small{grid-area:category}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>h2{grid-area:title;overflow-wrap:anywhere}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>.routehelp{grid-area:help;gap:4px}
+ body.training .routework:has(.stride-bike-pilot-media) .routeinstruction .routehelp button{font-size:.72rem;padding:3px 4px;white-space:nowrap}
+ body.training .routework:has(.stride-bike-pilot-media) .routeinstruction>:is(.coach-inline-note,.stride-busy-return){grid-column:1/-1}
+ body.training .routeconsole .stride-rep-target>small{flex:1 1 auto;min-width:0}
+ body.training .routeconsole .stride-rep-number{white-space:nowrap;overflow-wrap:normal}
+ body.training .routeconsole .stride-rep-value{flex:0 0 auto;min-width:max-content}
 }
