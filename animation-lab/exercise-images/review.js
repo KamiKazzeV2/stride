@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:reverse-lunge':{"file":"amethyst-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : reculer un pied, garder le pied avant en appui."},
+ 'amethyst-f:strideCoord-2':{"file":"amethyst-f-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral sans matériel, d’abord bras à l’horizontale puis en V."},
+ 'amethyst-f:strideAgility':{"file":"amethyst-f-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral de l’autre côté, pied décalé dans les deux dernières positions."},
+ 'amethyst-f:strideBalance':{"file":"amethyst-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre : un genou levé, le pied d’appui au sol."},
+ 'amethyst-f:cablecurl':{"file":"amethyst-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl d’un bras : poignée simple reliée à la poulie basse."},
+ 'amethyst-f:straightpull':{"file":"amethyst-f-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras presque tendus, barre entre le haut de la poitrine et les cuisses."},
+ 'amethyst-f:cableone':{"file":"amethyst-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : on garde la fente d’appui et on ramène le coude vers la hanche."},
+ 'amethyst-f:assistpull':{"file":"amethyst-f-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : mains fixes, genoux en appui sur la plate-forme qui coulisse."},
  'amethyst-f:crunch':{"file":"amethyst-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch assis : on garde l’appui sous les pieds et on enroule le buste."},
  'amethyst-f:cablebartri':{"file":"amethyst-f-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la barre courte, à la poulie haute."},
  'amethyst-f:cableflylow':{"file":"amethyst-f-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies basses : les poignées montent et se rapprochent devant la poitrine."},
