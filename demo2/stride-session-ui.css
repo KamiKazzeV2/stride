@@ -506,3 +506,15 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
   height:min(300px,calc(100dvh - 162px - var(--stride-landscape-top) - env(safe-area-inset-bottom,0px)))!important;
  }
 }
+
+/* The installed iPhone app may briefly retain the landscape top inset
+   when turning back upright. Reserve space for its visible status bar. */
+@media (orientation:portrait){
+ html[data-stride-ios-portrait-bar]{--stride-portrait-status-floor:20px}
+ html[data-stride-ios-portrait-bar=tall]{--stride-portrait-status-floor:47px}
+ html[data-stride-ios-portrait-bar] body[data-page],
+ html[data-stride-ios-portrait-bar] body.training dialog[open]:not(.stride-quick-modal),
+ html[data-stride-ios-portrait-bar] body :is(#strideLargeViewer,#strideBikePilotZones,#machineviewer,#feedbackdialog)[open]{
+  padding-top:max(var(--stride-portrait-status-floor),env(safe-area-inset-top,0px))!important;
+ }
+}
