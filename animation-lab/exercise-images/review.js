@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:curl':{"file":"amethyst-h-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl biceps à la machine : bras appuyés, pieds stables, même levier à poignée."},
+ 'amethyst-h:lowrow':{"file":"amethyst-h-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal à la poulie basse : pieds sur la plateforme et câble relié à la poignée."},
+ 'amethyst-h:facepull':{"file":"amethyst-h-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : les deux extrémités de la corde arrivent de chaque côté du visage."},
+ 'amethyst-h:ergellip':{"file":"amethyst-h-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Elliptique : les pieds suivent les pédales et les mains restent sur les poignées mobiles."},
+ 'amethyst-h:trxrow':{"file":"amethyst-h-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage en suspension : sangles tendues, pieds fixes et corps gainé."},
+ 'amethyst-h:cardio-2':{"file":"amethyst-h-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Elliptique cardio : même geste, suivi de revue indépendant."},
  'amethyst-h:pullover':{"file":"amethyst-h-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la machine : mêmes montants, pieds au sol, poignée guidée jusqu’au buste."},
  'amethyst-h:incline':{"file":"amethyst-h-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à leviers : même siège et même axe de rotation, appuis conservés."},
  'amethyst-h:dbpress':{"file":"amethyst-h-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché aux haltères : même banc et deux charges identiques dans les deux poses."},
