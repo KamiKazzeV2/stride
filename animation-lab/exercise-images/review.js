@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:farmcarry':{"file":"amethyst-h-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : mêmes haltères, épaules stables et pas contrôlé."},
+ 'amethyst-h:sideplank':{"file":"amethyst-h-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Planche latérale : l’avant-bras et les pieds restent en appui quand le bassin monte."},
+ 'amethyst-h:barpullover':{"file":"amethyst-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre EZ : même banc, pieds au sol et tête soutenue."},
+ 'amethyst-h:abduct':{"file":"amethyst-h-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction assise : le siège reste fixe, les cuisses repoussent les coussins vers l’extérieur."},
+ 'amethyst-h:hack':{"file":"amethyst-h-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : les pieds restent sur la plateforme, seul le chariot coulisse sur les rails."},
  'amethyst-h:rdl':{"file":"amethyst-h-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre roumain : charnière de hanches, dos et appuis stables."},
  'amethyst-h:smithsquat':{"file":"amethyst-h-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : les rails, butées et appuis restent en place."},
  'amethyst-h:cablelatbar':{"file":"amethyst-h-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même barre reliée à la poulie haute, sans siège."},
