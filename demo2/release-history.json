@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.18",
+  "currentVersion": "1.0.19",
   "entries": [
+    {
+      "version": "1.0.19",
+      "displayVersion": "1.0.19",
+      "summary": [
+        "Le haut de l’application conserve une marge compacte en paysage après un aller-retour en portrait, même si iOS renvoie encore la marge de l’encoche du portrait."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.18",
       "displayVersion": "1.0.18",

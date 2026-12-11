@@ -488,3 +488,21 @@ body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;ma
  }
  body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav button span{font-size:17px!important;line-height:1}
 }
+
+/* iOS can briefly reuse the portrait notch inset after a second rotation.
+   In phone landscape the cutout is on the side; keep the horizontal and
+   bottom safe areas intact and let the actual viewport size drive layout. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ :root{--stride-landscape-top:8px}
+ html body[data-page]:is(.training,:not(.training)){padding-top:var(--stride-landscape-top)!important}
+ body.training dialog[open]:not(.stride-quick-modal),
+ body :is(#strideLargeViewer,#strideBikePilotZones,#feedbackdialog)[open]{
+  padding-top:var(--stride-landscape-top)!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content .stride-bike-pilot-pair svg{
+  height:min(350px,calc(100dvh - 106px - var(--stride-landscape-top) - env(safe-area-inset-bottom,0px)))!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content:has(.stride-zone-phase-picker) .stride-bike-pilot-pair svg{
+  height:min(300px,calc(100dvh - 162px - var(--stride-landscape-top) - env(safe-area-inset-bottom,0px)))!important;
+ }
+}
