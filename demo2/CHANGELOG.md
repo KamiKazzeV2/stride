@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.18
+- En paysage, l’accueil présente la progression à gauche et le programme et les actions à droite. Les boutons restent visibles sans défilement dans la mise en page standard.
+- En paysage, Parcours, Stats, Journal et Santé gagnent de la place en haut et gardent les icônes et les libellés de navigation visibles en bas.
+
 ## V1.0.17
 - En paysage, les visuels sont agrandis et remontés. La progression et le temps restant partagent une ligne. Les plages de répétitions restent sur une seule ligne.
 

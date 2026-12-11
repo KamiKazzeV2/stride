@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.17",
+  "currentVersion": "1.0.18",
   "entries": [
+    {
+      "version": "1.0.18",
+      "displayVersion": "1.0.18",
+      "summary": [
+        "En paysage, l’accueil présente la progression à gauche et le programme et les actions à droite. Les boutons restent visibles sans défilement dans la mise en page standard.",
+        "En paysage, Parcours, Stats, Journal et Santé gagnent de la place en haut et gardent les icônes et les libellés de navigation visibles en bas."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.17",
       "displayVersion": "1.0.17",
