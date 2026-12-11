@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:cablepress':{"file":"amethyst-f-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée aux poulies : les poignées partent à hauteur de poitrine et se tendent vers l’avant."},
+ 'amethyst-f:cableflyhigh':{"file":"amethyst-f-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : deux câbles, même position des pieds, poignées rapprochées vers le bas."},
+ 'amethyst-f:cablekick':{"file":"amethyst-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche : sangle à la cheville et pied d’appui au sol."},
+ 'amethyst-f:cablebarcurl':{"file":"amethyst-f-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la barre courte : poulie basse fixe, flexion des coudes sans changer les appuis."},
+ 'amethyst-f:triext':{"file":"amethyst-f-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps sur machine assise : coudes en appui, poignées vers le bas."},
+ 'amethyst-f:cablelat':{"file":"amethyst-f-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale : poignée reliée à la poulie basse, bras levé sur le côté."},
  'amethyst-f:strideRope':{"file":"amethyst-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde à sauter : passage au-dessus puis sous les pieds."},
  'amethyst-f:strideDance':{"file":"amethyst-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Deux positions de danse, avec le corps entier visible."},
  'amethyst-f:ropewaves':{"file":"amethyst-f-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Les deux brins de corde restent reliés au même ancrage."},
