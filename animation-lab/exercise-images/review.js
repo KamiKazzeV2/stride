@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:strideCircuit-3':{"file":"amethyst-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur : deux positions alternées, appui changé à chaque pas."},
+ 'amethyst-f:strideCorePlay-3':{"file":"amethyst-f-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Position à quatre appuis, mains sous les épaules et genoux sous les hanches."},
+ 'amethyst-f:bird':{"file":"amethyst-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : extension du bras et de la jambe opposés, mains et genoux visibles."},
+ 'amethyst-f:strideCorePlay-2':{"file":"amethyst-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"À quatre appuis, puis extension croisée d’un bras et de la jambe opposée."},
+ 'amethyst-f:cablecrunch':{"file":"amethyst-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à genoux, corde reliée à la poulie haute, tibias en appui."},
+ 'amethyst-f:tri':{"file":"amethyst-f-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la corde, même appui et poulie haute fixe."},
  'amethyst-f:cablepress':{"file":"amethyst-f-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée aux poulies : les poignées partent à hauteur de poitrine et se tendent vers l’avant."},
  'amethyst-f:cableflyhigh':{"file":"amethyst-f-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : deux câbles, même position des pieds, poignées rapprochées vers le bas."},
  'amethyst-f:cablekick':{"file":"amethyst-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche : sangle à la cheville et pied d’appui au sol."},
