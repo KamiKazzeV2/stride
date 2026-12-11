@@ -6,6 +6,7 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:sandbaglift':{"file":"amethyst-f-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même prise et même stance, du squat à la position debout."},
  'amethyst-f:reverse-lunge':{"file":"amethyst-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : reculer un pied, garder le pied avant en appui."},
  'amethyst-f:strideCoord-2':{"file":"amethyst-f-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral sans matériel, d’abord bras à l’horizontale puis en V."},
  'amethyst-f:strideAgility':{"file":"amethyst-f-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral de l’autre côté, pied décalé dans les deux dernières positions."},
