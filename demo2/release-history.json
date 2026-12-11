@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.16",
+  "currentVersion": "1.0.17",
   "entries": [
+    {
+      "version": "1.0.17",
+      "displayVersion": "1.0.17",
+      "summary": [
+        "Les séances vidéo YouTube ne montrent plus de silhouettes. Les fiches d’exercices gardent leurs zones travaillées."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.16",
       "displayVersion": "1.0.16",
