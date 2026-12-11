@@ -6,6 +6,21 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:strideWallPush':{"file":"amethyst-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompes au mur : mains et pieds sur les mêmes appuis."},
+ 'amethyst-f:strideCircuit-2':{"file":"amethyst-f-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideHinge':{"file":"amethyst-f-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches, pieds fixes et mains derrière la tête."},
+ 'amethyst-f:mobilityAnkle':{"file":"amethyst-f-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : le pied d’appui reste au sol."},
+ 'amethyst-f:mobilityShoulder':{"file":"amethyst-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : trois positions de bras, pieds fixes."},
+ 'amethyst-f:strideWarm-2':{"file":"amethyst-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideCool-2':{"file":"amethyst-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideMarch':{"file":"amethyst-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : bras et genou opposés à chaque appui."},
+ 'amethyst-f:strideWarm-1':{"file":"amethyst-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideCool-1':{"file":"amethyst-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideCoord-1':{"file":"amethyst-f-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:strideSquat':{"file":"amethyst-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat sans charge, pieds au sol et bras à l’horizontale."},
+ 'amethyst-f:strideCircuit-1':{"file":"amethyst-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'amethyst-f:glutebridge':{"file":"amethyst-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds, épaules et tête restent en appui."},
+ 'amethyst-f:strideCorePlay-1':{"file":"amethyst-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
  'amethyst-f:hip':{"file":"amethyst-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust guidé : mêmes appuis et même pad sur le bassin, qui monte avec la poussée."},
  'amethyst-f:backext':{"file":"amethyst-f-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extensions de dos : banc incliné fixe, flexion de hanche puis retour dans l’alignement."},
  'amethyst-f:highrow':{"file":"amethyst-f-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut à leviers : même siège et mêmes poignées, bras tendus puis coudes ramenés."},
