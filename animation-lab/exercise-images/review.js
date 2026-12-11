@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'sapphire-h:press':{"file":"sapphire-h-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Chest press : bâti et appuis fixes, les deux poignées suivent le même levier."},
+ 'sapphire-h:row':{"file":"sapphire-h-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal assis : poignée et câble visibles, pieds stables."},
+ 'sapphire-h:lat':{"file":"sapphire-h-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : barre reliée à la poulie et cuisses maintenues au même endroit."},
+ 'sapphire-h:bike':{"file":"sapphire-h-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis : siège et cadre stables, alternance des jambes sur les pédales."},
+ 'sapphire-h:leg':{"file":"sapphire-h-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : plateforme et pieds suivent le même chariot sur les rails."},
+ 'sapphire-h:barbench':{"file":"sapphire-h-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché libre : les deux montants, leurs crochets et le banc restent alignés."},
+ 'sapphire-h:ergstairs':{"file":"sapphire-h-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Machine à escaliers : marches, mains courantes, console et appuis visibles."},
  'amethyst-h:reverse-lunge':{"file":"amethyst-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste au même endroit et l’autre recule."},
  'amethyst-h:cableone':{"file":"amethyst-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras à la poulie : tour complète et mêmes appuis, poignée ramenée à la taille."},
  'amethyst-h:bird':{"file":"amethyst-h-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis d’une main et du genou opposé pendant l’allongement."},
