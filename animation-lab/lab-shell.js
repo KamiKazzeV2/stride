@@ -70,7 +70,6 @@
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
   }
-  activate(initialWorkshop);
 
   function activate(key,selection,focus=false){
     const was=currentKey;
@@ -104,25 +103,67 @@
   const actionLabels={ready:'À vérifier',fix:'À reprendre',bad:'Refusées',ok:'Validées'};
   const shade={emerald:'#8bd5b2',amethyst:'#c3a0f4',sapphire:'#86c8f7',rose:'#eba4c9',gold:'#f2cf7d',amber:'#eead73',ruby:'#f19a99',obsidian:'#a8aebd',opal:'#deede7',spectrolite:'#b2c4fa'};
   const fmt=value=>new Intl.NumberFormat('fr-FR').format(value);
+  // Editorial focus: visiting an old workshop does not start a new project.
+  // Change this once a new workshop takes over; the previous one stays accessible.
+  const dashboardFocus='images';
+  const workshopStates={animations:'En pause',avatars:'Terminé',cartes:'Terminé'};
   function mountDashboard(panel){
-    const draw=++dashPaint,expanded=panel.querySelector('.lab-dash-all')?.open;
+    const draw=++dashPaint;
     const top=el('div','lab-dash-intro');
-    top.append(el('span','lab-dash-kicker','CENTRE DE REVUE'),el('h2','','Vue d’ensemble'),el('p','muted','Les visuels en cours et ce qu’il te reste à vérifier.'));
-    const task=el('section','lab-dash-section'),title=el('h3','','Images d’exercices');title.id='lab-dash-images-title';
-    task.setAttribute('aria-labelledby',title.id);
-    const taskActions=el('div','lab-dash-title');taskActions.append(title,button('Ouvrir l’atelier',()=>activate('images',{next:true},true),'lab-dash-secondary'));
-    const imgContent=el('div','lab-dash-content','Chargement des fiches…');task.append(taskActions,imgContent);
-    const zones=el('section','lab-dash-section');const zonesTitle=el('h3','','Silhouettes'),zonesHead=el('div','lab-dash-title');
-    zonesHead.append(zonesTitle,button('Ouvrir l’atelier',()=>activate('silhouettes',null,true),'lab-dash-secondary'));
-    const zoneContent=el('div','lab-dash-content','Chargement des silhouettes…');zones.append(zonesHead,zoneContent);
-    const rosterSection=el('section','lab-dash-section lab-dash-roster');
-    rosterSection.append(el('h3','','Par personnage'));
-    const rosterContent=el('div','lab-dash-content','Chargement des personnages…');rosterSection.append(rosterContent);
+    top.append(el('span','lab-dash-kicker','CENTRE DE REVUE'),el('h2','','Vue d’ensemble'));
+    const focus=el('section','lab-dash-section lab-dash-focus');focus.dataset.workshop=dashboardFocus;
+    const focusTitle=el('h3','',modules.find(item=>item.key===dashboardFocus).label);focusTitle.id='lab-dash-focus-title';
+    focus.setAttribute('aria-labelledby',focusTitle.id);
+    const focusState=el('span','lab-dash-badge','En cours');focusState.dataset.state='current';
+    const focusHead=el('div','lab-dash-title');focusHead.append(focusTitle,focusState);
+    const gauges=el('div','lab-dash-gauges','Chargement des jauges…');
+    focus.append(focusHead,gauges);
     const navSection=el('section','lab-dash-section lab-dash-other');navSection.append(el('h3','','Autres ateliers'));
-    const other=el('div','lab-dash-actions');
-    for(const item of modules.filter(m=>['animations','avatars','cartes'].includes(m.key)))other.append(button(item.label,()=>activate(item.key,null,true),'lab-dash-secondary'));
-    navSection.append(other);
-    panel.replaceChildren(top,task,zones,rosterSection,navSection);
+    const other=el('div','lab-dash-directory');navSection.append(other);
+    panel.replaceChildren(top,focus,navSection);
+
+    function entry(key,title,status,toOpen){
+      const section=el('article','lab-dash-entry');section.dataset.workshop=key;
+      const label=el('strong','',title);
+      const entryHead=el('div','lab-dash-title');entryHead.append(label);
+      const badge=el('span','lab-dash-badge',status);badge.dataset.state=status==='Terminé'?'complete':status==='En pause'?'paused':'review';
+      const open=button('Ouvrir l’atelier',toOpen,'lab-dash-secondary');
+      open.setAttribute('aria-label','Ouvrir l’atelier : '+title);
+      entryHead.append(badge,open);section.append(entryHead);return {section,badge};
+    }
+    const imgContent=el('div','lab-dash-content','Chargement des fiches…');
+    const rosterContent=el('div','lab-dash-content lab-dash-roster');
+    const zoneContent=el('div','lab-dash-content','Chargement des silhouettes…');
+    const archived={};
+    for(const item of modules.filter(m=>m.key!=='accueil'&&m.key!==dashboardFocus)){
+      const content=item.key==='images'?imgContent:item.key==='silhouettes'?zoneContent:null;
+      const view=entry(item.key,item.label,workshopStates[item.key]||'À vérifier',()=>activate(item.key,item.key==='images'?{next:true}:null,true));
+      if(content)view.section.append(content);
+      if(item.key==='images'){
+        const details=el('details','lab-dash-all');details.append(el('summary','','Voir la progression par personnage'),rosterContent);view.section.append(details);
+      }
+      archived[item.key]=view;other.append(view.section);
+    }
+    if(dashboardFocus==='images'){
+      const launch=button('Ouvrir l’atelier',()=>activate('images',{next:true},true),'lab-dash-secondary');
+      launch.setAttribute('aria-label','Ouvrir l’atelier : Images d’exercices');
+      const task=el('div','lab-dash-workshop');task.append(launch,imgContent,rosterContent);focus.append(task);
+    }else if(dashboardFocus==='silhouettes'){
+      const launch=button('Ouvrir l’atelier',()=>activate('silhouettes',null,true),'lab-dash-secondary');
+      focus.append(launch,zoneContent);
+    }
+    function meter(label,value,total,cls){
+      const box=el('div','lab-dash-meter '+cls);
+      const heading=el('div','lab-dash-person-title');heading.append(el('span','',label),el('strong','',fmt(value)+' / '+fmt(total)));
+      const bar=el('progress','');bar.max=total||1;bar.value=value;bar.setAttribute('aria-label',label);
+      box.append(heading,bar);return box;
+    }
+    function status(key,done,otherwise){
+      const badge=key===dashboardFocus?focusState:archived[key]?.badge;
+      if(!badge)return;
+      badge.textContent=done?'Terminé':key===dashboardFocus?'En cours':otherwise;
+      badge.dataset.state=done?'complete':key===dashboardFocus?'current':'review';
+    }
     function summary(area,counts,open){
       const actions=el('div','lab-dash-actions');
       for(const state of ['ready','fix','bad','ok']){
@@ -155,7 +196,7 @@
       const ordered=[...avatars].sort((a,b)=>rank(a)-rank(b)||b.available-a.available);
       const active=[...ordered.filter(a=>a.available>0)].sort((a,b)=>Number(b.missing>0)-Number(a.missing>0)||rank(a)-rank(b)||b.available-a.available);
       const counts=Object.fromEntries(['ok','fix','bad','ready','available','total'].map(k=>[k,avatars.reduce((n,a)=>n+a[k],0)]));
-      imgContent.replaceChildren(el('p','muted',fmt(counts.available)+' / '+fmt(counts.total)+' fiches produites · Avis de cet appareil'));
+      imgContent.replaceChildren(el('p','muted',dashboardFocus==='images'?'Avis de cet appareil':fmt(counts.available)+' / '+fmt(counts.total)+' fiches produites · Avis de cet appareil'));
       summary(imgContent,counts,state=>{
         const target=ordered.find(a=>a[state]);
         if(target)activate('images',{avatar:target.id,filter:state},true);
@@ -165,20 +206,20 @@
         const back=button('Reprendre · '+resume.label,()=>activate('images',null,true),'lab-dash-resume');
         imgContent.append(back);
       }
-      const list=el('div','lab-dash-list');for(const data of active)list.append(row(data));rosterContent.replaceChildren(list);
-      const pending=ordered.filter(a=>!a.available);
-      if(pending.length){
-        const all=el('details','lab-dash-all');all.open=!!expanded;
-        const label=el('summary','',pending.length+' autres personnages · pas encore d’images');all.append(label);
-        const queue=el('div','lab-dash-list');for(const data of pending)queue.append(row(data));all.append(queue);rosterContent.append(all);
-      }
-    }).catch(()=>{if(draw===dashPaint){imgContent.textContent='Les compteurs des images sont indisponibles. L’atelier reste accessible.';rosterContent.textContent='Liste indisponible.';}});
+      if(dashboardFocus==='images')gauges.replaceChildren(meter('Fiches produites',counts.available,counts.total,'production'),meter('Fiches validées',counts.ok,counts.total,'approval'));
+      status('images',counts.total>0&&counts.ok===counts.total,counts.available===counts.total?'À vérifier':'À poursuivre');
+      const list=el('div','lab-dash-list');
+      for(const data of [...active,...ordered.filter(a=>!a.available)])list.append(row(data));
+      rosterContent.replaceChildren(el('h3','','Par personnage'),list);
+    }).catch(()=>{if(draw===dashPaint){imgContent.textContent='Les compteurs des images sont indisponibles. L’atelier reste accessible.';if(dashboardFocus==='images')gauges.textContent='Jauges indisponibles.';}});
     loadSilhouettes().then(file=>{
       if(draw!==dashPaint)return;
-      const overview=file.getOverview();
-      zoneContent.replaceChildren(el('p','muted',(overview.total-overview.missing)+' / '+overview.total+' silhouettes disponibles'));
+      const overview=file.getOverview(),available=overview.total-overview.missing;
+      zoneContent.replaceChildren(el('p','muted',available+' / '+overview.total+' silhouettes disponibles'));
       summary(zoneContent,overview,filter=>activate('silhouettes',{filter},true));
-    }).catch(()=>{if(draw===dashPaint)zoneContent.textContent='Les compteurs des silhouettes sont indisponibles.';});
+      if(dashboardFocus==='silhouettes')gauges.replaceChildren(meter('Silhouettes produites',available,overview.total,'production'),meter('Silhouettes validées',overview.ok,overview.total,'approval'));
+      status('silhouettes',overview.total>0&&overview.ok===overview.total,available===overview.total?'Livré · revue ouverte':'À poursuivre');
+    }).catch(()=>{if(draw===dashPaint){zoneContent.textContent='Les compteurs des silhouettes sont indisponibles.';if(dashboardFocus==='silhouettes')gauges.textContent='Jauges indisponibles.';}});
   }
 
   function mountHomeCards(panel) {
@@ -393,4 +434,5 @@
     }, { once: true });
     doc.head.append(style);
   }
+  activate(initialWorkshop);
 })();
