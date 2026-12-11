@@ -6,6 +6,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
+ 'sapphire-h:strideCorePlay-2':{"file":"sapphire-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : extension bras-jambe opposés."},
  'sapphire-h:plank':{"file":"sapphire-h-plank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideCorePlay-3':{"file":"sapphire-h-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:highrow':{"file":"sapphire-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
