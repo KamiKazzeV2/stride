@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:ergski':{"file":"amethyst-f-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"SkiErg : deux poignées et pieds stables pendant la traction."},
+ 'amethyst-f:cableezcurl':{"file":"amethyst-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl EZ à la poulie basse : câble visible et coudes près du corps."},
+ 'amethyst-f:curl':{"file":"amethyst-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl biceps à la machine : appuis et axe de mouvement conservés."},
+ 'amethyst-f:lowrow':{"file":"amethyst-f-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal assis : pieds calés et câble aligné."},
+ 'amethyst-f:facepull':{"file":"amethyst-f-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : tirer les deux brins de la corde vers le visage."},
+ 'amethyst-f:mobilityHip':{"file":"amethyst-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : balancer la jambe libre sans déplacer les appuis."},
  'amethyst-f:smithsquat':{"file":"amethyst-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : rails, barre et pieds en appui."},
  'amethyst-f:cablelatbar':{"file":"amethyst-f-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même poulie, barre et appui."},
  'amethyst-f:abduct':{"file":"amethyst-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction : coussins extérieurs, base de machine fixe."},
