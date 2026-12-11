@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:ergellip':{"file":"amethyst-f-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Elliptique : poignées et pédales en deux positions opposées."},
+ 'amethyst-f:decline':{"file":"amethyst-f-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé décliné : même machine, mêmes appuis de pieds et de dos."},
+ 'amethyst-f:ergair':{"file":"amethyst-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : cadre et ventilateur visibles, mains aux poignées."},
+ 'amethyst-f:rear':{"file":"amethyst-f-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pec Deck inversé : écarter les bras en gardant les appuis."},
+ 'amethyst-f:cardio-2':{"file":"amethyst-f-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même poste elliptique ; fiche cardio avec validation distincte."},
  'amethyst-f:calf':{"file":"amethyst-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : appui avant-pied et talons qui montent."},
  'amethyst-f:ergrow':{"file":"amethyst-f-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds en place, le siège coulisse sur le rail."},
  'amethyst-f:bike':{"file":"amethyst-f-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis : dossier et pédalier fixes, jambes en positions opposées."},
