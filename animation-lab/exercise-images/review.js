@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:kbgoblet':{"file":"amethyst-f-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat gobelet : même kettlebell tenue devant la poitrine, pieds fixes, debout puis flexion."},
+ 'amethyst-f:dbrow':{"file":"amethyst-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : même banc et mêmes appuis, bras tendu puis coude tiré vers les côtes."},
+ 'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
+ 'amethyst-f:barbench':{"file":"amethyst-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché libre : même banc horizontal et mêmes supports, barre haute puis près de la poitrine."},
+ 'amethyst-f:ergstairs':{"file":"amethyst-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : deux marches distinctes et mains sur les rampes, machine entière."},
  'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
  'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : pied avant en appui, puis les deux pieds sur la marche."},
  'amethyst-f:trxpress':{"file":"amethyst-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes ancrages et pieds, coudes fléchis puis tendus."},
