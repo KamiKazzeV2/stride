@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:cableezcurl':{"file":"emerald-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la poulie basse avec barre EZ, coudes près du buste."},
+ 'emerald-f:straightpull':{"file":"emerald-f-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus, barre entre les mains et même appui au sol."},
+ 'emerald-f:cablelat':{"file":"emerald-f-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale unilatérale, poignée et câble unique."},
+ 'emerald-f:overheadtri':{"file":"emerald-f-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps au-dessus de la tête, corde et même appui."},
+ 'emerald-f:curl':{"file":"emerald-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl assis à la machine avec le même pupitre et les appuis stables."},
  'emerald-f:rear':{"file":"emerald-f-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté inversé à la machine, assise et appuis fixes."},
  'emerald-f:assistpull':{"file":"emerald-f-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée, mains fixes et plateforme solidaire des genoux."},
  'emerald-f:sledpush':{"file":"emerald-f-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée du traîneau, mains fixes et appuis alternés."},
