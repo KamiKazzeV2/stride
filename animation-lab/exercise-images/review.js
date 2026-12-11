@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:ham':{"file":"emerald-f-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : coussin fixe sur les cuisses, rouleau mobile derrière les chevilles."},
+ 'emerald-f:dbpress':{"file":"emerald-f-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé haltères : même banc, pieds fixes, haltères remontés au-dessus des pectoraux."},
+ 'emerald-f:kick':{"file":"emerald-f-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Kickback machine : pied d’appui fixe, jambe mobile en arrière sur le rouleau."},
+ 'emerald-f:decline':{"file":"emerald-f-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé décliné guidé : mêmes appuis, poignées poussées vers l’avant."},
+ 'emerald-f:pullover':{"file":"emerald-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over assis à disques : même siège et appuis fixes, levier ramené vers le bas."},
+ 'emerald-f:lateral':{"file":"emerald-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales assises : mêmes appuis, leviers et coussins accompagnent les bras."},
  'emerald-f:mobilityShoulder':{"file":"emerald-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : trois positions de bras, mêmes appuis."},
  'emerald-f:strideWarm-3':{"file":"emerald-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : trois orientations du pied, même jambe levée."},
  'emerald-f:strideHinge':{"file":"emerald-f-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches : mêmes appuis, dos neutre, mains derrière la tête."},
