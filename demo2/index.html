@@ -511,14 +511,14 @@ function strideOnceDialog(){
  const dlg=document.createElement('dialog'), q=d.strideOnce||{};
  dlg.id='strideOnceDialog';dlg.className='stride-once-dialog';
  const check=(id,label,state)=>'<label class="stride-once-check"><input type="checkbox" id="'+id+'" '+(state?'checked':'')+'> '+label+'</label>';
- dlg.innerHTML='<h2>Séance ponctuelle</h2><p>Une séance hors programme. Choisis l’objectif ici et la durée sur l’accueil.</p>'+
+ dlg.innerHTML='<h2>Séance ponctuelle</h2><div class="stride-once-fields"><p>Une séance hors programme. Choisis l’objectif ici et la durée sur l’accueil.</p>'+
  '<label>Objectif de cette séance<select id="onceFocus">'+Object.entries(strideOnceGoals).map(([v,n])=>'<option value="'+v+'" '+(q.focus===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
- '<label>Intensité<select id="onceEffort">'+(strideJunior()?['normal','easy']:['normal','easy','push','strong']).map(e=>'<option value="'+e+'" '+(strideOnceEffort(q)===e?'selected':'')+'>'+strideOnceEfforts[e]+'</option>').join('')+'</select></label>'+
+ '<label>Intensité<select id="onceEffort">'+(strideJunior()?['easy','normal']:['easy','normal','push','strong']).map(e=>'<option value="'+e+'" '+(strideOnceEffort(q)===e?'selected':'')+'>'+strideOnceEfforts[e]+'</option>').join('')+'</select></label>'+
  check('onceNoArm','Sans appui ni charge sur les bras',q.noArm)+
  check('onceNoJump','Sans sauts ni impacts',q.noJump)+
  '<label>Précisions pour le coach<textarea id="onceNotes" rows="2" maxlength="220" placeholder="Ex. : bas du corps tranquille, sans sauts">'+esc(q.notes||'')+'</textarea></label>'+
  (strideJunior()?'':'<button type="button" id="onceAI" onclick="strideInterpretOnce()">Analyser avec le coach IA</button>')+
- '<p id="onceStatus" role="status" hidden></p>'+
+ '<p id="onceStatus" role="status" hidden></p></div>'+
  '<div class="stride-once-actions">'+btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs',"this.closest('dialog').remove();goalEditor()")+'</div>';
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});
  for(const id of ['onceFocus','onceEffort'])dlg.querySelector('#'+id).addEventListener('change',()=>{dlg.dataset.onceFocusEdited='yes';});

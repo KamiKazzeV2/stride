@@ -591,9 +591,29 @@ html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
 .stride-once-badge{align-self:flex-start;border:1px solid currentColor;border-radius:.5rem;padding:.1rem .35rem;font-size:.73rem}
 .stride-once-program>span{display:grid;gap:.28rem}
 .stride-once-entry{margin-block:.35rem .7rem}
-@media (orientation:landscape) and (max-height:520px){
- #strideOnceDialog{max-block-size:calc(100dvh - 16px);min-inline-size:min(570px,90vw);overflow:auto}
- #strideOnceDialog .stride-once-actions{position:sticky;bottom:0;background:inherit;padding-block:.3rem}
+.stride-once-fields{display:contents}
+@media (orientation:landscape) and (max-height:540px){
+ html body #strideOnceDialog[open]{
+  box-sizing:border-box;position:fixed;inset:0;margin:auto!important;
+  width:min(calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))),1000px)!important;
+  min-width:0!important;max-width:none!important;height:auto!important;max-height:calc(100dvh - max(6px,env(safe-area-inset-bottom)) - 6px)!important;
+  display:flex!important;flex-direction:column;justify-content:flex-start;gap:6px;padding:8px 12px!important;overflow:hidden!important;
+ }
+ #strideOnceDialog>h2{flex:none;margin:0;font-size:clamp(18px,3vw,24px);line-height:1.13}
+ #strideOnceDialog .stride-once-fields{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
+  flex:1 1 auto;min-height:0;gap:6px 12px;overflow:auto;overscroll-behavior:contain;
+  padding:2px 3px 4px;scroll-padding-block:3px;
+ }
+ #strideOnceDialog .stride-once-fields>*{min-width:0;margin:0}
+ #strideOnceDialog .stride-once-fields>:is(p,button,label:has(textarea)){grid-column:1/-1}
+ #strideOnceDialog .stride-once-fields :is(label,p){font-size:.875rem;line-height:1.25}
+ #strideOnceDialog .stride-once-fields :is(select,textarea){
+  min-width:0;min-height:44px;width:100%;margin:2px 0 0;padding:5px 8px;font-size:16px;
+ }
+ #strideOnceDialog .stride-once-fields>.stride-once-check{margin:0;min-height:36px}
+ #strideOnceDialog .stride-once-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none}
+ #strideOnceDialog :is(.stride-once-actions button,#onceAI){width:100%;min-height:44px;margin:0;padding:5px 8px;font-size:.875rem;line-height:1.15}
 }
 #strideOnceDialog #onceNotes,#strideOnceDialog #onceAI{box-sizing:border-box;width:100%}
 #strideOnceDialog #onceAI{margin-block:0 .4rem}

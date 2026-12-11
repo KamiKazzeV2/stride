@@ -9,6 +9,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/
 - La séance ponctuelle a sa propre transformation à 100 % et une entrée identifiée dans le Journal. « Revenir à mon programme » restaure la carte habituelle, sans avancer le programme.
 - Le même coach IA que dans Objectifs propose une priorité et des réglages pour la séance ponctuelle à partir d’une demande écrite. Vérifie la proposition avant de préparer la séance.
 - Quatre intensités en séance ponctuelle : Douce, Habituelle, Soutenue ++ et Très soutenue +++. Le coach se base sur les séances validées et ajuste l’effort si les repères ou la récupération manquent.
+- En paysage, les options de séance ponctuelle ne passent plus derrière les boutons. Les intensités sont classées de la plus douce à la plus soutenue.
 
 ## V1.0.15
 - En paysage, l’accueil répartit la carte de progression et le programme sur deux colonnes alignées, sans bord dur sur l’image ni défilement superflu. La barre de navigation reste visible.
