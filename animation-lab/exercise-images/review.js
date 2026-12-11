@@ -6,6 +6,16 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-h:bird':{"file":"rose-h-bird-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:cableflyhigh':{"file":"rose-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:cablelat':{"file":"rose-h-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:dead':{"file":"rose-h-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:ergellip':{"file":"rose-h-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:cardio-2':{"file":"rose-h-ergellip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:ham':{"file":"rose-h-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:overheadtri':{"file":"rose-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:reverse-lunge':{"file":"rose-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'rose-h:triext':{"file":"rose-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:abduct':{"file":"rose-h-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:barbench':{"file":"rose-h-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:barpullover':{"file":"rose-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
