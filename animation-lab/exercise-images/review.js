@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:preacher':{"file":"amethyst-f-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl au pupitre : coudes en appui et même barre EZ."},
+ 'amethyst-f:dead':{"file":"amethyst-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés s’allongent, repères stables au sol."},
+ 'amethyst-f:overheadtri':{"file":"amethyst-f-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde : appuis stables et même poulie."},
+ 'amethyst-f:seatedcalf':{"file":"amethyst-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds en appui, talons qui montent."},
+ 'amethyst-f:walkmill':{"file":"amethyst-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Marche sur tapis : un pas naturel sur le bandeau."},
  'amethyst-f:ergski':{"file":"amethyst-f-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"SkiErg : deux poignées et pieds stables pendant la traction."},
  'amethyst-f:cableezcurl':{"file":"amethyst-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl EZ à la poulie basse : câble visible et coudes près du corps."},
  'amethyst-f:curl':{"file":"amethyst-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl biceps à la machine : appuis et axe de mouvement conservés."},
