@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-f:calf':{"file":"amethyst-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : appui avant-pied et talons qui montent."},
+ 'amethyst-f:ergrow':{"file":"amethyst-f-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds en place, le siège coulisse sur le rail."},
+ 'amethyst-f:bike':{"file":"amethyst-f-bike-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Vélo assis : dossier et pédalier fixes, jambes en positions opposées."},
  'emerald-h:smithbench':{"file":"emerald-h-smithbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé guidé : butée fixe visible à la même hauteur sur les deux poses ; seule la barre coulisse."},
  'emerald-f:smithbench':{"file":"emerald-f-smithbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé guidé : butée fixe visible à la même hauteur sur les deux poses ; seule la barre coulisse."},
  'amethyst-f:smithbench':{"file":"amethyst-f-smithbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé guidé : butée fixe visible à la même hauteur sur les deux poses ; seule la barre coulisse."},
