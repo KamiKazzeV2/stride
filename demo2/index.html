@@ -515,22 +515,27 @@ function strideOnceDialog(){
  check('onceNoJump','Sans sauts ni impacts',q.noJump)+
  check('onceStop','J’ai une consigne de ne pas faire de sport',false)+
  '<label>Précisions pour le coach<textarea id="onceNotes" rows="2" maxlength="220" placeholder="Ex. : bas du corps tranquille, sans sauts">'+esc(q.notes||'')+'</textarea></label>'+
+ (strideJunior()?'':'<button type="button" id="onceAI" onclick="strideInterpretOnce()">Analyser avec le coach IA</button>')+
  '<p id="onceStatus" role="status" hidden></p>'+
  '<div class="stride-once-actions">'+btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs',"this.closest('dialog').remove();goalEditor()")+'</div>';
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+ for(const id of ['onceFocus','onceEffort'])dlg.querySelector('#'+id).addEventListener('change',()=>{dlg.dataset.onceFocusEdited='yes';});
+ dlg.querySelector('#onceNotes').addEventListener('input',()=>{dlg.querySelector('#onceStatus').hidden=true;});
  document.body.appendChild(dlg);dlg.showModal();
 }
-function strideOnceRead(t,q){
+function strideOnceRead(t,q,applyGoal=false){
  if(/\b(?:pas (?:de |d |du )?(?:sport|entrainement|effort)|(?:sport|entrainement) interdit|ne pas (?:faire|reprendre)|repos (?:strict|complet)|(?:contre indication|interdiction) (?:au |de )?(?:sport|effort))\b/.test(t))return 'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.';
  if(/\b(?:douleur thoracique|malaise|essoufflement inhabituel)\b/.test(t))return 'Ne lance pas de séance avec ces symptômes. Demande un avis médical.';
  if(t){
+  if(applyGoal){
   if(/\b(?:bas du corps|jambes|cuisses)\b/.test(t))q.focus='legs';
   if(/\b(?:fessiers|fesses)\b/.test(t))q.focus='glutes';
   if(/\bhaut du corps\b/.test(t))q.focus='upper';
   if(/\b(?:corps entier|full body)\b/.test(t))q.focus='balanced';
   if(/\bmobilite\b/.test(t))q.focus='mobility';
   if(/\b(?:cardio|endurance)\b/.test(t)&&!/(?:bas|haut) du corps/.test(t))q.focus='endurance';
-  if(/\b(?:douce?|tranquille|legere?|soft|fatigue[ea]?)\b/.test(t))q.easy=true;
+  if(/\b(?:doux|douce|doucement|tranquille(?:ment)?|leger(?:e|ement)?|soft|fatiguee?)\b/.test(t))q.easy=true;
+  }
   if(/\b(?:sans|eviter|pas de) (?:les? |des? )?(?:sauts?|impacts?)\b/.test(t))q.noJump=true;
   if(/\b(?:sans|eviter|pas de) (?:les? )?(?:bras|(?:appui|charge) (?:sur |dans )?(?:les? )?bras)\b/.test(t))q.noArm=true;
 
@@ -541,11 +546,47 @@ function strideOnceRead(t,q){
  if(q.noArm&&['upper','chest','back','arms','shoulders'].includes(q.focus))return 'Choisis un objectif compatible avec « sans appui ni charge sur les bras », par exemple bas du corps.';
  return '';
 }
+async function strideInterpretOnce(){
+ const dlg=document.getElementById('strideOnceDialog');if(!dlg||strideJunior())return;
+ const find=id=>dlg.querySelector('#'+id),field=find('onceNotes'),status=find('onceStatus'),button=find('onceAI'),owner=profiles.current;
+ if(!button||button.disabled)return;
+ const text=field.value.trim(),fields=['onceFocus','onceEffort','onceNoArm','onceNoJump','onceStop'].map(find);
+ const initial=()=>fields.map(el=>el.type==='checkbox'?el.checked:el.value).join('|'), before=initial();
+ const current=()=>dlg.isConnected&&profiles.current===owner&&field.value.trim()===text&&before===initial();
+ const set=msg=>{if(current()){status.hidden=false;status.textContent=msg;}};
+ if(!text){set('Décris ta séance, par exemple « travailler les jambes tranquillement, sans sauts ».');return;}
+ const q={focus:'',easy:find('onceEffort').value==='easy',noArm:find('onceNoArm').checked,noJump:find('onceNoJump').checked};
+ const plain=strideOncePlain(text);
+ const blocked=find('onceStop').checked?'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.':strideOnceRead(plain,q,true);
+ if(blocked){set(blocked);return;}
+ if(strideGoalRequiresReview(text)){
+  set('Le coach ne déduit pas de restriction à partir d’une situation de santé. Indique uniquement ce que tu veux travailler et les mouvements à éviter que tu connais.');
+  return;
+ }
+ const safeText=plain.replace(/\b(?:sans|eviter|pas de) (?:les? |des? )?(?:sauts?|impacts?|bras|(?:appui|charge) (?:sur |dans )?(?:les? )?bras)\b/g,'').trim();
+ const firstSupported=goals=>goals.find(k=>Object.hasOwn(strideOnceGoals,k));
+ const apply=(goal,label)=>{
+  if(!goal||!current())return false;
+  if(q.noArm&&['upper','chest','back','arms','shoulders'].includes(goal)){set('Cet objectif n’est pas compatible avec « sans appui ni charge sur les bras ». Choisis un objectif compatible.');return true;}
+  set(label+' : '+strideOnceGoals[goal]+(q.easy?' · Douce':'')+(q.noJump?' · Sans sauts':'')+(q.noArm?' · Sans appui sur les bras':'')+'. Vérifie ou modifie les réglages avant de préparer la séance.');
+  find('onceFocus').value=goal;find('onceEffort').value=q.easy?'easy':'normal';
+  find('onceNoArm').checked=q.noArm;find('onceNoJump').checked=q.noJump;dlg.dataset.onceFocusEdited='yes';
+  return true;
+ };
+ const unclear=()=>set('Je n’ai pas identifié un objectif précis pour cette séance. Reformule ta demande ou choisis l’objectif manuellement.');
+ if(strideGoalAmbiguousChoice(strideGoalText(safeText))||strideGoalClauseHasNegation(strideGoalText(safeText))){unclear();return;}
+ if(apply(firstSupported(localGoalSuggestions(safeText))||q.focus,'Le coach a repéré'))return;
+ if(!navigator.gpu){unclear();return;}
+ button.disabled=true;
+ try{const goals=await strideLocalGoalModel(safeText,current,set);if(!apply(firstSupported(goals),'Le modèle local propose'))unclear();}
+ catch(e){unclear();localEngine=null;}
+ finally{button.disabled=false;}
+}
 function strideSaveOnce(){
  const dlg=document.getElementById('strideOnceDialog');if(!dlg||d.active||d.program?.trial)return;
  const field=id=>dlg.querySelector('#'+id), notes=field('onceNotes').value.trim().slice(0,220);
  const q={id:'once-'+Date.now(),focus:field('onceFocus').value,easy:field('onceEffort').value==='easy',noArm:field('onceNoArm').checked,noJump:field('onceNoJump').checked,notes};
- const msg=field('onceStop').checked?'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.':strideOnceRead(strideOncePlain(notes),q);
+ const msg=field('onceStop').checked?'Si tu as une consigne de ne pas faire de sport, ne lance pas de séance, même douce.':strideOnceRead(strideOncePlain(notes),q,dlg.dataset.onceFocusEdited!=='yes');
  if(msg){field('onceStatus').hidden=false;field('onceStatus').textContent=msg;return;}
  q.duration=d.strideOnce?.duration||d.lastDuration||((strideAtHome()||strideJunior())?strideDefaultDuration():60);
  d.strideOnce=q;dlg.remove();save();show('home');
@@ -687,14 +728,25 @@ async function interpretGoals(){
  if(!navigator.gpu||strideGoalClauseHasNegation(strideGoalText(t))||strideGoalAmbiguousChoice(strideGoalText(t))){unclear();return}
  button.disabled=true;
  try{
-  if(!localEngine){status.textContent='Chargement du modèle local : premier téléchargement.';const lib=await import('https://esm.run/@mlc-ai/web-llm@0.2.79');localEngine=await lib.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>{if(current())status.textContent=p.text}})}
-  if(!current())return;status.textContent='Analyse locale en cours…';
-  const result=await localEngine.chat.completions.create({messages:[
-   {role:'system',content:'Extract only explicitly desired fitness goals from French text. Return ONLY JSON {"primary":"goal","secondary":["goal"]}, primary first and up to 5 distinct secondary goals. Allowed: upper, balanced, glutes, sport, fat, muscle, strength, endurance, chest, back, arms, shoulders, core, legs, mobility, maintenance. Negated goals, injuries, body parts mentioned for fat loss or maintenance are NOT hypertrophy goals. Do not infer medical permissions, contraindications or restrictions. If ambiguous return {"primary":null,"secondary":[]}. Examples: "je veux bosser mes fessiers et mes jambes" => {"primary":"glutes","secondary":["legs"]}. "je veux faire du sport mais je sais pas quoi travailler" => {"primary":null,"secondary":[]}.'},
-   {role:'user',content:t}],temperature:0,max_tokens:120});
-  if(!apply(parseCoachGoals(result.choices[0].message.content.trim().toLowerCase()),'Objectifs proposés par le modèle local. Vérifie-les avant d’enregistrer.'))unclear();
+  const goals=await strideLocalGoalModel(t,current,msg=>status.textContent=msg);
+  if(!apply(goals,'Objectifs proposés par le modèle local. Vérifie-les avant d’enregistrer.'))unclear();
  }catch(e){unclear();localEngine=null}
  finally{button.disabled=false}
+}
+
+let strideLocalGoalLoading=null;
+async function strideLocalGoalModel(text,current,onStatus){
+ if(!localEngine){
+  onStatus('Chargement du modèle local : premier téléchargement.');
+  if(!strideLocalGoalLoading)strideLocalGoalLoading=(async()=>{const lib=await import('https://esm.run/@mlc-ai/web-llm@0.2.79');return lib.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>{if(current())onStatus(p.text)}});})().finally(()=>{strideLocalGoalLoading=null;});
+  localEngine=await strideLocalGoalLoading;
+ }
+ if(!current())return [];
+ onStatus('Analyse locale en cours…');
+ const result=await localEngine.chat.completions.create({messages:[
+  {role:'system',content:'Extract only explicitly desired fitness goals from French text. Return ONLY JSON {"primary":"goal","secondary":["goal"]}, primary first and up to 5 distinct secondary goals. Allowed: upper, balanced, glutes, sport, fat, muscle, strength, endurance, chest, back, arms, shoulders, core, legs, mobility, maintenance. Negated goals, injuries, body parts mentioned for fat loss or maintenance are NOT hypertrophy goals. Do not infer medical permissions, contraindications or restrictions. If ambiguous return {"primary":null,"secondary":[]}. Examples: "je veux bosser mes fessiers et mes jambes" => {"primary":"glutes","secondary":["legs"]}. "je veux faire du sport mais je sais pas quoi travailler" => {"primary":null,"secondary":[]}.'},
+  {role:'user',content:text}],temperature:0,max_tokens:120});
+ return parseCoachGoals(result.choices?.[0]?.message?.content?.trim().toLowerCase());
 }
 
 function parseCoachGoals(answer){let allowed=new Set(['upper','balanced','glutes','sport','fat','muscle','strength','endurance','chest','back','arms','shoulders','core','legs','mobility','maintenance']);try{let x=JSON.parse(String(answer).trim());if(!x||!allowed.has(x.primary)||!Array.isArray(x.secondary)||x.secondary.some(k=>!allowed.has(k)))return [];return [...new Set([x.primary,...x.secondary])].slice(0,6)}catch(e){return []}}

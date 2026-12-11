@@ -595,3 +595,7 @@ html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
  #strideOnceDialog{max-block-size:calc(100dvh - 16px);min-inline-size:min(570px,90vw);overflow:auto}
  #strideOnceDialog .stride-once-actions{position:sticky;bottom:0;background:inherit;padding-block:.3rem}
 }
+#strideOnceDialog #onceNotes,#strideOnceDialog #onceAI{box-sizing:border-box;width:100%}
+#strideOnceDialog #onceAI{margin-block:0 .4rem}
+#strideOnceDialog #onceStatus:not([hidden]){font-size:.875rem;line-height:1.35;margin-block:.1rem .5rem}
+#strideOnceDialog .stride-once-check{margin-block:.45rem}
