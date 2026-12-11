@@ -6,6 +6,20 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'amethyst-h:cableflyhigh':{"file":"amethyst-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : poignées rapprochées devant les hanches, pieds stables."},
+ 'amethyst-h:triext':{"file":"amethyst-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la machine : bras sur le même support et levier guidé."},
+ 'amethyst-h:overheadtri':{"file":"amethyst-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Triceps à la corde au-dessus de la tête : appuis et poulie fixes."},
+ 'amethyst-h:cablelat':{"file":"amethyst-h-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale à la poulie basse : une main et un câble, sans déplacement des appuis."},
+ 'amethyst-h:cablepress':{"file":"amethyst-h-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée à deux poulies : mêmes tours et appuis, les bras se déplient devant le buste."},
+ 'amethyst-h:cablecrunch':{"file":"amethyst-h-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à genoux : même corde à la poulie haute, le buste s’enroule."},
+ 'amethyst-h:cableflylow':{"file":"amethyst-h-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies basses : poignées de chaque côté puis rapprochées devant la poitrine."},
+ 'amethyst-h:cablecurl':{"file":"amethyst-h-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral : une poignée sur la poulie basse, coude près du corps."},
+ 'amethyst-h:ham':{"file":"amethyst-h-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : coussin au-dessus des cuisses et rouleau derrière les chevilles."},
+ 'amethyst-h:seatedcalf':{"file":"amethyst-h-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : l’avant des pieds reste au bord de la plateforme tandis que les talons montent."},
+ 'amethyst-h:split-squat':{"file":"amethyst-h-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied avant et banc stables, descente contrôlée."},
+ 'amethyst-h:strideWarm-3':{"file":"amethyst-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : trois orientations du pied levé, le pied d’appui reste planté."},
+ 'amethyst-h:mobilityHip':{"file":"amethyst-h-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : main en appui sur le montant et jambe libre d’avant en arrière."},
+ 'amethyst-h:strideCool-3':{"file":"amethyst-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout en retour au calme. Avis indépendant."},
  'amethyst-h:cablebarcurl':{"file":"amethyst-h-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la poulie basse : barre courte, coudes stables et câble relié à la base."},
  'amethyst-h:kick':{"file":"amethyst-h-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche sur machine : avant-bras sur le support, le rouleau accompagne la jambe."},
  'amethyst-h:straightpull':{"file":"amethyst-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus : barre reliée à la poulie haute, mains vers les cuisses."},
