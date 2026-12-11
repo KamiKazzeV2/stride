@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.14",
+  "currentVersion": "1.0.15",
   "entries": [
+    {
+      "version": "1.0.15",
+      "displayVersion": "1.0.15",
+      "summary": [
+        "En paysage, la photo et les deux silhouettes sont alignées et gardent les commandes de séance visibles. Le défilement Avant/Après reste dans le cadre central, et les silhouettes utilisent mieux la hauteur disponible en plein écran."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.14",
       "displayVersion": "1.0.14",

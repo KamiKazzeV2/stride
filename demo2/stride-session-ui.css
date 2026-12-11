@@ -322,3 +322,38 @@ body.training .stride-rep-target>small,body.training .stride-rep-target strong,b
 body.training .stride-rep-target .stride-rep-unit{display:block;color:var(--stride-muted,#a1b0aa);font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:650}
 body.training .stride-rep-target strong.stride-rep-fallback{font-size:clamp(15px,4vw,25px)}
 body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;max-width:100%;gap:1px}
+
+/* Landscape: the photo and the two fixed silhouettes share one visual height. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media{
+  --stride-land-pose:min(36dvh,var(--stride-fit-frame,180px),43cqw);
+  container-type:inline-size;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media>.stride-mannequin-track{
+  width:var(--stride-land-pose)!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-mannequin-frame{
+  height:var(--stride-land-pose)!important;max-height:none!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-fixed{
+  width:min(100%,calc(var(--stride-land-pose) * 1.82 + clamp(24px,6vw,52px)));
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-side{
+  width:calc(100cqh * .41)!important;height:calc(100cqh + 28px)!important;
+  grid-template-rows:100cqh 28px;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-side svg{
+  width:100%!important;height:100cqh!important;max-height:none!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media+.stride-avatar-preview-controls{
+  height:28px;min-height:28px;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-avatar-pose,
+ #strideLargeViewer .slv-stage .stride-avatar-pose{height:100%!important;max-height:none!important}
+ #strideBikePilotZones .stride-zone-modal-content .stride-bike-pilot-pair svg{
+  height:min(350px,calc(100dvh - 106px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;max-height:none!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content:has(.stride-zone-phase-picker) .stride-bike-pilot-pair svg{
+  height:min(300px,calc(100dvh - 162px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;
+ }
+}
