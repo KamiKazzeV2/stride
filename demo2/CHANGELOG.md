@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.10 — 2026-12-11
+- Les 20 avatars affichent leur prénom et leur énergie dans le choix d’avatar et l’explorateur. Les profils et thèmes restent inchangés.
+- Les zones travaillées s’affichent autour de l’image d’exercice pour chaque avatar, quand le mouvement est identifié. Touche une silhouette pour agrandir les deux vues. Le Guide ne change pas.
+
 ## V1.0.9
 - Vélo assis, Émeraude Homme : les silhouettes anonymisées montrent les quadriceps de face et les fessiers de dos, sans fond et alignées avec la photo.
 - Avant / Après reste dans le cadre central sans déplacer les silhouettes. En grand, ferme les zones travaillées avec la croix ou en glissant vers le bas.

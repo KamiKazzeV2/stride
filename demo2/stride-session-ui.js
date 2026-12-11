@@ -37,16 +37,9 @@ function strideAvatarPreviewSync(track){
  const label=track.children[i]?.querySelector('figcaption')?.textContent;
  if(phase&&label&&phase.textContent!==label)phase.textContent=label;
 }
-// Demo pilot: one approved artwork, one movement; keep profile and programme untouched.
-function strideBikePilotAvailable(k){
- return k==='bike'&&typeof d!=='undefined'&&strideTheme(d?.theme)==='green'&&stridePowerCharacter('green',d?.powerCharacter)==='male';
-}
-function strideBikePilotArt(back){
- return '<svg class="stride-bike-pilot-art" aria-hidden="true" viewBox="'+(back?'547':'245')+' 0 205 500"><image href="./stride-zones-emerald-bike.webp?v=1.0.13" width="1000" height="500"/></svg>';
-}
-function strideBikePilotSide(back){
- const side=back?'Dos':'Face',zones=back?'Fessiers':'Quadriceps';
- return '<button class="stride-bike-pilot-side '+(back?'stride-bike-pilot-back':'stride-bike-pilot-front')+'" type="button" aria-label="'+side+' : '+zones+' ; agrandir les zones travaillées" onclick="strideOpenBikePilotZones(this)">'+strideBikePilotArt(back)+'<span>'+side+'</span></button>';
+function strideBikePilotSide(data,back){
+ const side=back?'Dos':'Face',zones=strideZoneCaption(data,back);
+ return '<button class="stride-bike-pilot-side '+(back?'stride-bike-pilot-back':'stride-bike-pilot-front')+'" type="button" aria-label="'+esc(side+' : '+zones+' ; agrandir les zones travaillées')+'" data-zone-key="'+esc(data.key)+'" onclick="strideOpenBikePilotZones(this)">'+strideZoneMarkup(data,back)+'<span>'+side+'</span></button>';
 }
 function strideSwipeDownToClose(dx,dy){
  return dy>66&&dy>Math.abs(dx)*1.4&&(!window.visualViewport||window.visualViewport.scale<1.03);
@@ -54,8 +47,11 @@ function strideSwipeDownToClose(dx,dy){
 function strideOpenBikePilotZones(trigger){
  if(document.getElementById('strideBikePilotZones')?.open)return;
  const dlg=document.createElement('dialog');dlg.id='strideBikePilotZones';
+ const data=strideZoneSelection(trigger?.dataset.zoneKey);
+ if(!data)return;
  dlg.setAttribute('aria-labelledby','strideBikePilotZonesTitle');
- dlg.innerHTML='<header class="slv-head"><strong id="strideBikePilotZonesTitle" tabindex="-1" autofocus>Zones travaillées · Vélo assis</strong><button type="button" aria-label="Fermer">×</button></header><div class="stride-bike-pilot-pair"><figure>'+strideBikePilotArt(false)+'<figcaption>Face · Quadriceps</figcaption></figure><figure>'+strideBikePilotArt(true)+'<figcaption>Dos · Fessiers</figcaption></figure></div>';
+ const pair=[false,true].map(back=>'<figure>'+strideZoneMarkup(data,back)+'<figcaption>'+(back?'Dos':'Face')+' · '+esc(strideZoneCaption(data,back))+'</figcaption></figure>').join('');
+ dlg.innerHTML='<header class="slv-head"><strong id="strideBikePilotZonesTitle" tabindex="-1" autofocus>Zones travaillées · '+esc(strideExerciseTitle(data.key))+'</strong><button type="button" aria-label="Fermer">×</button></header><div class="stride-bike-pilot-pair">'+pair+'</div>';
  let touch=null;
  dlg.querySelector('button').onclick=()=>dlg.close();
  dlg.addEventListener('close',()=>{dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
@@ -71,7 +67,7 @@ function strideOpenBikePilotZones(trigger){
 }
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
- const pilot=strideBikePilotAvailable(k)?strideBikePilotSide(false)+strideBikePilotSide(true):'';
+ const zone=strideZoneSelection(k),pilot=zone?strideBikePilotSide(zone,false)+strideBikePilotSide(zone,true):'';
  const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
  const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
  const track='<div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div>';

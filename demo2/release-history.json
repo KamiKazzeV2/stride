@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.9",
+  "currentVersion": "1.0.10",
   "entries": [
+    {
+      "version": "1.0.10",
+      "displayVersion": "1.0.10",
+      "summary": [
+        "Les 20 avatars affichent leur prénom et leur énergie dans le choix d’avatar et l’explorateur. Les profils et thèmes restent inchangés.",
+        "Les zones travaillées s’affichent autour de l’image d’exercice pour chaque avatar, quand le mouvement est identifié. Touche une silhouette pour agrandir les deux vues. Le Guide ne change pas."
+      ],
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.9",
       "displayVersion": "1.0.9",
@@ -42,8 +51,8 @@
       "version": "1.0.4",
       "displayVersion": "1.0.4",
       "summary": [
-        "Exercices : les illustrations Émeraude Homme validées servent de référence visuelle à tous les avatars. En grand, touche l’image pour passer d’une pose à la suivante. Les programmes et les profils ne changent pas.",
-        "Coach et guides : 8 nouveaux exercices, avec illustrations et contrôle du matériel requis. Les séances déjà lancées ne changent pas."
+        "Coach et guides : huit nouveaux exercices proposés selon le matériel et la séance.",
+        "Exercices : les illustrations Émeraude Homme validées servent de référence visuelle à tous les avatars. En grand, touche l’image pour passer d’une pose à la suivante. Les programmes et les profils ne changent pas."
       ]
     },
     {
