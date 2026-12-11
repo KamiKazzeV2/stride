@@ -108,6 +108,8 @@ release_notes=['Catalogue officiel commun : partage de salles et confirmation de
 opening_notes=first_release_notes+release_notes
 shared_history=json.loads((src/'release-history.json').read_text())
 current_notes=MANNEQUIN_RELEASE_NOTES if edition=='mannequins' else opening_notes if version=='1.0.0' else next(row['summary'] for row in shared_history['entries'] if row['version']==version)
+if edition=='mannequins' and version=='1.1.1':
+    current_notes=['Les séances vidéo YouTube ne montrent plus de silhouettes. Les zones travaillées restent présentes sur les fiches d’exercices.']
 if version=='1.0.3':
     current_notes+=next((row['summary'] for row in shared_history['entries'] if row['version']=='1.0.2'),[])
 def changelog(s):
@@ -136,6 +138,9 @@ if edition=='mannequins':
         retained3,
         {'version':'1.0.0','displayVersion':'1.0','summary':opening_notes},
     ]
+    if version=='1.1.1':
+        entries.insert(1,{'version':'1.1.0','displayVersion':'1.1.0','summary':MANNEQUIN_RELEASE_NOTES,
+                          'date':'2026-12-11','status':'Issue de la Démo V1.0.16. Les données restent séparées.'})
     clean={'currentVersion':version,'entries':entries,
            'archiveNote':'Cet historique présente uniquement les sorties officielles. La Démo suit sa propre numérotation.'}
     (dst/'release-history.json').write_text(json.dumps(clean,ensure_ascii=False,indent=2)+'\n')
