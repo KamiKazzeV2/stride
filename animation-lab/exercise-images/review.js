@@ -6,6 +6,8 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'emerald-f:smithbench':{"file":"emerald-f-smithbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé guidé : butée fixe visible à la même hauteur sur les deux poses ; seule la barre coulisse."},
+ 'amethyst-f:smithbench':{"file":"amethyst-f-smithbench-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Développé guidé : butée fixe visible à la même hauteur sur les deux poses ; seule la barre coulisse."},
  'amethyst-f:preacher':{"file":"amethyst-f-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl au pupitre : coudes en appui et même barre EZ."},
  'amethyst-f:dead':{"file":"amethyst-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés s’allongent, repères stables au sol."},
  'amethyst-f:overheadtri':{"file":"amethyst-f-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde : appuis stables et même poulie."},
@@ -22,7 +24,6 @@ const variants={
  'amethyst-f:abduct':{"file":"amethyst-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction : coussins extérieurs, base de machine fixe."},
  'amethyst-f:hack':{"file":"amethyst-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : chariot sur rails et pieds sur le plateau."},
  'amethyst-f:pullover':{"file":"amethyst-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over assis à disques : même siège et même levier."},
- 'amethyst-f:smithbench':{"file":"amethyst-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé, barre sur rails et banc stable."},
  'amethyst-f:sideplank':{"file":"amethyst-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral, appui du coude et des pieds stable."},
  'amethyst-f:split-squat':{"file":"amethyst-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare, pied avant en appui et pied arrière sur le banc."},
  'amethyst-f:barpullover':{"file":"amethyst-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre sur banc, même poste et deux positions."},
@@ -132,7 +133,6 @@ const variants={
  'emerald-f:hammercurl':{"file":"emerald-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même position debout et deux haltères dans les deux poses."},
  'emerald-f:pec':{"file":"emerald-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté assis : mêmes poignées et appareil fixe dans les deux positions."},
  'emerald-f:legext':{"file":"emerald-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le rouleau accompagne les tibias, le dossier et les poignées restent fixes."},
- 'emerald-f:smithbench':{"file":"emerald-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : même banc, pieds stables, barre sur ses rails."},
  'emerald-f:row':{"file":"emerald-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage assis : poitrine en appui et pieds fixes, poignée ramenée aux côtes."},
  'emerald-f:sideplank':{"file":"emerald-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral : appuis constants, bassin relevé sur la seconde vue."},
  'amethyst-f:press':{"file":"amethyst-f-press-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Chest Press : même poste et trajectoire, tenue et ambiance Améthyste."},
