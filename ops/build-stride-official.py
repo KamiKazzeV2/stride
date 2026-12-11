@@ -3,6 +3,7 @@
 import argparse, json, re, shutil
 from pathlib import Path
 from stride_catalogue_build import catalogue_index, catalogue_script
+from stride_official_mannequins import prepare as prepare_mannequins, RELEASE_NOTES as MANNEQUIN_RELEASE_NOTES
 p=argparse.ArgumentParser()
 p.add_argument('source',type=Path)
 p.add_argument('output',type=Path)
@@ -18,11 +19,20 @@ label="1.0" if version=="1.0.0" else version
 if not re.fullmatch(r'[1-9]\d*\.\d+\.\d+',version):
     raise ValueError(f'Unsupported official version: {version}')
 shutil.copytree(src,dst,ignore=shutil.ignore_patterns('tests','avatars-validation.html'))
+edition_path=Path(__file__).with_name('stride-official-edition.txt')
+edition=edition_path.read_text().strip() if edition_path.is_file() else 'full'
+assert edition in ('full','mannequins'), edition
+if edition=='mannequins':
+    prepare_mannequins(dst,version)
+    src_meta_version=version
+else:
+    src_meta_version=demo_version
+
 def edit(name, func):
     file=dst/name
     file.write_text(func(file.read_text()))
 def index(s):
-    old='name="application-version" content="'+demo_version+'"'
+    old='name="application-version" content="'+src_meta_version+'"'
     assert s.count(old)==1
     s=s.replace(old,'name="application-version" content="'+version+'"')
     start=s.index('const strideStorageKey=')
@@ -97,7 +107,7 @@ release_notes=['Catalogue officiel commun : partage de salles et confirmation de
                'Accueil plus épuré : la version, le bouton Actualiser et son message se trouvent dans À propos.']
 opening_notes=first_release_notes+release_notes
 shared_history=json.loads((src/'release-history.json').read_text())
-current_notes=opening_notes if version=='1.0.0' else next(row['summary'] for row in shared_history['entries'] if row['version']==version)
+current_notes=MANNEQUIN_RELEASE_NOTES if edition=='mannequins' else opening_notes if version=='1.0.0' else next(row['summary'] for row in shared_history['entries'] if row['version']==version)
 if version=='1.0.3':
     current_notes+=next((row['summary'] for row in shared_history['entries'] if row['version']=='1.0.2'),[])
 def changelog(s):
@@ -115,6 +125,28 @@ def history(s):
     x['entries'].insert(0,{'version':version,'displayVersion':label,'summary':current_notes})
     return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 edit('release-history.json',history)
+if edition=='mannequins':
+    # Earlier official versions keep their own labels and published notes;
+    # neither provisional Demo versions nor the old Demo timeline are imported.
+    old3=next(row for row in shared_history['entries'] if row['version']=='1.0.3')
+    retained3={**old3,'summary':[*old3['summary'],*next(row['summary'] for row in shared_history['entries'] if row['version']=='1.0.2')]}
+    entries=[
+        {'version':version,'displayVersion':label,'summary':current_notes,'date':'2026-12-11',
+         'status':f'Issue de la Démo V{demo_version}. Les données restent séparées.'},
+        retained3,
+        {'version':'1.0.0','displayVersion':'1.0','summary':opening_notes},
+    ]
+    clean={'currentVersion':version,'entries':entries,
+           'archiveNote':'Cet historique présente uniquement les sorties officielles. La Démo suit sa propre numérotation.'}
+    (dst/'release-history.json').write_text(json.dumps(clean,ensure_ascii=False,indent=2)+'\n')
+    doc=['# STRIDE — Notes de version officielles','',clean['archiveNote'],'']
+    for entry in entries:
+        doc+=['## V'+entry['displayVersion'],*('- '+line for line in entry['summary'])]
+        if entry.get('status'): doc+=['',entry['status']]
+        doc+=['']
+    (dst/'CHANGELOG.md').write_text('\n'.join(doc))
+    edit('release-history.js',lambda s:s.replace("function chapter(entry) {","function chapter(entry) {\n    if (entry.version.startsWith('1.')) return 'Versions officielles';"))
+
 if a.icon:
     for name in ('icon-192.png','icon-512.png','apple-touch-icon.png'):
         shutil.copyfile(a.icon/name,dst/name)

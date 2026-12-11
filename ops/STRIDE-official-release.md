@@ -12,3 +12,8 @@
 - Le SQL Démo se génère avec `python3 ops/build-stride-demo-catalogue.py --sql`. Il applique la même règle à `demo_gyms` et `demo_equipment` et isole les signalements dans un schéma privé dédié. Rien n’est copié entre les deux environnements.
 
 - Convention d’affichage : la Démo conserve le numéro, Actualiser et son état à l’accueil ; l’officielle les affiche uniquement dans « À propos ». Le script de publication applique la convention à chaque nouvelle version.
+
+## Numérotation indépendante
+- La Démo suit les essais ; l’Officielle suit les sorties. Le commit source exact reste épinglé, sans recopier les données. Les notes officielles décrivent uniquement les changements livrés et indiquent la Démo source.
+- 1.1.0 utilise l’édition `mannequins` : les interactions, silhouettes, correctifs de rotation et séances ponctuelles viennent de la Démo ; les photos du Lab, les huit exercices qui en dépendent et les prénoms des avatars attendent la sortie visuelle.
+- Pour la future 1.2.0, attendre les images validées puis préparer l’édition complète à partir d’un instantané précis de la Démo ; vérifier la parité et l’isolation avant de changer le pointeur. Le niveau d’édition doit être explicite : ne pas faire pointer 1.1.0 sur une Démo ultérieure par défaut.
