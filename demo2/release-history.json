@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.18",
+  "currentVersion": "1.0.19",
   "entries": [
+    {
+      "version": "1.0.19",
+      "displayVersion": "1.0.19",
+      "summary": [
+        "Une rubrique Aide / FAQ dans le menu ☰ explique le démarrage, le déroulé d’une séance, les machines occupées ou absentes, les chronos et les sauvegardes."
+      ],
+      "date": "2026-12-12"
+    },
     {
       "version": "1.0.18",
       "displayVersion": "1.0.18",
