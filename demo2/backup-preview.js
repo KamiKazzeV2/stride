@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
  if(!location.pathname.includes('/demo2/')||window.StrideBackupPilot)return;
- const key='stride-demo-account-preview-v2';
+ const key=window.StrideGooglePilot?'stride-demo-account-google-live-v1':'stride-demo-account-preview-v2';
  const seen=new Set();
  const dismiss=id=>{seen.add(id);try{localStorage.setItem(key+'-'+id,'1')}catch{}};
  const dismissed=id=>{try{return seen.has(id)||localStorage.getItem(key+'-'+id)==='1'}catch{return seen.has(id)}};
@@ -42,14 +42,16 @@
     body+=button('Revoir les choix','back','stride-account-secondary');
    }
    dialog.innerHTML='<header class="stride-faq-head"><h2 id="strideBackupPreviewTitle">'+heading+'</h2><button class="stride-faq-close" type="button" aria-label="Fermer" data-account-action="close">×</button></header>'+
-    '<div class="stride-faq-list"><p class="stride-account-banner"><strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.</p>'+body+'</div>';
+    '<div class="stride-faq-list"><p class="stride-account-banner">'+(window.StrideGooglePilot?'<strong>Essai Démo.</strong> Google est la seule connexion réelle. Apple et e-mail restent des aperçus.':'<strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.')+'</p>'+body+'</div>';
    dialog.querySelector('.stride-faq-list').scrollTop=0;
    dialog.querySelector('.stride-faq-close').focus({preventScroll:true});
   }
   dialog.addEventListener('click',e=>{
    const action=e.target.closest('[data-account-action]')?.dataset.accountAction;
    if(action==='close')dialog.close();
-   if(['google','apple','email'].includes(action)){chosen=action;draw(action==='email'?'email':'provider')}
+   if(['google','apple','email'].includes(action)){
+    if(action==='google'&&window.StrideGooglePilot){dialog.close();window.StrideGooglePilot.start(mode);return;}
+    chosen=action;draw(action==='email'?'email':'provider')}
    if(['success','exists','reset','back'].includes(action))draw(action==='back'?'select':action);
    if(action==='recover'){mode='restore';draw();}
    if(action==='local'){dialog.remove();document.getElementById('profilepicker')?.remove();newProfile();}
@@ -61,7 +63,7 @@
  function check(){
   const id=profiles.current;
   if(!id||dismissed(id)||page!=='home'||document.body.dataset.page!=='home'||d.active||document.querySelector('dialog[open]'))return;
-  if(!profiles.items[id]?.name||profiles.items[id]?.email)return;
+  if(!profiles.items[id]?.name||profiles.items[id]?.email||window.StrideGooglePilot?.linked(id))return;
   show('link',true);
  }
  window.StrideBackupPreview={show,check};

@@ -1,0 +1,166 @@
+/* Live Google pilot restricted to STRIDE Démo. Off until both provider and exact callback are verified. */
+(()=>{
+'use strict';
+ const ready=true; // Google Démo, restricted server-side to the two approved testers.
+ if(!ready||location.origin!=='https://kamikazzev2.github.io'||!location.pathname.startsWith('/stride/demo2/'))return;
+ const core=window.StrideBackupCore, client=core.client({base:new URL(syncURL).origin,key:syncKey});
+ const pendingKey='stride-demo-google-pending-v1',prefix='stride-demo-google-backup-v1-', key=id=>prefix+id;
+ const read=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+ const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ let busy=false, syncing=false, saveTimer=null, retry=null, awaitingNew=null;
+ function dialog(title,lines,actions=[],force=false){
+  document.getElementById('strideGooglePilotDialog')?.remove();
+  const dlg=document.createElement('dialog');dlg.id='strideGooglePilotDialog';dlg.className='stride-faq stride-account-preview';dlg.setAttribute('aria-labelledby','strideGoogleHeading');
+  dlg.innerHTML='<header class="stride-faq-head"><h2 id="strideGoogleHeading"></h2></header><div class="stride-faq-list"></div>';
+  dlg.querySelector('h2').textContent=title;
+  const body=dlg.querySelector('.stride-faq-list');
+  for(const line of lines){const p=document.createElement('p');p.textContent=line;body.append(p);}
+  for(const [text,callback] of actions){
+   const b=document.createElement('button');b.type='button';b.textContent=text;
+   b.onclick=()=>{b.disabled=true;Promise.resolve().then(callback).catch(failure).finally(()=>{b.disabled=false});};body.append(b);
+  }
+  if(!force){
+   const b=document.createElement('button');b.type='button';b.textContent='Fermer';b.onclick=()=>dlg.close();body.append(b);
+  }
+  dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+  document.body.append(dlg);dlg.showModal();
+ }
+ function stop(){clearInterval(retry);localStorage.removeItem(pendingKey);}
+ function failure(e){const detail=e?.status===429?'Réessaie un peu plus tard.':e?.message||'Réessaie depuis la Démo.';
+  dialog('La sauvegarde n’a pas abouti',[detail,'Ton profil local n’a pas été effacé.']);}
+ async function start(mode){
+  if(busy)return;
+  if(mode==='link'&&!profiles.items[profiles.current])return;
+  const id=mode==='link'?profiles.current:null;
+  if(id)core.snapshot(profiles.items[id]);
+  busy=true;
+  try{
+   const launch=await client.prepareGoogle(new URL('backup-return.html',location.href));
+   put(pendingKey,{...launch.pending,id,mode});
+   clearInterval(retry);retry=setInterval(resume,2300);
+   location.assign(launch.url);
+  }finally{busy=false}
+ }
+ function checkRestoreRow(auth,row){if(!row||row.profile_id!==auth.user.id)throw Error('Sauvegarde incompatible avec le compte confirmé.');return core.restore(row.snapshot);}
+ async function backup(id,auth,revision){
+  const person=profiles.items[id];
+  if(!person)throw Error('Profil introuvable.');
+  const owner=auth.user.id;
+  const other=Object.keys(profiles.items).find(k=>k!==id&&read(key(k))?.auth?.user?.id===owner);
+  if(other)throw Error('Ce compte est déjà lié à un autre profil sur cet appareil.');
+  const snapshot=core.snapshot(person);
+  const row=await client.write(owner,person,revision,auth.access_token);
+  put(key(id),{auth,revision:row.revision,savedAt:row.updated_at,hash:JSON.stringify(snapshot)});
+  return row;
+ }
+ function savedStatus(id){
+  const s=read(key(id));return s?.problem|| (s?.revision?'Sauvegarde active · dernière copie le '+new Date(s.savedAt).toLocaleString('fr-FR'):'Sauvegarde non activée');
+ }
+ function updateStatus(){
+  const el=document.querySelector('[data-stride-live-backup]');
+  if(el)el.textContent=savedStatus(profiles.current);
+ }
+ function success(id){updateStatus();dialog('Sauvegarde activée',[savedStatus(id),'Profil, programme et séances pris en compte pour ce test Démo.']);}
+ function restore(auth,row){
+  const restored=checkRestoreRow(auth,row);
+  const existing=Object.keys(profiles.items).find(id=>read(key(id))?.auth?.user?.id===auth.user.id);
+  if(existing){dialog('Profil déjà présent',[restored.name+' est déjà sur cet appareil. Rien n’a été remplacé.']);return;}
+  if(d.active){dialog('Séance en cours',['Termine ta séance avant de récupérer un autre profil.']);return;}
+  const id=crypto.randomUUID(),next={items:{...profiles.items,[id]:restored},current:id};
+  // Persist the added profile before revealing it. Do not overwrite any local profile.
+  localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;d=next.items[id].data;
+  put(key(id),{auth,revision:row.revision,savedAt:row.updated_at,hash:JSON.stringify(core.snapshot(restored))});
+  document.getElementById('strideGooglePilotDialog')?.remove();
+  document.getElementById('profilepicker')?.remove();
+  bootProfile();
+  dialog('Profil récupéré',[restored.name+' a été ajouté à cet appareil. Ses séances et son programme sont disponibles.',savedStatus(id)]);
+ }
+ async function complete(p,auth){
+  if(!auth.user?.id)throw Error('Compte Google non confirmé.');
+  if(await client.allowed(auth.access_token)!==true)throw Error('Ce compte Google ne fait pas partie des deux comptes autorisés pour cet essai.');
+  const list=await client.list(auth.access_token);
+  const old=list.find(r=>r.profile_id===auth.user.id);
+  if(list.length>1||(list.length&&!old))throw Error('Les sauvegardes de ce compte doivent être vérifiées avant de continuer.');
+  if(old&&p.mode!=='link'){
+   const existing=checkRestoreRow(auth,old);
+   dialog(p.mode==='create'?'Un profil existe déjà':'Récupérer mon profil',
+    ['Compte confirmé : '+auth.user.email,'Profil disponible : '+existing.name+'.'],
+    [['Récupérer ce profil',()=>restore(auth,old)]]);
+   return;
+  }
+  if(p.mode==='restore'){
+   dialog('Aucune sauvegarde Démo',['Compte confirmé : '+auth.user.email,'Vérifie que c’est le compte utilisé sur ton autre appareil.']);return;
+  }
+  if(p.mode==='create'){
+   dialog('Compte Google confirmé',['Adresse : '+auth.user.email,'Tu peux maintenant créer ton profil Démo.'],
+    [['Configurer mon profil',()=>{
+     awaitingNew={auth,ids:new Set(Object.keys(profiles.items)),expires:Date.now()+600000};
+     document.getElementById('strideGooglePilotDialog')?.remove();document.getElementById('profilepicker')?.remove();
+     const attempt=awaitingNew;
+     return newProfile().then(()=>{attempt.form=document.getElementById('createprofile');
+      if(!attempt.form){awaitingNew=null;return;}
+      attempt.form.addEventListener('close',()=>{if(awaitingNew===attempt)awaitingNew=null;});
+     });
+    }]]);
+   return;
+  }
+  if(profiles.current!==p.id||!profiles.items[p.id]||d.active)throw Error('Reviens sur le profil d’origine, sans séance en cours, pour relancer l’association.');
+  const local=read(key(p.id));
+  if(local?.revision&&local.auth.user.id!==auth.user.id)throw Error('Ce profil est déjà associé à un autre compte.');
+  if(old&&!local?.revision){
+   dialog('Ce compte a déjà une sauvegarde',['Ton profil local n’a pas été modifié. Tu peux récupérer le profil lié sans écraser celui-ci.'],
+    [['Voir le profil associé',()=>restore(auth,old)]]);
+   return;
+  }
+  if(old&&local?.revision!==old.revision)throw Error('Une sauvegarde plus récente existe. Rien n’a été écrasé.');
+  const who=profiles.items[p.id].name;
+  dialog('Confirmer l’association',['Compte Google : '+auth.user.email,'Profil local : '+who,'L’essai copie le programme et le Journal dans la Démo. Pas de photos, de mesures, ni de notes libres.'],
+   [['Sauvegarder ce profil',async()=>{
+    if(profiles.current!==p.id)throw Error('Le profil a changé.');
+    await backup(p.id,auth,old?.revision);success(p.id);
+   }]]);
+ }
+ async function resume(){
+  const p=read(pendingKey);
+  if(!p||document.hidden||busy)return;
+  busy=true;
+  try{
+   if(Date.now()>p.expires){stop();throw Error('La confirmation a expiré. Relance la connexion Google.');}
+   const auth=await client.finish(p);
+   if(!auth)return;
+   stop();await complete(p,auth);
+  }catch(e){if(e.status===400||e.status===401)stop();failure(e);}
+  finally{busy=false;}
+ }
+ async function refreshBackup(id){
+  let s=read(key(id));const person=profiles.items[id];
+  if(!s?.revision||!person||!navigator.onLine||busy||syncing||s.problem)return;
+  syncing=true;
+  try{
+   if(JSON.stringify(core.snapshot(person))===s.hash)return;
+   if(!s.auth.expires_at||Date.now()/1000+60>=s.auth.expires_at){
+    const fresh=await client.refresh(s.auth);
+    if(fresh.user?.id!==s.auth.user.id||!fresh.access_token||!fresh.refresh_token)throw Error('Reconnecte ce compte pour reprendre la sauvegarde.');
+    s={...s,auth:{access_token:fresh.access_token,refresh_token:fresh.refresh_token,expires_at:fresh.expires_at,user:s.auth.user}};put(key(id),s);
+   }
+   await backup(id,s.auth,s.revision);
+  }catch(e){if(e.status===401||e.status===409||/plus récente|volumineuse/.test(e.message))put(key(id),{...s,problem:e.message});}
+  finally{syncing=false;updateStatus();}
+ }
+ function queue(){const id=profiles.current;clearTimeout(saveTimer);saveTimer=setTimeout(()=>refreshBackup(id),2600);}
+ const original=createNamedProfile;
+ createNamedProfile=async function(){
+  const attempt=awaitingNew?.form&&awaitingNew.form===document.getElementById('createprofile')?awaitingNew:null;
+  if(!attempt)awaitingNew=null;
+  await original();
+  if(!attempt||attempt!==awaitingNew||attempt.expires<Date.now())return;
+  const ids=Object.keys(profiles.items).filter(k=>!attempt.ids.has(k));
+  if(ids.length!==1||ids[0]!==profiles.current||document.getElementById('createprofile'))return;
+  awaitingNew=null;
+  try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
+ };
+ window.StrideGooglePilot={start:mode=>start(mode).catch(failure),queue,savedStatus,linked:id=>!!read(key(id))?.revision};
+ if(read(pendingKey)){retry=setInterval(resume,2300);resume();}
+ addEventListener('focus',()=>{resume();queue()});addEventListener('online',queue);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){resume();queue();}});
+})();
