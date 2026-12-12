@@ -38,7 +38,19 @@
    const launch=await client.prepareGoogle(new URL('backup-return.html',location.href));
    put(pendingKey,{...launch.pending,id,mode});
    clearInterval(retry);retry=setInterval(resume,2300);
-   location.assign(launch.url);
+   if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){
+    location.assign(launch.url);
+   }else{
+    // Private Safari can isolate a replacement tab. Keep the initiating page open.
+    dialog('Reprendre dans cet onglet',['Ouvre Google dans un nouvel onglet. Une fois connecté, reviens ici avec le sélecteur d’onglets. Ne ferme pas cet onglet STRIDE.']);
+    const body=document.querySelector('#strideGooglePilotDialog .stride-faq-list');
+    const anchor=document.createElement('a');anchor.className='stride-google-launch';
+    anchor.href=launch.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
+    anchor.textContent='Ouvrir Google';
+    const go=()=>{anchor.textContent='Rouvrir Google';};anchor.addEventListener('click',go);
+    body.insertBefore(anchor,body.lastElementChild);
+    anchor.focus({preventScroll:true});
+   }
   }finally{busy=false}
  }
  function checkRestoreRow(auth,row){if(!row||row.profile_id!==auth.user.id)throw Error('Sauvegarde incompatible avec le compte confirmé.');return core.restore(row.snapshot);}
