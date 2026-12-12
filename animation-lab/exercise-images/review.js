@@ -1,4 +1,4 @@
-import {makeExerciseFrames} from './pose-frame.js?v=1.91.2';
+import {makeExerciseFrames} from './pose-frame.js?v=1.92.97';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -693,7 +693,7 @@ const variants={
  'emerald-h:cableflyhigh':{file:'emerald-cableflyhigh-r2.webp',rev:2,width:1774,height:887,note:"Poulies hautes fixes, câbles distincts, mains ramenées vers le bas."},
  'emerald-h:dead':{file:'emerald-dead-r5.webp',rev:5,width:1774,height:887,note:"Vue plongeante pour distinguer l’extension du bras et de la jambe opposée."},
  'emerald-h:triext':{file:'emerald-triext-r1.webp',rev:1,width:1774,height:887,note:"Coudes sur le coussin et les deux poignées basculent autour du même pivot."},
- 'emerald-h:bird':{file:'emerald-bird-r4.webp',rev:4,width:2172,height:724,note:"Extension du bras et de la jambe opposée, appuis mains et genoux."},
+ 'emerald-h:bird':{file:'emerald-bird-r4.webp',rev:5,width:2172,height:724,oppositeFile:'emerald-bird-opposite-r5.webp',labels:['Centre','Côté A','Côté B'],note:"Extension du bras et de la jambe opposée, appuis mains et genoux."},
  'emerald-h:strideCorePlay-2':{"file":"emerald-strideCorePlay-2-r5.webp","rev":5,"width":1536,"height":768,"columns":2,"note":"Bird Dog : deux carrés, présentation de la position de départ puis extension du bras et de la jambe opposée. Alterner les côtés."},
  'emerald-h:cablepress':{file:'emerald-cablepress-r2.webp',rev:2,width:1774,height:887,note:"Appuis fixes, poussée vers l’avant et hausse des deux charges."},
  'emerald-h:sandbaglift':{"file":"emerald-sandbaglift-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Même sac et même prise ; les pieds restent entiers dans le cadre."},
@@ -983,7 +983,9 @@ export function mount(panel){
   dlg.querySelector('form').onsubmit=e=>{e.preventDefault();const n=memo.value.trim();if(!n){memo.focus();return;}dlg.close();vote(x,v,'fix',n);};
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();memo.focus();
  }
+ let poseTimer;
  function render(){
+  clearInterval(poseTimer);
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
   try{localStorage.setItem(POSITION,JSON.stringify({avatar:avatar.value,filter:filter.value,search:search.value,id:x?.id||''}))}catch{}
   const active=!!(filter.value||search.value.trim());
@@ -1013,13 +1015,14 @@ export function mount(panel){
    const toggles=document.createElement('div');toggles.className='img-review-pose';
    const stage=document.createElement('div');stage.className='img-review-stage';
    const frame=document.createElement('div');frame.className='img-review-frame';frame.tabIndex=0;
-   const count=v.columns??2;
+   const sourceCount=v.columns??2;
+   const count=sourceCount+(v.oppositeFile?1:0);
    const keys=['left','right','third'].slice(0,count);
    const names=count===3?['Avant','Milieu','Après']:['Avant','Après'];
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count,lockBaseFrom:v.lockBaseFrom});
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined});
    frame.append(framed.svg);
    const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
@@ -1027,11 +1030,29 @@ export function mount(panel){
     frame.dataset.pose=pose;framed.select(pose==='both'?null:Math.max(keys.indexOf(pose),0));
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
-   for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{pose=key;selectPose()};toggles.append(b);}
+   const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
+   const loopButton=v.oppositeFile?document.createElement('button'):null;
+   if(loopButton){
+    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés');
+    const order=['left','right','left','third'];
+    const startLoop=()=>{
+     stopLoop();let step=0;
+     pose=order[step];selectPose();loopButton.setAttribute('aria-pressed','true');
+     poseTimer=setInterval(()=>{
+      if(!frame.isConnected||!frame.getClientRects().length){stopLoop();return;}
+      if(document.hidden)return;
+      step=(step+1)%order.length;pose=order[step];selectPose();
+     },1000);
+    };
+    loopButton.onclick=()=>poseTimer?stopLoop():startLoop();
+    loopButton.setAttribute('aria-pressed','false');
+   }
+   for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{stopLoop();pose=key;selectPose()};toggles.append(b);}
+   if(loopButton)toggles.append(loopButton);
    if(v.note||x.images?.length){const b=document.createElement('button');b.type='button';b.textContent='Référence';b.onclick=()=>referenceDialog(x,v);toggles.append(b);}
    const act=kind=>kind==='fix'?fixDialog(x,v):vote(x,v,kind);
    const shortcuts=document.createElement('div');shortcuts.className='img-review-votes';
-   const play=bindReviewGestures(frame,{flip:()=>{if(count>1){pose=keys[(keys.indexOf(pose)+1)%count];selectPose()}},vote:act,preview:(kind,committed)=>{
+   const play=bindReviewGestures(frame,{flip:()=>{stopLoop();if(count>1){pose=keys[(keys.indexOf(pose)+1)%count];selectPose()}},vote:act,preview:(kind,committed)=>{
     for(const b of shortcuts.children){b.dataset.preview=String(b.dataset.action===kind);b.dataset.confirming=String(b.dataset.action===kind&&committed);}
    }});
    for(const [key,label,icon] of [['bad','Incorrect','✕'],['fix','À reprendre','✎'],['ok','Validé','✓']]){
