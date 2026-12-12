@@ -5,7 +5,7 @@
       "version": "1.0.20",
       "displayVersion": "1.0.20",
       "summary": [
-        "Un aperçu de la future sauvegarde présente la demande d’e-mail et l’état après activation. Aucun e-mail ni aucune donnée ne sont envoyés."
+        "Un aperçu montre la demande d’e-mail et l’état de la sauvegarde. Un essai volontaire permet de tester l’activation et la récupération sur la Démo uniquement."
       ],
       "date": "2026-12-12"
     },

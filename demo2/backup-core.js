@@ -1,0 +1,89 @@
+/* STRIDE Démo cloud-backup transport. No authenticated data is read before explicit confirmation. */
+(function(root){
+'use strict';
+const HEX=/^[0-9a-f]{64}$/;
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ascii=x=>new TextEncoder().encode(x);
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
+const digest=x=>crypto.subtle.digest('SHA-256',ascii(x)).then(x=>new Uint8Array(x));
+const b64=x=>btoa(String.fromCharCode(...x)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const compact=x=>JSON.parse(JSON.stringify(x));
+const keys=(obj,allowed)=>Object.fromEntries(allowed.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]));
+function snapshot(p){
+ if(!plain(p?.data)||typeof p.name!=='string'||!p.name.trim())throw Error('Profil invalide.');
+ const d=p.data;
+ if(d.birthDate && new Date(d.birthDate+'T00:00:00')>new Date(new Date().setFullYear(new Date().getFullYear()-18)))throw Error('Cet essai de sauvegarde est réservé aux profils adultes.');
+ const data=keys(d,['theme','powerCharacter','level','focus','secondary','gym','strideGymConfirmed','strideGoalsConfirmed','lastDuration','coachScreen','coachRestrictions','movementRestrictions','painExcluded','homeMode','videoLang','videoPace']);
+ if(plain(d.program)){
+  data.program=keys(d.program,['id','name','focus','secondary','weeks','frequency','completed','total','started','gym','method','pool','sports','sportPriority','sportFrequency','eventName','eventDate','phase','focusLevel']);
+  const series=values=>(Array.isArray(values)?values:[]).filter(plain).map(row=>{
+   const value=keys(row,['id','session','date','start','end','partial','completed','programSession','sessionNumber']);
+   value.feedback=keys(plain(row.feedback)?row.feedback:{},['fatigue','difficulty','stopReason']);
+   return value;
+  });
+  data.program.sessions=series(d.program.sessions);
+  data.program.partialSessions=series(d.program.partialSessions);
+  data.program.changes=[];
+ }
+ data.history=(Array.isArray(d.history)?d.history:[]).filter(plain).map(h=>{
+  const z=keys(h,['start','end','programId','programSession','sessionNumber','sessionName','gym','status','partial','shortened','cancelled','plan','originalPlan','duration','supplemental','oneOff','once','sessionKind','progressionAdvanced','stoppedAt','pausedMs','skips','logs']);
+  z.logs=(Array.isArray(z.logs)?z.logs:[]).filter(plain).map(row=>keys(row,['k','gym','at','set','sets','reps','kg','durationSeconds','status','feel']));
+  return z;
+ });
+ const out=compact({format:'stride-demo-1',name:p.name.trim().slice(0,80),data});
+ if(ascii(JSON.stringify(out)).length>220000)throw Error('La sauvegarde est trop volumineuse.');
+ return out;
+}
+function restore(raw){
+ if(!plain(raw)||raw.format!=='stride-demo-1'||typeof raw.name!=='string'||!plain(raw.data)||!Array.isArray(raw.data.history))
+  throw Error('Sauvegarde incompatible.');
+ const clean=snapshot(raw);
+ return {name:clean.name,data:{settings:{},active:null,health:[],photos:[],...clean.data}};
+}
+function client({base,key,fetcher=root.fetch.bind(root)}){
+ const req=async(path,{body,token,method=body?'POST':'GET',headers={}}={})=>{
+  const res=await fetcher(base+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  let result=null;try{result=await res.json()}catch{}
+  if(!res.ok){const e=new Error('Connexion ou sauvegarde indisponible.');e.code=result?.error_code||result?.code||'';e.status=res.status;throw e;}return result;
+ };
+ const rpc=(method,body)=>req('/rest/v1/rpc/stride_backup_demo_'+method,{body});
+ return {
+  async prepare(email,returnUrl){
+   const poll=random(),v=random(),state=hex(await digest(poll)), challenge=b64(await digest(v));
+   if(!await rpc('begin',{p_state:state}))throw Error('Impossible de démarrer la confirmation.');
+   const redirect=new URL(returnUrl);redirect.searchParams.set('s',state);
+   await req('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect.href),{body:{email,create_user:true,code_challenge:challenge,code_challenge_method:'s256'}});
+   return {poll,v,email,expires:Date.now()+570000};
+  },
+  async deliver(state,code){
+   if(!HEX.test(state)||!/^[a-zA-Z0-9_-]{20,180}$/.test(code))return false;
+   return rpc('deliver',{p_state:state,p_code:code});
+  },
+  async finish(p){
+   if(p.expires<=Date.now())throw Error('Ce lien a expiré. Demande un nouveau lien.');
+   const code=await rpc('receive',{p_poll:p.poll});if(!code)return null;
+   const session=await req('/auth/v1/token?grant_type=pkce',{body:{auth_code:code,code_verifier:p.v}});
+   const email=session?.user?.email;
+   if(!session?.access_token||!email||email.toLowerCase()!==p.email.toLowerCase()||!session?.user?.email_confirmed_at)
+    throw Error('Adresse non confirmée. Aucune donnée envoyée.');
+   return session;
+  },
+  refresh(session){return req('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:session.refresh_token}})},
+  list(token){return req('/rest/v1/stride_demo_profile_backups?select=profile_id,snapshot,updated_at,revision&order=updated_at.desc',{token})},
+  async write(id,p,revision,token){
+   if(!uuid.test(id))throw Error('Identifiant de sauvegarde invalide.');
+   const path='/rest/v1/stride_demo_profile_backups', headers={Prefer:'return=representation'};
+   const snapshotValue=snapshot(p);
+   const patch=revision?{snapshot:snapshotValue,revision:revision+1,updated_at:new Date().toISOString()}:{profile_id:id,snapshot:snapshotValue};
+   const saved=await req(path+(revision?'?profile_id=eq.'+id+'&revision=eq.'+revision:''),{token,body:patch,method:revision?'PATCH':'POST',headers});
+   if(!Array.isArray(saved)||saved.length!==1||saved[0].profile_id!==id)
+    throw Error('Une version plus récente existe. Cette copie locale est conservée.');
+   return saved[0];
+  }
+ };
+}
+const api={client,snapshot,restore};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StrideBackupCore=api;
+})(globalThis);
