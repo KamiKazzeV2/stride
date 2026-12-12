@@ -11,7 +11,40 @@ const b64=x=>btoa(String.fromCharCode(...x)).replace(/=/g,'').replace(/\+/g,'-')
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const compact=x=>JSON.parse(JSON.stringify(x));
 const keys=(obj,allowed)=>Object.fromEntries(allowed.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]));
-function snapshot(p){
+const workoutKeys=['start','plan','originalPlan','i','s','mins','targetMinutes','plannedMinutes','gym','originalGym','skips','sets','programId','programName','programNumber','programTotal','sessionNumber','sessionKind','sessionName','supplemental','pausedMs','shortened','partial','stoppedAt'];
+const onceKeys=['focus','easy','effort','effortApplied','noArm','noJump','duration','done','percent','status','start'];
+const logKeys=['k','gym','at','date','set','sets','reps','kg','durationSeconds','plannedSeconds','status','feel','reason'];
+const exerciseKey=/^[A-Za-z0-9_-]{1,80}$/;
+const onlyMap=(obj,allowed)=>Object.fromEntries(Object.entries(plain(obj)?obj:{}).filter(([k,v])=>exerciseKey.test(k)&&plain(v)).map(([k,v])=>[k,keys(v,allowed)]));
+const asList=x=>Array.isArray(x)?x:[];
+const recoverable=a=>plain(a)&&Array.isArray(a.plan)&&a.plan.length>0&&a.plan.length<=80&&a.plan.every(k=>typeof k==='string'&&exerciseKey.test(k))&&Number.isInteger(a.i)&&a.i>=0&&a.i<=a.plan.length&&Number.isInteger(a.s)&&a.s>=0&&Number.isFinite(a.start);
+function packWorkout(a,t){
+ if(!recoverable(a))return null;
+ const state=keys(a,workoutKeys);
+ state.logs=asList(a.logs).filter(plain).map(x=>keys(x,logKeys));
+ state.skips=asList(a.skips).filter(k=>typeof k==='string'&&exerciseKey.test(k));
+ state.skipEvents=asList(a.skipEvents).filter(plain).map(x=>keys(x,['k','reason','replacement','date','completed']));
+ state.deferred=asList(a.deferred).filter(x=>typeof x==='string'||plain(x)).map(x=>typeof x==='string'?x:keys(x,['k','i','s','attempt','reason','prior']));
+ for(const k of ['prescription','originalPrescription','setAdjustments'])state[k]=onlyMap(a[k],['sets','reps','rest','minutes','holdSeconds','intensity']);
+ state.videoMeta=onlyMap(a.videoMeta,['id','videoId','seconds','duration','channel','title']);
+ if(plain(a.feedback))state.feedback=keys(a.feedback,['stopReason','fatigue','difficulty']);
+ if(plain(a.once))state.once=keys(a.once,onceKeys);
+ const timer=a.cardioTimer, k=a.plan[a.i];
+ const clock=plain(timer)&&timer.index===a.i&&timer.k===k&&Number.isFinite(timer.start)&&Number.isFinite(timer.end)&&timer.end>timer.start?
+  {...keys(timer,['index','k','series']),ms:Math.max(0,t-timer.start),targetMs:timer.end-timer.start}:null;
+ return compact({capturedAt:t, state, restMs:Number.isFinite(a.rest)?Math.max(0,a.rest-t):0, clock});
+}
+function unpackWorkout(draft,now=Date.now()){
+ if(!plain(draft)||!recoverable(draft.state)||!Number.isFinite(draft.capturedAt))return null;
+ const a=compact(draft.state),t=draft.clock;
+ a.pausedMs=(a.pausedMs||0)+Math.max(0,now-draft.capturedAt);
+ a.rest=Number.isFinite(draft.restMs)&&draft.restMs>0?now+Math.min(draft.restMs,3600000):0;
+ if(t&&Number.isFinite(t.ms)&&Number.isFinite(t.targetMs)&&t.targetMs>0&&t.index===a.i&&t.k===a.plan[a.i]){
+  a.cardioTimer={...keys(t,['index','k','series']),start:now-Math.max(0,t.ms),end:now-Math.max(0,t.ms)+t.targetMs};
+ }
+ return a;
+}
+function snapshot(p,now=Date.now()){
  if(!plain(p?.data)||typeof p.name!=='string'||!p.name.trim())throw Error('Profil invalide.');
  const d=p.data;
  if(d.birthDate && new Date(d.birthDate+'T00:00:00')>new Date(new Date().setFullYear(new Date().getFullYear()-18)))throw Error('Cet essai de sauvegarde est réservé aux profils adultes.');
@@ -32,6 +65,9 @@ function snapshot(p){
   z.logs=(Array.isArray(z.logs)?z.logs:[]).filter(plain).map(row=>keys(row,['k','gym','at','set','sets','reps','kg','durationSeconds','status','feel']));
   return z;
  });
+ if(plain(d.strideOnce))data.strideOnce=keys(d.strideOnce,onceKeys);
+ const draft=packWorkout(d.active,now);
+ if(draft)data.strideBackupRecovery=draft;
  const out=compact({format:'stride-demo-1',name:p.name.trim().slice(0,80),data});
  if(ascii(JSON.stringify(out)).length>220000)throw Error('La sauvegarde est trop volumineuse.');
  return out;
@@ -40,6 +76,12 @@ function restore(raw){
  if(!plain(raw)||raw.format!=='stride-demo-1'||typeof raw.name!=='string'||!plain(raw.data)||!Array.isArray(raw.data.history))
   throw Error('Sauvegarde incompatible.');
  const clean=snapshot(raw);
+ const draft=raw.data.strideBackupRecovery;
+ if(plain(draft)&&recoverable(draft.state)&&Number.isFinite(draft.capturedAt)){
+  // Keep the draft parked until the person explicitly resumes; never start timers during restore.
+  const safe=packWorkout(unpackWorkout(draft,draft.capturedAt),draft.capturedAt);
+  if(safe)clean.data.strideBackupRecovery=safe;
+ }
  return {name:clean.name,data:{settings:{},active:null,health:[],photos:[],...clean.data}};
 }
 function client({base,key,fetcher=root.fetch.bind(root)}){
@@ -104,6 +146,6 @@ function client({base,key,fetcher=root.fetch.bind(root)}){
   }
  };
 }
-const api={client,snapshot,restore};
+const api={client,snapshot,restore,unpackWorkout};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StrideBackupCore=api;
 })(globalThis);

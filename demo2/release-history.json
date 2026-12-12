@@ -5,7 +5,8 @@
       "version": "1.0.20",
       "displayVersion": "1.0.20",
       "summary": [
-        "Essai Google réel, réservé aux comptes de test autorisés : associer, créer ou récupérer un profil Démo. Apple et e-mail avec mot de passe restent en aperçu."
+        "Essai Google réel, réservé aux comptes de test autorisés : associer, créer ou récupérer un profil Démo. Apple et e-mail avec mot de passe restent en aperçu.",
+        "La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre."
       ],
       "date": "2026-12-12"
     },

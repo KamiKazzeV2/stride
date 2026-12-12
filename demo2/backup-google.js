@@ -94,7 +94,25 @@
   document.getElementById('strideGooglePilotDialog')?.remove();
   document.getElementById('profilepicker')?.remove();
   bootProfile();
-  dialog('Profil récupéré',[restored.name+' a été ajouté à cet appareil. Ses séances et son programme sont disponibles.',savedStatus(id)]);
+  const draft=restored.data.strideBackupRecovery;
+  dialog('Profil récupéré',[restored.name+' a été ajouté à cet appareil. Ses séances et son programme sont disponibles.',savedStatus(id),...(draft?['Une séance était en cours lors de la dernière copie. Elle est en pause sur cet appareil.']:[])],
+    draft?[['Reprendre la séance ici',()=>resumeWorkout(id)]]:[]);
+ }
+ function resumeWorkout(id=profiles.current){
+  if(profiles.current!==id||d.active||!d.strideBackupRecovery)return;
+  const draft=d.strideBackupRecovery;
+  const a=core.unpackWorkout(draft);
+  if(!a)throw Error('État de séance non récupérable.');
+  if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')
+   throw Error('Vérifie tes restrictions avant de reprendre.');
+  if(a.partial||a.feedback?.stopReason==='pain'||a.logs.some(row=>row.feel==='pain'))
+   throw Error('Cette séance a déjà été interrompue. Vérifie le Journal et la raison de l’arrêt avant de reprendre.');
+  if(a.plan.slice(a.i).some(k=>!safeAvailable(k)))
+   throw Error('Des exercices ne sont plus disponibles dans la salle sélectionnée. La copie de la séance est conservée.');
+  if(!confirm('Reprendre cette séance sur cet appareil ? Ne la poursuis pas en même temps sur l’autre téléphone.'))return;
+  d.active=a;delete d.strideBackupRecovery;
+  document.getElementById('strideGooglePilotDialog')?.remove();
+  save();show('train');
  }
  async function complete(p,auth){
   if(!auth.user?.id)throw Error('Compte Google non confirmé.');
@@ -155,7 +173,7 @@
  }
  async function refreshBackup(id){
   let s=read(key(id));const person=profiles.items[id];
-  if(!s?.revision||!person||!navigator.onLine||busy||syncing||s.problem)return;
+  if(!s?.revision||!person||person.data?.strideBackupRecovery||!navigator.onLine||busy||syncing||s.problem)return;
   syncing=true;
   try{
    if(JSON.stringify(core.snapshot(person))===s.hash)return;
@@ -180,8 +198,10 @@
   awaitingNew=null;
   try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
  };
- window.StrideGooglePilot={start:mode=>start(mode).catch(failure),queue,savedStatus,linked:id=>!!read(key(id))?.revision};
+ window.StrideGooglePilot={start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
  if(readPending()){retry=setInterval(resume,2300);resume();}
+ // Clock ticks are not local save() events. Checkpoint the running effort at a bounded cadence.
+ setInterval(()=>{if(!document.hidden&&d.active&&!d.active.partial&&(d.active.cardioTimer||d.active.rest>Date.now()))queue();},30000);
  addEventListener('focus',()=>{resume();queue()});addEventListener('online',queue);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){resume();queue();}});
 })();

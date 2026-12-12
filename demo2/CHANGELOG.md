@@ -7,6 +7,8 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/
 ## V1.0.20
 - Essai Google réel, réservé aux comptes de test autorisés : associer, créer ou récupérer un profil Démo. Apple et e-mail avec mot de passe restent en aperçu.
 
+- La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre.
+
 ## V1.0.19
 - Le menu Aide / FAQ inclut un mode d’emploi complet et explique comment le coach prépare et adapte les séances, en plus des questions pratiques.
 
