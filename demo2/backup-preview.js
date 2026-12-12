@@ -12,7 +12,8 @@
    (done?'<p>La première sauvegarde est terminée. Ton profil, ton programme, tes séances et ta progression pourront être récupérés sur un autre téléphone.</p><p><strong>Dernière sauvegarde :</strong> aujourd’hui à 13 h 50 (exemple)</p><p>Tu retrouveras cet état dans <strong>Modifier mon profil</strong>.</p><button type="button" data-preview-back>Revoir la demande d’e-mail</button>':
    '<p>Ajoute ton e-mail pour sauvegarder ton profil, ton programme, tes séances et ta progression. Si ton téléphone casse ou si tu en changes, tu pourras les récupérer avec cette même adresse.</p><label>Adresse e-mail de sauvegarde<input type="email" placeholder="ton-adresse@exemple.fr" disabled></label><p><small>Dans la version finale, tu recevras un lien pour confirmer que c’est bien ton adresse.</small></p><button type="button" data-preview-done>Voir l’écran de confirmation</button><button type="button" data-preview-real>Tester la vraie sauvegarde</button><button type="button" data-preview-close>Plus tard</button>')+'</div>';
   dialog.querySelector('.stride-faq-close').onclick=()=>dialog.close();
-  dialog.querySelector('[data-preview-real]')?.addEventListener('click',()=>window.strideEnableBackupPilot());
+  const real=dialog.querySelector('[data-preview-real]');
+  if(window.strideEnableBackupPilot)real?.addEventListener('click',()=>window.strideEnableBackupPilot());else real?.remove();
   dialog.querySelector('[data-preview-close]')?.addEventListener('click',()=>dialog.close());
   dialog.querySelector('[data-preview-done]')?.addEventListener('click',()=>draw(dialog,true));
   dialog.querySelector('[data-preview-back]')?.addEventListener('click',()=>draw(dialog,false));

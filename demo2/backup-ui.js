@@ -2,7 +2,8 @@
 (()=>{
 'use strict';
  const flag='stride-demo-backup-pilot', deferred='stride-demo-backup-reminders', pendingKey=flag+'-pending';
- if(!location.pathname.includes('/demo2/'))return;
+ const demoEmailRedirectReady=false; // Enable only after Supabase accepts the exact callback path.
+ if(!location.pathname.includes('/demo2/')||!demoEmailRedirectReady)return;
  const query=new URLSearchParams(location.search);
  if(query.get('sauvegarde-test')==='1')localStorage.setItem(flag,'1');
  window.strideEnableBackupPilot=()=>{localStorage.setItem(flag,'1');location.reload()};
