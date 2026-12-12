@@ -1273,26 +1273,38 @@ function routeFaq(){
  const dlg=document.createElement('dialog');
  dlg.id='strideFaq';dlg.className='stride-faq';dlg.setAttribute('aria-labelledby','strideFaqTitle');
  const sections=[
-  ['Bien démarrer',[
-   ['Comment créer mon premier programme ?', 'Crée ton profil, choisis ton avatar et ta salle, puis ouvre Objectifs. Indique ce que tu veux travailler, ton rythme et tes disponibilités. Le coach te propose un programme. Avant chaque séance, choisis le temps dont tu disposes et appuie sur « C’est parti ».'],
-   ['Ma salle n’apparaît pas. Je fais quoi ?', 'Dans le menu ☰, ouvre Gestion des salles. Cherche ta salle avec sa ville pour éviter un doublon. Si elle n’existe pas, ajoute-la. Tu peux ensuite consulter ou régler son matériel dans Inventaire des équipements.'],
-   ['À quoi sert l’avatar ?', 'Il donne ses couleurs à l’appli et se transforme au fil du programme. Tu peux le changer sans recommencer tes séances.']
+  ["Le mode d’emploi",[
+   ["Comment utiliser STRIDE, de la première ouverture au bilan ?", "1. Crée ton profil, choisis ton avatar et sélectionne ta salle.\n2. Dans Objectifs, indique ce que tu veux travailler, le nombre de semaines et ton rythme. Valide pour créer ton programme.\n3. Sur l’accueil, choisis le temps dont tu disposes aujourd’hui, puis touche « C’est parti ».\n4. Suis les exercices un par un : fais la série ou lance le chrono, enregistre ce que tu as fait, puis passe à la suite.\n5. En fin de séance, enregistre ton bilan. Tu retrouves la séance dans le Journal et la suite de ton programme dans Parcours."],
+   ["Quelle est la différence entre programme, séance, exercice et série ?", "Le programme, c’est le plan sur plusieurs semaines. Par exemple, 8 semaines à 3 séances par semaine représentent 24 séances prévues. Une séance regroupe les exercices du jour. Pour chaque exercice, STRIDE indique soit une durée, soit des séries avec des répétitions ou une durée de maintien."],
+   ["À quoi sert l’avatar ?", "Il donne ses couleurs à l’appli et se transforme au fil du programme. Tu peux le changer sans recommencer tes séances."],
+   ["Ma salle n’apparaît pas. Je fais quoi ?", "Dans le menu ☰, ouvre Gestion des salles. Cherche ta salle avec sa ville pour éviter un doublon. Si elle n’existe pas, ajoute-la. Tu peux ensuite consulter ou régler son matériel dans Inventaire des équipements."],
+   ["Puis-je m’entraîner à la maison ?", "Oui. Choisis Maison comme lieu d’entraînement et renseigne ce que tu as, par exemple un tapis, des haltères ou des élastiques. Le coach s’appuie sur cet inventaire. Ton inventaire maison est privé."]
   ]],
-  ['Pendant la séance',[
-   ['Comment suivre un exercice ?', 'Le coach indique les séries et les répétitions ou la durée à viser. Dans Guide, tu retrouves l’installation, le mouvement et les erreurs à éviter. Pour les séries, note la charge utilisée et les répétitions faites, puis valide la série. Le chrono de repos apparaît avant la suite.'],
-   ['La machine est occupée. Je fais quoi ?', 'Choisis « Occupé » pour reporter l’exercice plus tard dans la séance. Si la machine est encore prise quand il revient, tu peux le signaler à nouveau ou choisir de passer cet exercice. Ne signale pas une absence pour une machine simplement occupée.'],
-   ['La machine n’existe pas dans ma salle. Comment le signaler ?', 'Choisis « Machine absente » si tu ne la trouves pas. Au premier signalement, elle passe « À vérifier ». Au deuxième signalement lors d’une autre séance, même si c’est toi qui le fais, elle passe « Absente » et le coach arrête de la proposer dans cette salle.'],
-   ['Que signifie le « + » sur un chrono ?', 'Quand le temps prévu est atteint, le gros compteur affiche le temps total et le petit « + » indique le bonus. Si l’objectif était 6 minutes et que tu valides à 6 min 35 s, le journal enregistre 6 min 35 s. Le chrono de repos, lui, ne compte pas de bonus.']
+  ["Comment fonctionne le coach ?",[
+   ["Comment le coach choisit-il mes exercices ?", "Pense à STRIDE comme à un GPS : tes objectifs donnent la destination, le programme trace la route, et le coach ajuste la séance au moment de partir. Il tient compte du type de séance prévu, de ton niveau, du temps choisi, du matériel disponible et de tes restrictions. Selon l’exercice, il adapte aussi les séries, les répétitions ou le temps d’effort."],
+   ["À quoi sert le coach IA dans Objectifs ?", "Si tu ne sais pas quelles options choisir, décris ton objectif avec tes mots. Le coach IA t’aide à traduire ta demande en réglages. Relis et corrige la proposition avant de la valider. Ensuite, STRIDE construit les séances à partir des objectifs retenus."],
+   ["Pourquoi le coach change-t-il les exercices vus dans l’aperçu ?", "L’aperçu est indicatif. Au lancement, STRIDE utilise la salle et le temps choisis pour aujourd’hui, ainsi que les infos récentes dont il dispose. Raccourcir la séance ne supprime pas le programme. Une séance peut aussi finir avant la durée choisie s’il n’y a pas assez d’exercices compatibles plutôt que d’en ajouter juste pour remplir."],
+   ["Le coach tient-il compte de mes séances passées ?", "Oui. Selon les données enregistrées, il peut tenir compte des charges, des répétitions et de tes retours pour ajuster ses conseils. Une seule série réussie ne veut pas dire que tu dois monter le poids à la séance suivante. Enregistre ce que tu as réellement fait, pas seulement la cible affichée."],
+   ["Puis-je faire une séance sans changer mon programme ?", "Ouvre Objectifs, puis « Demander une séance ponctuelle ». Choisis un objectif et une intensité pour cette séance seulement. Tu règles toujours la durée à l’accueil avant « C’est parti ». La séance figure à part dans le Journal et tu reprends ensuite ton programme là où tu l’avais laissé."],
+   ["Est-ce que je dois suivre toutes les recommandations ?", "Ce sont des repères, pas des obligations. Tu peux ajuster la charge ou passer un exercice. Si un mouvement te fait mal, arrête-le et signale-le plutôt que de forcer pour valider la série. Si tu as pour consigne de ne pas faire de sport, ne lance pas de séance."]
   ]],
-  ['Programme et suivi',[
-   ['Puis-je faire une séance sans changer mon programme ?', 'Ouvre Objectifs, puis « Demander une séance ponctuelle ». Choisis ton objectif et ton intensité pour cette séance seulement. Elle apparaît à part dans le journal et n’avance pas ton programme.'],
-   ['Où retrouver mes séances et mes stats ?', 'Après avoir enregistré le bilan, ouvre Journal pour revoir la séance. L’onglet Stats permet de suivre tes données enregistrées.'],
-   ['Comment garder mes données si je change de téléphone ?', 'Dans ☰ → Sauvegarde et restauration, exporte ton profil et garde le fichier dans un endroit privé. Sur le nouveau téléphone, importe la sauvegarde dans la même édition de STRIDE. La Démo et l’Officielle ont des données séparées.']
+  ["Pendant la séance",[
+   ["Comment suivre un exercice ?", "Regarde le nombre de séries et de répétitions ou la durée à viser. Dans Guide, tu retrouves l’installation, le mouvement et les erreurs à éviter. Les silhouettes, quand elles sont affichées, indiquent les zones travaillées. Touche l’image pour l’agrandir ; glisse vers le bas pour la fermer."],
+   ["Que dois-je enregistrer à la fin d’une série ?", "Pour un exercice avec charge, note le poids utilisé et les répétitions réellement faites, puis valide la série. S’il reste une série, le chrono de repos apparaît avant la suite. Pour un exercice chronométré, démarre le chrono et valide quand tu as fini."],
+   ["La machine est occupée. Je fais quoi ?", "Choisis « Occupé » pour reporter l’exercice plus tard dans la séance. Si la machine est encore prise quand il revient, tu peux le signaler à nouveau ou choisir de passer cet exercice. Ne signale pas une absence pour une machine simplement occupée."],
+   ["La machine n’existe pas dans ma salle. Comment le signaler ?", "Choisis « Machine absente » si tu ne la trouves pas. Au premier signalement, elle passe « À vérifier ». Au deuxième signalement lors d’une autre séance, même si c’est toi qui le fais, elle passe « Absente » et le coach arrête de la proposer dans cette salle."],
+   ["Que signifie le « + » sur un chrono ?", "Quand le temps prévu est atteint, le gros compteur affiche le temps total et le petit « + » indique le bonus. Si l’objectif était 6 minutes et que tu valides à 6 min 35 s, le journal enregistre 6 min 35 s. Le chrono de repos, lui, ne compte pas de bonus."]
+  ]],
+  ["Suivi et données",[
+   ["Où voir la suite de mon programme ?", "Dans Parcours, tu retrouves ton avancée et peux ouvrir le programme complet. Les séances à venir sont des aperçus : le coach pourra les ajuster quand tu les lanceras."],
+   ["Où retrouver mes séances et mes stats ?", "Après avoir enregistré le bilan, ouvre Journal pour revoir la séance. L’onglet Stats permet de suivre tes données enregistrées."],
+   ["Quelle différence entre la Démo et l’Officielle ?", "Utilise l’Officielle pour tes vraies séances et la Démo pour tester. Les profils, les séances et les catalogues des salles ne sont pas partagés entre les deux éditions."],
+   ["Comment garder mes données si je change de téléphone ?", "Dans ☰ → Sauvegarde et restauration, exporte ton profil et garde le fichier dans un endroit privé. Sur le nouveau téléphone, importe la sauvegarde dans la même édition de STRIDE. Ne compte pas sur une synchronisation automatique du profil."]
   ]]
  ];
  dlg.innerHTML='<header class="stride-faq-head"><h2 id="strideFaqTitle">Aide / FAQ</h2><button type="button" class="stride-faq-close" aria-label="Fermer l’aide" autofocus>×</button></header>'+
- '<div class="stride-faq-list"><p>Les réponses utiles pour démarrer et suivre ta séance.</p>'+
- sections.map(([title,questions])=>'<section><h3>'+esc(title)+'</h3>'+questions.map(([question,answer])=>'<details name="stride-faq-question"><summary>'+esc(question)+'</summary><p>'+esc(answer)+'</p></details>').join('')+'</section>').join('')+'</div>';
+ '<div class="stride-faq-list"><p>Ton mode d’emploi, du premier programme au bilan. Ouvre seulement la question qui t’intéresse.</p>'+
+ sections.map(([title,questions])=>'<section><h3>'+esc(title)+'</h3>'+questions.map(([question,answer])=>'<details name="stride-faq-question"><summary>'+esc(question)+'</summary><p style="white-space:pre-line">'+esc(answer)+'</p></details>').join('')+'</section>').join('')+'</div>';
  dlg.querySelector('.stride-faq-close').onclick=()=>dlg.close();
  dlg.addEventListener('close',()=>{dlg.remove();document.querySelector('[onclick="routeMenu()"]')?.focus({preventScroll:true})},{once:true});
  document.body.append(dlg);dlg.showModal();
