@@ -389,7 +389,7 @@ body :is(#machineviewer,#machineviewer *){touch-action:auto!important}
 .stride-effort-clock[data-bonus=true] .stride-cardio-clock{color:inherit;text-shadow:0 0 .25em currentColor}
 @media (orientation:landscape) and (max-height:520px){body.training .routeconsole .stride-effort-clock .stride-cardio-clock{font-size:clamp(29px,11dvh,52px)}.stride-effort-caption{font-size:.72rem}}
 
-dialog.stride-faq[open]{box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;padding:0;width:min(36rem,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 28px);border:1px solid color-mix(in srgb,var(--accent,#65d9ff) 35%,transparent);border-radius:16px;background:var(--surface,#182231);color:inherit}
+body dialog.stride-faq[open]{inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));margin:auto;height:fit-content;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;padding:0;width:min(36rem,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));max-width:100%;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));border:1px solid color-mix(in srgb,var(--accent,#65d9ff) 35%,transparent);border-radius:16px;background:var(--surface,#182231);color:inherit}
 .stride-faq-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid #ffffff25}
 .stride-faq-head h2{margin:0;font-size:1.24rem}
 .stride-faq-head .stride-faq-close{margin:0;width:44px;min-width:44px;min-height:44px;padding:0;font-size:1.42rem}
