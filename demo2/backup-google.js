@@ -25,7 +25,8 @@
   dlg.addEventListener('close',()=>dlg.remove(),{once:true});
   document.body.append(dlg);dlg.showModal();
  }
- function stop(){clearInterval(retry);localStorage.removeItem(pendingKey);}
+ function readPending(){try{const p=JSON.parse(sessionStorage.getItem(pendingKey)||'null');if(p)return p;}catch{}return read(pendingKey);}
+ function stop(){clearInterval(retry);localStorage.removeItem(pendingKey);try{sessionStorage.removeItem(pendingKey)}catch{}}
  function failure(e){const detail=e?.status===429?'Réessaie un peu plus tard.':e?.message||'Réessaie depuis la Démo.';
   dialog('La sauvegarde n’a pas abouti',[detail,'Ton profil local n’a pas été effacé.']);}
  async function start(mode){
@@ -35,19 +36,27 @@
   if(id)core.snapshot(profiles.items[id]);
   busy=true;
   try{
-   const launch=await client.prepareGoogle(new URL('backup-return.html',location.href));
-   put(pendingKey,{...launch.pending,id,mode});
+   const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+   const launch=await client.prepareGoogle(new URL('backup-return.html',location.href),!standalone);
+   const pending={...launch.pending,id,mode};
+   put(pendingKey,pending);
+   try{sessionStorage.setItem(pendingKey,JSON.stringify(pending));}catch{}
    clearInterval(retry);retry=setInterval(resume,2300);
-   if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){
+   if(standalone){
     location.assign(launch.url);
    }else{
     // Private Safari can isolate a replacement tab. Keep the initiating page open.
-    dialog('Reprendre dans cet onglet',['Ouvre Google dans un nouvel onglet. Une fois connecté, reviens ici avec le sélecteur d’onglets. Ne ferme pas cet onglet STRIDE.']);
+    dialog('Connexion Google',['Ouvre Google pour choisir ton compte. STRIDE reprendra la connexion ici après la confirmation.']);
     const body=document.querySelector('#strideGooglePilotDialog .stride-faq-list');
     const anchor=document.createElement('a');anchor.className='stride-google-launch';
     anchor.href=launch.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
     anchor.textContent='Ouvrir Google';
-    const go=()=>{anchor.textContent='Rouvrir Google';};anchor.addEventListener('click',go);
+    anchor.addEventListener('click',e=>{
+     e.preventDefault();
+     // A window opened from this explicit tap can close itself after confirmation.
+     window.open(anchor.href,'_blank','noopener,popup');
+     anchor.textContent='Rouvrir Google';
+    });
     body.insertBefore(anchor,body.lastElementChild);
     anchor.focus({preventScroll:true});
    }
@@ -133,7 +142,7 @@
    }]]);
  }
  async function resume(){
-  const p=read(pendingKey);
+  const p=readPending();
   if(!p||document.hidden||busy)return;
   busy=true;
   try{
@@ -172,7 +181,7 @@
   try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
  };
  window.StrideGooglePilot={start:mode=>start(mode).catch(failure),queue,savedStatus,linked:id=>!!read(key(id))?.revision};
- if(read(pendingKey)){retry=setInterval(resume,2300);resume();}
+ if(readPending()){retry=setInterval(resume,2300);resume();}
  addEventListener('focus',()=>{resume();queue()});addEventListener('online',queue);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){resume();queue();}});
 })();

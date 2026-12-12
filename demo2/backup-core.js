@@ -50,18 +50,19 @@ function client({base,key,fetcher=root.fetch.bind(root)}){
  };
  const rpc=(method,body)=>req('/rest/v1/rpc/stride_backup_demo_'+method,{body});
  return {
-  async prepareGoogle(returnUrl){
+  async prepareGoogle(returnUrl,popup=false){
    const poll=random(),v=random(),state=hex(await digest(poll)),challenge=b64(await digest(v));
    const redirect=new URL(returnUrl);
    if(redirect.protocol!=='https:'||redirect.hostname!=='kamikazzev2.github.io'||redirect.port||redirect.pathname!=='/stride/demo2/backup-return.html'||redirect.search||redirect.hash)
     throw Error('Adresse de retour Démo invalide.');
    if(!await rpc('begin',{p_state:state}))throw Error('Impossible de démarrer la confirmation.');
    redirect.searchParams.set('s',state);
+   if(popup)redirect.searchParams.set('popup','1');
    const endpoint=new URL('/auth/v1/authorize',base);
    for(const [name,value] of Object.entries({provider:'google',redirect_to:redirect.href,code_challenge:challenge,code_challenge_method:'s256',scopes:'openid email profile',prompt:'select_account'})){
     endpoint.searchParams.set(name,value);
    }
-   return {url:endpoint.href,pending:{kind:'google',poll,v,expires:Date.now()+570000}};
+   return {url:endpoint.href,pending:{kind:'google',state,poll,v,expires:Date.now()+570000}};
   },
   async prepare(email,returnUrl){
    const poll=random(),v=random(),state=hex(await digest(poll)), challenge=b64(await digest(v));
