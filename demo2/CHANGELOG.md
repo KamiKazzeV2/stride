@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.20
+- Un aperçu de la future sauvegarde présente la demande d’e-mail et l’état après activation. Aucun e-mail ni aucune donnée ne sont envoyés.
+
 ## V1.0.19
 - Le menu Aide / FAQ inclut un mode d’emploi complet et explique comment le coach prépare et adapte les séances, en plus des questions pratiques.
 
