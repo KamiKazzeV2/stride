@@ -767,7 +767,22 @@ const POSITION=KEY+':position';
 function readLocal(key,fallback){
  try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:fallback}catch{return fallback}
 }
-const publishedState=(reviews,id,v)=>v?(Object.hasOwn(statuses,reviews[id+':r'+v.rev]?.status)&&reviews[id+':r'+v.rev].status!=='missing'?reviews[id+':r'+v.rev].status:'ready'):'missing';
+// This batch marks the already published, approved revisions only.
+const bilateralRework={"sapphire-f":{"strideBox":1,"bird":1,"dead":1,"strideCorePlay-2":1,"reverse-lunge":1,"split-squat":1,"stepup":1},"sapphire-h":{"reverse-lunge":1,"strideCorePlay-2":1,"split-squat":1,"dead":1,"bird":1,"strideBox":1,"stepup":1},"amethyst-h":{"reverse-lunge":1,"bird":1,"strideCorePlay-2":1,"dead":1,"strideBox":1,"split-squat":1,"stepup":1},"amethyst-f":{"reverse-lunge":1,"bird":1,"strideCorePlay-2":1,"strideBox":1,"stepup":1,"dead":1,"split-squat":1},"emerald-f":{"reverse-lunge":1,"split-squat":1,"bird":1,"strideCorePlay-2":1,"strideBox":1,"dead":1,"stepup":1},"emerald-h":{"split-squat":1,"reverse-lunge":1,"stepup":7,"dead":5,"bird":4,"strideCorePlay-2":5,"strideBox":2}};
+const bilateralReworkAt=Date.parse('2026-12-12T11:35:57Z');
+const bilateralReworkNote='Montrer aussi le mouvement de l’autre côté.';
+function needsBilateralRework(reviews,id,v){
+ if(!v)return false;
+ const [person,exercise]=id.split(':');
+ const entry=reviews[id+':r'+v.rev];
+ return entry?.status==='ok' && (Date.parse(entry.at)||0)<=bilateralReworkAt && bilateralRework[person]?.[exercise]===v.rev;
+}
+const publishedState=(reviews,id,v)=>{
+ if(!v)return 'missing';
+ if(needsBilateralRework(reviews,id,v))return 'fix';
+ const status=reviews[id+':r'+v.rev]?.status;
+ return Object.hasOwn(statuses,status)&&status!=='missing'?status:'ready';
+};
 export function getOverview(){
  const catalogue=JSON.parse(document.getElementById('catalog').textContent);
  const reviews=readLocal(KEY,{});
@@ -991,6 +1006,9 @@ export function mount(panel){
   position.setAttribute('role','status');
   const header=document.createElement('div');header.className='img-review-card-title';header.append(heading,position,progress);detail.append(header);
   const v=asset(x.id);
+  if(needsBilateralRework(reviews,avatar.value+':'+x.id,v)){
+   const pending=document.createElement('p');pending.className='muted';pending.textContent=bilateralReworkNote;detail.append(pending);
+  }
   if(v){
    const toggles=document.createElement('div');toggles.className='img-review-pose';
    const stage=document.createElement('div');stage.className='img-review-stage';
