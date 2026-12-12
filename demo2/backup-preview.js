@@ -1,39 +1,71 @@
-/* UX-only Démo preview: never reads, records or sends an e-mail address. */
+/* Démo design preview only. No credentials, account creation or network calls. */
 (()=>{
 'use strict';
  if(!location.pathname.includes('/demo2/')||window.StrideBackupPilot)return;
- const key='stride-demo-backup-preview-v1';
+ const key='stride-demo-account-preview-v2';
  const seen=new Set();
- function remember(id){seen.add(id);try{localStorage.setItem(key+'-'+id,'1')}catch{}}
- function alreadySeen(id){try{return seen.has(id)||localStorage.getItem(key+'-'+id)==='1'}catch{return seen.has(id)}}
- function draw(dialog,done=false){
-  dialog.innerHTML='<header class="stride-faq-head"><h2 id="strideBackupPreviewTitle">'+(done?'Sauvegarde activée':'Sauvegarde ton profil')+'</h2><button class="stride-faq-close" type="button" aria-label="Fermer">×</button></header>'+
-   '<div class="stride-faq-list"><p><strong>Aperçu Démo : aucune adresse enregistrée, aucune donnée sauvegardée.</strong></p>'+
-   (done?'<p>La première sauvegarde est terminée. Ton profil, ton programme, tes séances et ta progression pourront être récupérés sur un autre téléphone.</p><p><strong>Dernière sauvegarde :</strong> aujourd’hui à 13 h 50 (exemple)</p><p>Tu retrouveras cet état dans <strong>Modifier mon profil</strong>.</p><button type="button" data-preview-back>Revoir la demande d’e-mail</button>':
-   '<p>Ajoute ton e-mail pour sauvegarder ton profil, ton programme, tes séances et ta progression. Si ton téléphone casse ou si tu en changes, tu pourras les récupérer avec cette même adresse.</p><label>Adresse e-mail de sauvegarde<input type="email" placeholder="ton-adresse@exemple.fr" disabled></label><p><small>Dans la version finale, tu recevras un lien pour confirmer que c’est bien ton adresse.</small></p><button type="button" data-preview-done>Voir l’écran de confirmation</button><button type="button" data-preview-real>Tester la vraie sauvegarde</button><button type="button" data-preview-close>Plus tard</button>')+'</div>';
-  dialog.querySelector('.stride-faq-close').onclick=()=>dialog.close();
-  const real=dialog.querySelector('[data-preview-real]');
-  if(window.strideEnableBackupPilot)real?.addEventListener('click',()=>window.strideEnableBackupPilot());else real?.remove();
-  dialog.querySelector('[data-preview-close]')?.addEventListener('click',()=>dialog.close());
-  dialog.querySelector('[data-preview-done]')?.addEventListener('click',()=>draw(dialog,true));
-  dialog.querySelector('[data-preview-back]')?.addEventListener('click',()=>draw(dialog,false));
- }
- function show(auto=false){
+ const dismiss=id=>{seen.add(id);try{localStorage.setItem(key+'-'+id,'1')}catch{}};
+ const dismissed=id=>{try{return seen.has(id)||localStorage.getItem(key+'-'+id)==='1'}catch{return seen.has(id)}};
+ const label={link:'Associer mon profil à un compte',create:'Créer mon compte STRIDE',restore:'Récupérer mon profil'};
+ const choices={google:'Google',apple:'Apple',email:'E-mail et mot de passe'};
+ const button=(name,action,cl='')=>'<button type="button" class="'+cl+'" data-account-action="'+action+'">'+name+'</button>';
+ function show(mode='link',auto=false){
   const id=profiles.current;
-  if(!id||!profiles.items[id]||document.getElementById('strideBackupPreview'))return;
-  const dialog=document.createElement('dialog');dialog.id='strideBackupPreview';dialog.className='stride-faq';dialog.setAttribute('aria-labelledby','strideBackupPreviewTitle');
-  draw(dialog);
-  dialog.addEventListener('close',()=>{if(auto)remember(id);dialog.remove()},{once:true});
-  document.body.append(dialog);dialog.showModal();
+  if((mode==='link'&&!profiles.items[id])||document.getElementById('strideBackupPreview'))return;
+  const dialog=document.createElement('dialog');dialog.id='strideBackupPreview';dialog.className='stride-faq stride-account-preview';dialog.setAttribute('aria-labelledby','strideBackupPreviewTitle');
+  let chosen=null;
+  function draw(step='select'){
+   const heading=step==='success'?(mode==='link'?'Sauvegarde activée':mode==='create'?'Compte créé':'Profil récupéré'):step==='exists'?'Un profil existe déjà':label[mode];
+   let body='';
+   if(step==='select'){
+    body=mode==='link'?'<p><strong>Ton profil est déjà sur cet appareil.</strong> Associe-le à un compte pour retrouver ton programme, tes séances et ta progression si tu changes de téléphone. Rien à recréer.</p>':mode==='create'?'<p>Choisis comment te connecter. Tu configureras ton profil, ton avatar et tes objectifs ensuite.</p>':'<p>Utilise le même moyen de connexion que sur ton ancien téléphone. Seul ton propre profil sera récupéré.</p>';
+    body+='<div class="stride-account-choices">'+button('Continuer avec Google','google')+button('Continuer avec Apple','apple')+button(mode==='restore'?'Se connecter avec mon e-mail':'Utiliser mon e-mail et un mot de passe','email')+'</div>';
+    body+=button(mode==='link'?'Plus tard':'Annuler','close','stride-account-secondary');
+    if(mode==='create')body+=button('J’ai déjà un profil à récupérer','recover','stride-account-secondary');
+   }else if(step==='email'){
+    body='<p>'+(mode==='restore'?'Connecte-toi avec l’adresse associée au profil à récupérer.':'L’e-mail sert à vérifier ton compte et à te rendre l’accès si tu oublies ton mot de passe.')+'</p>'+
+      '<label>Adresse e-mail<input type="email" placeholder="exemple@exemple.fr" disabled></label><label>Mot de passe<input type="password" placeholder="••••••••••" disabled></label>'+
+      button(mode==='restore'?'Simuler la connexion':'Simuler avec une adresse de test','success');
+    if(mode==='create')body+=button('Simuler une adresse déjà associée','exists','stride-account-secondary');
+    if(mode==='restore')body+=button('Mot de passe oublié ?','reset','stride-account-secondary');
+    body+=button('Autre moyen de connexion','back','stride-account-secondary');
+   }else if(step==='provider'){
+    body='<p>Dans la vraie version, '+choices[chosen]+' te demanderait de confirmer ton identité. STRIDE ne te demande pas le mot de passe de ce compte.</p>'+button('Simuler la connexion '+choices[chosen],'success')+button('Autre moyen de connexion','back','stride-account-secondary');
+   }else if(step==='exists'){
+    body='<p>Cette adresse est déjà associée à un profil STRIDE. La vérification a lieu avant de demander ton prénom, ta salle ou tes objectifs.</p>'+button('Récupérer ce profil','recover')+button('Revenir aux choix','back','stride-account-secondary');
+   }else if(step==='reset'){
+    body='<p>Dans la vraie version, un lien te serait envoyé pour choisir un nouveau mot de passe.</p>'+button('Retour à la connexion','email');
+   }else{
+    if(mode==='link')body='<p>Dans la vraie version, cet écran s’affiche une fois le compte associé <strong>et la première copie terminée</strong>.</p><p><strong>Dernière sauvegarde :</strong> aujourd’hui à 13 h 50 (exemple). Tu retrouveras cet état dans Modifier mon profil.</p>'+button('Retour à mon profil','close');
+    else if(mode==='create')body='<p>Dans cet essai, le compte est fictif. Tu peux maintenant créer un <strong>deuxième profil local</strong> dans la Démo, sans modifier l’autre.</p>'+button('Configurer mon profil local','local')+button('Annuler','close','stride-account-secondary');
+    else body='<p>Dans la vraie version, ton programme, ton Journal et ta progression s’affichent ici. L’aperçu ne charge aucune donnée et ne remplace aucun profil de cet appareil.</p>'+button('Terminer l’aperçu','close');
+    body+=button('Revoir les choix','back','stride-account-secondary');
+   }
+   dialog.innerHTML='<header class="stride-faq-head"><h2 id="strideBackupPreviewTitle">'+heading+'</h2><button class="stride-faq-close" type="button" aria-label="Fermer" data-account-action="close">×</button></header>'+
+    '<div class="stride-faq-list"><p class="stride-account-banner"><strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.</p>'+body+'</div>';
+   dialog.querySelector('.stride-faq-list').scrollTop=0;
+   dialog.querySelector('.stride-faq-close').focus({preventScroll:true});
+  }
+  dialog.addEventListener('click',e=>{
+   const action=e.target.closest('[data-account-action]')?.dataset.accountAction;
+   if(action==='close')dialog.close();
+   if(['google','apple','email'].includes(action)){chosen=action;draw(action==='email'?'email':'provider')}
+   if(['success','exists','reset','back'].includes(action))draw(action==='back'?'select':action);
+   if(action==='recover'){mode='restore';draw();}
+   if(action==='local'){dialog.remove();document.getElementById('profilepicker')?.remove();newProfile();}
+  });
+  const initialMode=mode;
+  dialog.addEventListener('close',()=>{if(auto&&initialMode==='link')dismiss(id);dialog.remove()},{once:true});
+  document.body.append(dialog);dialog.showModal();draw();
  }
  function check(){
   const id=profiles.current;
-  if(!id||alreadySeen(id)||page!=='home'||document.body.dataset.page!=='home'||d.active||document.querySelector('dialog[open]'))return;
+  if(!id||dismissed(id)||page!=='home'||document.body.dataset.page!=='home'||d.active||document.querySelector('dialog[open]'))return;
   if(!profiles.items[id]?.name||profiles.items[id]?.email)return;
-  show(true);
+  show('link',true);
  }
  window.StrideBackupPreview={show,check};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
  addEventListener('pageshow',check);
- check();
+ if(!profiles.current)bootProfile();else check();
 })();
