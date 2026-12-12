@@ -358,7 +358,7 @@ let strideWakeSentinel=null,strideWakeRequest=false,strideWakePage=true;
 function strideNeedsWake(){
  const a=d?.active,t=a?.cardioTimer,now=Date.now();
  return strideWakePage&&page==='train'&&document.visibilityState==='visible'&&!!a&&!a.partial&&
-  (a.rest>now||t?.index===a.i&&t?.k===a.plan[a.i]&&t.end>now);
+  (a.rest>now||!!(typeof strideActiveEffort==='function'&&strideActiveEffort(a,a.plan[a.i])));
 }
 async function strideSyncWake(){
  if(!strideNeedsWake()){const old=strideWakeSentinel;strideWakeSentinel=null;if(old)try{await old.release()}catch{}return}

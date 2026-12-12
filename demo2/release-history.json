@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.17",
+  "currentVersion": "1.0.18",
   "entries": [
+    {
+      "version": "1.0.18",
+      "displayVersion": "1.0.18",
+      "summary": [
+        "La planche a un chrono d’effort par série. Valide la série pour lancer le repos, puis démarre le chrono suivant.",
+        "Les chronos d’exercice affichent le temps total et le bonus « + » après l’objectif. Le journal conserve la durée totale réellement effectuée."
+      ],
+      "date": "2026-12-12"
+    },
     {
       "version": "1.0.17",
       "displayVersion": "1.0.17",
